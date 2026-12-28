@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{width:900px;height:430px;overflow:hidden;font-family:"Microsoft YaHei","Noto Sans SC",sans-serif;background:#05070d;color:#fff;position:relative;}
+  .scene{position:absolute;inset:0;}
+  .scene svg{width:100%;height:100%;display:block;}
+  .vignette{position:absolute;inset:0;background:radial-gradient(120% 100% at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%);}
+  .top{position:absolute;top:12px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:flex-start;}
+  .pills{display:flex;gap:8px;flex-wrap:wrap;}
+  .pill{background:rgba(8,12,20,.62);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18);border-radius:11px;padding:6px 10px;font-size:12px;font-weight:700;letter-spacing:.3px;}
+  .pill b{color:#ffd58a;font-weight:700;}
+  .right{display:flex;gap:8px;align-items:center;}
+  .batt{display:flex;align-items:center;gap:5px;background:rgba(8,12,20,.62);border:1px solid rgba(255,255,255,.18);border-radius:11px;padding:6px 10px;font-size:12px;font-weight:700;}
+  .batt i{display:inline-block;width:20px;height:10px;border:1.6px solid #fff;border-radius:2.5px;position:relative;}
+  .batt i::before{content:"";position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:65%;background:#8fe28f;border-radius:1px;}
+  .focusbox{position:absolute;left:320px;top:118px;width:120px;height:90px;border:2px solid #7cf29a;border-radius:6px;box-shadow:0 0 0 1px rgba(0,0,0,.35),0 0 14px rgba(124,242,154,.35);}
+  .focusbox::before,.focusbox::after{content:"";position:absolute;background:#7cf29a;}
+  .focusbox::before{left:56px;top:-8px;width:2px;height:12px;}
+  .focusbox::after{left:56px;bottom:-8px;width:2px;height:12px;}
+  .left{position:absolute;left:16px;top:96px;display:flex;flex-direction:column;gap:10px;}
+  .vbtn{width:46px;height:46px;border-radius:50%;background:rgba(8,12,20,.62);border:1px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;}
+  .vbtn small{font-size:9px;font-weight:700;display:block;text-align:center;margin-top:1px;}
+  .side{position:absolute;right:16px;top:84px;bottom:78px;width:76px;border-radius:38px;background:rgba(8,12,20,.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:10px 0;}
+  .shutter{width:60px;height:60px;border-radius:50%;border:4px solid #fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px rgba(255,255,255,.16);}
+  .shutter i{width:44px;height:44px;border-radius:50%;background:#fff;display:block;}
+  .zoom{font-size:11px;font-weight:800;opacity:.9;letter-spacing:.4px;}
+  .bottom{position:absolute;left:16px;right:16px;bottom:12px;height:52px;border-radius:26px;background:rgba(8,12,20,.66);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);display:flex;align-items:center;justify-content:space-between;padding:0 18px;}
+  .param{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:70px;}
+  .param small{font-size:9px;color:#aeb8cc;letter-spacing:.3px;}
+  .param b{font-size:14px;font-weight:700;}
+  .param b.hi{color:#ffd58a;}
+  .bottom .sep{width:1px;height:24px;background:rgba(255,255,255,.12);}
+  .tag{position:absolute;left:50%;bottom:72px;transform:translateX(-50%);background:rgba(0,47,167,.8);border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.3px;}
+</style>
+</head>
+<body>
+  <div class="scene">
+    <svg viewBox="0 0 900 430" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e3a66"/><stop offset=".42" stop-color="#7f9fca"/><stop offset=".68" stop-color="#f2c08a"/><stop offset="1" stop-color="#3d3348"/></linearGradient>
+        <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a6f95"/><stop offset=".55" stop-color="#233150"/><stop offset="1" stop-color="#0d1526"/></linearGradient>
+        <radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6d8"/><stop offset=".55" stop-color="#ffd58a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd58a" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="900" height="430" fill="url(#sky)"/>
+      <circle cx="640" cy="168" r="74" fill="url(#sun)"/>
+      <circle cx="640" cy="168" r="22" fill="#fff3cf"/>
+      <path d="M0 250 L110 170 L190 218 L300 132 L390 206 L470 160 L560 224 L660 150 L760 210 L840 165 L900 200 L900 280 L0 280Z" fill="#2d3f5e"/>
+      <path d="M0 270 L120 214 L230 252 L340 204 L460 258 L580 218 L700 262 L820 226 L900 250 L900 300 L0 300Z" fill="#1c2c45"/>
+      <rect y="278" width="900" height="152" fill="url(#water)"/>
+      <path d="M0 300 Q180 286 360 302 T720 298 T900 302 L900 330 L0 330Z" fill="#8d9dbd" opacity=".22"/>
+      <path d="M0 332 Q160 322 330 336 T660 330 T900 336 L900 350 L0 350Z" fill="#0a1322" opacity=".35"/>
+      <g opacity=".7"><path d="M560 300 Q640 292 700 300" stroke="#ffd58a" stroke-width="3" fill="none" opacity=".5"/><path d="M590 314 Q640 308 680 314" stroke="#ffd58a" stroke-width="2" fill="none" opacity=".35"/></g>
+    </svg>
+  </div>
+  <div class="vignette"></div>
+  <div class="top">
+    <div class="pills">
+      <div class="pill">M · 手动</div>
+      <div class="pill">1/250</div>
+      <div class="pill">F4.0</div>
+      <div class="pill">ISO <b>200</b></div>
+      <div class="pill">AF‑S</div>
+      <div class="pill">RAW+JPG</div>
+    </div>
+    <div class="right"><div class="pill">剩余 184 张</div><div class="batt"><i></i>78%</div></div>
+  </div>
+  <div class="focusbox"></div>
+  <div class="left">
+    <div class="vbtn">+</div>
+    <div class="vbtn">−</div>
+    <div class="vbtn">◎</div>
+  </div>
+  <div class="side">
+    <div class="zoom">AF</div>
+    <div class="shutter"><i></i></div>
+    <div class="zoom">拍摄</div>
+  </div>
+  <div class="tag">轻触对焦 · 长按拍摄</div>
+  <div class="bottom">
+    <div class="param"><small>快门</small><b>1/250</b></div>
+    <div class="sep"></div>
+    <div class="param"><small>光圈</small><b>F4.0</b></div>
+    <div class="sep"></div>
+    <div class="param"><small>曝光补偿</small><b class="hi">−0.3</b></div>
+    <div class="sep"></div>
+    <div class="param"><small>ISO</small><b>200</b></div>
+    <div class="sep"></div>
+    <div class="param"><small>白平衡</small><b>AWB</b></div>
+    <div class="sep"></div>
+    <div class="param"><small>照片风格</small><b>标准</b></div>
+    <div class="sep"></div>
+    <div class="param"><small>直方图</small><b>RGB</b></div>
+  </div>
+</body>
+</html>

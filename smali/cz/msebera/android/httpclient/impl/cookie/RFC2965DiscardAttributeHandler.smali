@@ -1,0 +1,71 @@
+.class public Lcz/msebera/android/httpclient/impl/cookie/RFC2965DiscardAttributeHandler;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+# interfaces
+.implements Lcz/msebera/android/httpclient/cookie/CookieAttributeHandler;
+
+
+# annotations
+.annotation build Lcz/msebera/android/httpclient/annotation/Immutable;
+.end annotation
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    return-void
+.end method
+
+
+# virtual methods
+.method public a(Lcz/msebera/android/httpclient/cookie/Cookie;Lcz/msebera/android/httpclient/cookie/CookieOrigin;)V
+    .locals 0
+
+    .line 1
+    return-void
+.end method
+
+.method public b(Lcz/msebera/android/httpclient/cookie/Cookie;Lcz/msebera/android/httpclient/cookie/CookieOrigin;)Z
+    .locals 0
+
+    .line 1
+    const/4 p1, 0x1
+
+    return p1
+.end method
+
+.method public c(Lcz/msebera/android/httpclient/cookie/SetCookie;Ljava/lang/String;)V
+    .locals 0
+
+    .line 1
+    instance-of p2, p1, Lcz/msebera/android/httpclient/cookie/SetCookie2;
+
+    .line 2
+    .line 3
+    if-eqz p2, :cond_0
+
+    .line 4
+    .line 5
+    check-cast p1, Lcz/msebera/android/httpclient/cookie/SetCookie2;
+
+    .line 6
+    .line 7
+    const/4 p2, 0x1
+
+    .line 8
+    invoke-interface {p1, p2}, Lcz/msebera/android/httpclient/cookie/SetCookie2;->p(Z)V
+
+    .line 9
+    .line 10
+    .line 11
+    :cond_0
+    return-void
+.end method

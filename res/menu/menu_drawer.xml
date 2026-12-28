@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <group android:id="@id/group3">
+        <item android:icon="@drawable/ic_disconnect" android:id="@id/action_disconnect" android:title="@string/disconnect_action" />
+        <item android:icon="@drawable/ic_trial" android:id="@id/action_trial" android:title="@string/start_trial" />
+        <item android:icon="@drawable/ic_kaufen_96" android:id="@id/action_purchase" android:title="@string/action_purchase" />
+    </group>
+    <group android:id="@id/group1">
+        <item android:icon="@drawable/ic_start_liveview" android:id="@id/action_start_liveview" android:title="@string/action_start_liveview" />
+        <item android:icon="@drawable/ic_people_white_36dp" android:id="@id/action_start_photobooth" android:title="@string/action_start_photobooth" />
+        <item android:icon="@drawable/ic_sync" android:id="@id/action_autodownload" android:title="@string/autodownload" app:actionViewClass="androidx.appcompat.widget.SwitchCompat" />
+    </group>
+    <group android:id="@id/group2">
+        <item android:icon="@drawable/ic_rate" android:id="@id/action_rate" android:title="@string/saythanks" />
+        <item android:icon="@drawable/ic_info_squared" android:id="@id/action_device_info" android:title="@string/action_device_info" />
+        <item android:icon="@drawable/ic_manual" android:id="@id/action_manual" android:title="@string/action_manual" />
+        <item android:icon="@drawable/ic_subscription" android:id="@id/action_subscription" android:title="@string/action_subscription" />
+        <item android:icon="@drawable/ic_einstellungen_96" android:id="@id/action_settings" android:title="@string/action_settings" />
+    </group>
+</menu>

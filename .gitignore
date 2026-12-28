@@ -1,0 +1,22 @@
+# 构建产物
+build/
+dist/
+*.apk
+*.idsig
+
+# 签名密钥与私密凭据（不要提交到仓库）
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pem
+*.key
+assets/api_key.txt
+assets/AppstoreAuthenticationKey.pem
+
+# 编辑器 / 系统文件
+.idea/
+.vscode/
+*.iml
+Thumbs.db
+.DS_Store

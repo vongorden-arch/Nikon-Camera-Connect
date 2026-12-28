@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ga_trackingId">UA-74281703-3</string>
+    <string name="ga_sampleFrequency">100.0</string>
+    <integer name="ga_sessionTimeout">800</integer>
+    <bool name="ga_autoActivityTracking">true</bool>
+    <bool name="ga_reportUncaughtExceptions">true</bool>
+    <bool name="ga_anonymizeIp">false</bool>
+    <screenName name="com.rupiapps.cameraconnectcast.ConnectActivity">ConnectActivity</screenName>
+    <screenName name="com.rupiapps.cameraconnectcast.GridActivity">GridActivity</screenName>
+    <screenName name="com.rupiapps.cameraconnectcast.ImageViewerActivity">ImageViewerActivity</screenName>
+    <screenName name="com.rupiapps.cameraconnectcast.PartymodeActivity">PartymodeActivity</screenName>
+    <screenName name="com.rupiapps.cameraconnectcast.MyPreferenceActivity">PreferencesActivity</screenName>
+    <screenName name="com.rupiapps.cameraconnectcast.MyPreferenceActivity_Connect">PreferencesActivity_Connect</screenName>
+    <screenName name="com.rupiapps.cameraconnectcast.PurchaseActivity">PurchaseActivity</screenName>
+    <screenName name="com.rupiapps.cameraconnectcast.LiveViewActivity">LiveViewActivity</screenName>
+    <screenName name="com.rupiapps.cameraconnectcast.PhotoBoothActivity">PhotoBoothActivity</screenName>
+    <screenName name="com.rupiapps.cameraconnectcast.HelpActivity">HelpActivity</screenName>
+    <screenName name="com.rupiapps.cameraconnectcast.HelpActivity_Connect">HelpActivity_Connect</screenName>
+    <screenName name="com.google.android.gms.ads.AdActivity">AdActivity</screenName>
+</resources>

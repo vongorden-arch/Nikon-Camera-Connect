@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <usb-device vendor-id="1193" />
+    <usb-device vendor-id="1200" />
+    <usb-device vendor-id="1356" />
+    <usb-device vendor-id="9842" />
+    <usb-device vendor-id="1227" />
+    <usb-device vendor-id="1008" />
+    <usb-device vendor-id="1034" />
+    <usb-device vendor-id="1242" />
+    <usb-device vendor-id="1482" />
+    <usb-device vendor-id="1972" />
+    <usb-device vendor-id="1350" />
+    <usb-device vendor-id="2583" />
+    <usb-device vendor-id="1999" />
+</resources>

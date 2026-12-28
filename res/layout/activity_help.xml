@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="?android:colorBackground" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.appcompat.widget.Toolbar android:id="@id/help_toolbar" android:background="@drawable/bluegradient" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="?actionBarSize" app:titleTextColor="@color/white" />
+    <LinearLayout android:orientation="horizontal" android:background="?android:colorBackground" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <ImageButton android:id="@id/btnFacebook" android:background="?android:colorBackground" android:padding="10.0dp" android:layout_width="56.0dp" android:layout_height="56.0dp" android:layout_marginLeft="24.0dp" android:layout_marginTop="8.0dp" android:layout_marginRight="12.0dp" android:src="@drawable/fb_logo" android:scaleType="fitCenter" android:contentDescription="Facebook 主页" />
+        <ImageButton android:id="@id/btnEmail" android:background="?android:colorBackground" android:layout_width="56.0dp" android:layout_height="56.0dp" android:layout_marginLeft="12.0dp" android:layout_marginTop="8.0dp" android:layout_marginRight="24.0dp" android:src="@drawable/ic_email_96" android:scaleType="fitCenter" android:contentDescription="发送邮件" />
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <ExpandableListView android:id="@id/expandableListView" android:layout_width="match_parent" android:layout_height="match_parent" android:indicatorLeft="?android:expandableListPreferredItemIndicatorLeft" android:divider="@color/grayblue" android:dividerHeight="0.5dp" />
+    </LinearLayout>
+</LinearLayout>

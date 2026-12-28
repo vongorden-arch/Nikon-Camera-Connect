@@ -1,0 +1,6115 @@
+.class public Landroidx/mediarouter/app/d;
+.super Landroidx/appcompat/app/c;
+.source "SourceFile"
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Landroidx/mediarouter/app/d$n;,
+        Landroidx/mediarouter/app/d$r;,
+        Landroidx/mediarouter/app/d$q;,
+        Landroidx/mediarouter/app/d$m;,
+        Landroidx/mediarouter/app/d$o;,
+        Landroidx/mediarouter/app/d$p;
+    }
+.end annotation
+
+
+# static fields
+.field static final C0:Z
+
+.field static final D0:I
+
+
+# instance fields
+.field private A:Landroid/widget/ImageButton;
+
+.field final A0:Landroid/view/accessibility/AccessibilityManager;
+
+.field private B:Landroid/widget/ImageButton;
+
+.field B0:Ljava/lang/Runnable;
+
+.field private C:Landroidx/mediarouter/app/MediaRouteExpandCollapseButton;
+
+.field private D:Landroid/widget/FrameLayout;
+
+.field private E:Landroid/widget/LinearLayout;
+
+.field F:Landroid/widget/FrameLayout;
+
+.field private G:Landroid/widget/FrameLayout;
+
+.field private H:Landroid/widget/ImageView;
+
+.field private I:Landroid/widget/TextView;
+
+.field private J:Landroid/widget/TextView;
+
+.field private K:Landroid/widget/TextView;
+
+.field private L:Z
+
+.field private M:Landroid/widget/LinearLayout;
+
+.field private N:Landroid/widget/RelativeLayout;
+
+.field private O:Landroid/widget/LinearLayout;
+
+.field private P:Landroid/view/View;
+
+.field Q:Landroidx/mediarouter/app/OverlayListView;
+
+.field R:Landroidx/mediarouter/app/d$r;
+
+.field private S:Ljava/util/List;
+
+.field T:Ljava/util/Set;
+
+.field private U:Ljava/util/Set;
+
+.field V:Ljava/util/Set;
+
+.field W:Landroid/widget/SeekBar;
+
+.field X:Landroidx/mediarouter/app/d$q;
+
+.field Y:Lr0/t0$i;
+
+.field private Z:I
+
+.field private a0:I
+
+.field private b0:I
+
+.field private final c0:I
+
+.field d0:Ljava/util/Map;
+
+.field e0:Landroid/support/v4/media/session/MediaControllerCompat;
+
+.field f0:Landroidx/mediarouter/app/d$o;
+
+.field g0:Landroid/support/v4/media/session/PlaybackStateCompat;
+
+.field h0:Landroid/support/v4/media/MediaDescriptionCompat;
+
+.field i0:Landroidx/mediarouter/app/d$n;
+
+.field j0:Landroid/graphics/Bitmap;
+
+.field k0:Landroid/net/Uri;
+
+.field l0:Z
+
+.field m0:Landroid/graphics/Bitmap;
+
+.field n0:I
+
+.field o0:Z
+
+.field p0:Z
+
+.field final q:Lr0/t0;
+
+.field q0:Z
+
+.field private final r:Landroidx/mediarouter/app/d$p;
+
+.field r0:Z
+
+.field final s:Lr0/t0$i;
+
+.field s0:Z
+
+.field t:Landroid/content/Context;
+
+.field t0:I
+
+.field private u:Z
+
+.field private u0:I
+
+.field private v:Z
+
+.field private v0:I
+
+.field private w:I
+
+.field private w0:Landroid/view/animation/Interpolator;
+
+.field private x:Landroid/view/View;
+
+.field private x0:Landroid/view/animation/Interpolator;
+
+.field private y:Landroid/widget/Button;
+
+.field private y0:Landroid/view/animation/Interpolator;
+
+.field private z:Landroid/widget/Button;
+
+.field private z0:Landroid/view/animation/Interpolator;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 3
+
+    .line 1
+    const-string v0, "MediaRouteCtrlDialog"
+
+    .line 2
+    .line 3
+    const/4 v1, 0x3
+
+    .line 4
+    invoke-static {v0, v1}, Landroid/util/Log;->isLoggable(Ljava/lang/String;I)Z
+
+    .line 5
+    .line 6
+    .line 7
+    move-result v0
+
+    .line 8
+    sput-boolean v0, Landroidx/mediarouter/app/d;->C0:Z
+
+    .line 9
+    .line 10
+    sget-object v0, Ljava/util/concurrent/TimeUnit;->SECONDS:Ljava/util/concurrent/TimeUnit;
+
+    .line 11
+    .line 12
+    const-wide/16 v1, 0x1e
+
+    .line 13
+    .line 14
+    invoke-virtual {v0, v1, v2}, Ljava/util/concurrent/TimeUnit;->toMillis(J)J
+
+    .line 15
+    .line 16
+    .line 17
+    move-result-wide v0
+
+    .line 18
+    long-to-int v1, v0
+
+    .line 19
+    sput v1, Landroidx/mediarouter/app/d;->D0:I
+
+    .line 20
+    .line 21
+    return-void
+.end method
+
+.method public constructor <init>(Landroid/content/Context;)V
+    .locals 1
+
+    const/4 v0, 0x0
+
+    .line 1
+    invoke-direct {p0, p1, v0}, Landroidx/mediarouter/app/d;-><init>(Landroid/content/Context;I)V
+
+    return-void
+.end method
+
+.method public constructor <init>(Landroid/content/Context;I)V
+    .locals 1
+
+    const/4 v0, 0x1
+
+    .line 2
+    invoke-static {p1, p2, v0}, Landroidx/mediarouter/app/j;->b(Landroid/content/Context;IZ)Landroid/content/Context;
+
+    move-result-object p1
+
+    .line 3
+    invoke-static {p1}, Landroidx/mediarouter/app/j;->c(Landroid/content/Context;)I
+
+    move-result p2
+
+    .line 4
+    invoke-direct {p0, p1, p2}, Landroidx/appcompat/app/c;-><init>(Landroid/content/Context;I)V
+
+    .line 5
+    iput-boolean v0, p0, Landroidx/mediarouter/app/d;->L:Z
+
+    .line 6
+    new-instance p2, Landroidx/mediarouter/app/d$d;
+
+    invoke-direct {p2, p0}, Landroidx/mediarouter/app/d$d;-><init>(Landroidx/mediarouter/app/d;)V
+
+    iput-object p2, p0, Landroidx/mediarouter/app/d;->B0:Ljava/lang/Runnable;
+
+    .line 7
+    invoke-virtual {p0}, Landroid/app/Dialog;->getContext()Landroid/content/Context;
+
+    move-result-object p2
+
+    iput-object p2, p0, Landroidx/mediarouter/app/d;->t:Landroid/content/Context;
+
+    .line 8
+    new-instance p2, Landroidx/mediarouter/app/d$o;
+
+    invoke-direct {p2, p0}, Landroidx/mediarouter/app/d$o;-><init>(Landroidx/mediarouter/app/d;)V
+
+    iput-object p2, p0, Landroidx/mediarouter/app/d;->f0:Landroidx/mediarouter/app/d$o;
+
+    .line 9
+    iget-object p2, p0, Landroidx/mediarouter/app/d;->t:Landroid/content/Context;
+
+    invoke-static {p2}, Lr0/t0;->i(Landroid/content/Context;)Lr0/t0;
+
+    move-result-object p2
+
+    iput-object p2, p0, Landroidx/mediarouter/app/d;->q:Lr0/t0;
+
+    .line 10
+    new-instance v0, Landroidx/mediarouter/app/d$p;
+
+    invoke-direct {v0, p0}, Landroidx/mediarouter/app/d$p;-><init>(Landroidx/mediarouter/app/d;)V
+
+    iput-object v0, p0, Landroidx/mediarouter/app/d;->r:Landroidx/mediarouter/app/d$p;
+
+    .line 11
+    invoke-virtual {p2}, Lr0/t0;->m()Lr0/t0$i;
+
+    move-result-object v0
+
+    iput-object v0, p0, Landroidx/mediarouter/app/d;->s:Lr0/t0$i;
+
+    .line 12
+    invoke-virtual {p2}, Lr0/t0;->j()Landroid/support/v4/media/session/MediaSessionCompat$Token;
+
+    move-result-object p2
+
+    invoke-direct {p0, p2}, Landroidx/mediarouter/app/d;->J(Landroid/support/v4/media/session/MediaSessionCompat$Token;)V
+
+    .line 13
+    iget-object p2, p0, Landroidx/mediarouter/app/d;->t:Landroid/content/Context;
+
+    invoke-virtual {p2}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object p2
+
+    sget v0, Lq0/d;->e:I
+
+    invoke-virtual {p2, v0}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
+
+    move-result p2
+
+    iput p2, p0, Landroidx/mediarouter/app/d;->c0:I
+
+    .line 14
+    iget-object p2, p0, Landroidx/mediarouter/app/d;->t:Landroid/content/Context;
+
+    const-string v0, "accessibility"
+
+    .line 15
+    invoke-virtual {p2, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object p2
+
+    check-cast p2, Landroid/view/accessibility/AccessibilityManager;
+
+    iput-object p2, p0, Landroidx/mediarouter/app/d;->A0:Landroid/view/accessibility/AccessibilityManager;
+
+    .line 16
+    sget p2, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v0, 0x15
+
+    if-lt p2, v0, :cond_0
+
+    .line 17
+    sget p2, Lq0/h;->b:I
+
+    invoke-static {p1, p2}, Landroid/view/animation/AnimationUtils;->loadInterpolator(Landroid/content/Context;I)Landroid/view/animation/Interpolator;
+
+    move-result-object p2
+
+    iput-object p2, p0, Landroidx/mediarouter/app/d;->x0:Landroid/view/animation/Interpolator;
+
+    .line 18
+    sget p2, Lq0/h;->a:I
+
+    invoke-static {p1, p2}, Landroid/view/animation/AnimationUtils;->loadInterpolator(Landroid/content/Context;I)Landroid/view/animation/Interpolator;
+
+    move-result-object p1
+
+    iput-object p1, p0, Landroidx/mediarouter/app/d;->y0:Landroid/view/animation/Interpolator;
+
+    .line 19
+    :cond_0
+    new-instance p1, Landroid/view/animation/AccelerateDecelerateInterpolator;
+
+    invoke-direct {p1}, Landroid/view/animation/AccelerateDecelerateInterpolator;-><init>()V
+
+    iput-object p1, p0, Landroidx/mediarouter/app/d;->z0:Landroid/view/animation/Interpolator;
+
+    return-void
+.end method
+
+.method private H(Z)V
+    .locals 6
+
+    .line 1
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->s:Lr0/t0$i;
+
+    .line 2
+    .line 3
+    invoke-virtual {v0}, Lr0/t0$i;->l()Ljava/util/List;
+
+    .line 4
+    .line 5
+    .line 6
+    move-result-object v0
+
+    .line 7
+    invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
+
+    .line 8
+    .line 9
+    .line 10
+    move-result v1
+
+    .line 11
+    if-eqz v1, :cond_0
+
+    .line 12
+    .line 13
+    iget-object p1, p0, Landroidx/mediarouter/app/d;->S:Ljava/util/List;
+
+    .line 14
+    .line 15
+    invoke-interface {p1}, Ljava/util/List;->clear()V
+
+    .line 16
+    .line 17
+    .line 18
+    iget-object p1, p0, Landroidx/mediarouter/app/d;->R:Landroidx/mediarouter/app/d$r;
+
+    .line 19
+    .line 20
+    invoke-virtual {p1}, Landroid/widget/BaseAdapter;->notifyDataSetChanged()V
+
+    .line 21
+    .line 22
+    .line 23
+    goto :goto_2
+
+    .line 24
+    :cond_0
+    iget-object v1, p0, Landroidx/mediarouter/app/d;->S:Ljava/util/List;
+
+    .line 25
+    .line 26
+    invoke-static {v1, v0}, Landroidx/mediarouter/app/g;->i(Ljava/util/List;Ljava/util/List;)Z
+
+    .line 27
+    .line 28
+    .line 29
+    move-result v1
+
+    .line 30
+    if-eqz v1, :cond_1
+
+    .line 31
+    .line 32
+    iget-object p1, p0, Landroidx/mediarouter/app/d;->R:Landroidx/mediarouter/app/d$r;
+
+    .line 33
+    .line 34
+    invoke-virtual {p1}, Landroid/widget/BaseAdapter;->notifyDataSetChanged()V
+
+    .line 35
+    .line 36
+    .line 37
+    goto :goto_2
+
+    .line 38
+    :cond_1
+    const/4 v1, 0x0
+
+    .line 39
+    if-eqz p1, :cond_2
+
+    .line 40
+    .line 41
+    iget-object v2, p0, Landroidx/mediarouter/app/d;->Q:Landroidx/mediarouter/app/OverlayListView;
+
+    .line 42
+    .line 43
+    iget-object v3, p0, Landroidx/mediarouter/app/d;->R:Landroidx/mediarouter/app/d$r;
+
+    .line 44
+    .line 45
+    invoke-static {v2, v3}, Landroidx/mediarouter/app/g;->e(Landroid/widget/ListView;Landroid/widget/ArrayAdapter;)Ljava/util/HashMap;
+
+    .line 46
+    .line 47
+    .line 48
+    move-result-object v2
+
+    .line 49
+    goto :goto_0
+
+    .line 50
+    :cond_2
+    move-object v2, v1
+
+    .line 51
+    :goto_0
+    if-eqz p1, :cond_3
+
+    .line 52
+    .line 53
+    iget-object v3, p0, Landroidx/mediarouter/app/d;->t:Landroid/content/Context;
+
+    .line 54
+    .line 55
+    iget-object v4, p0, Landroidx/mediarouter/app/d;->Q:Landroidx/mediarouter/app/OverlayListView;
+
+    .line 56
+    .line 57
+    iget-object v5, p0, Landroidx/mediarouter/app/d;->R:Landroidx/mediarouter/app/d$r;
+
+    .line 58
+    .line 59
+    invoke-static {v3, v4, v5}, Landroidx/mediarouter/app/g;->d(Landroid/content/Context;Landroid/widget/ListView;Landroid/widget/ArrayAdapter;)Ljava/util/HashMap;
+
+    .line 60
+    .line 61
+    .line 62
+    move-result-object v3
+
+    .line 63
+    goto :goto_1
+
+    .line 64
+    :cond_3
+    move-object v3, v1
+
+    .line 65
+    :goto_1
+    iget-object v4, p0, Landroidx/mediarouter/app/d;->S:Ljava/util/List;
+
+    .line 66
+    .line 67
+    invoke-static {v4, v0}, Landroidx/mediarouter/app/g;->f(Ljava/util/List;Ljava/util/List;)Ljava/util/Set;
+
+    .line 68
+    .line 69
+    .line 70
+    move-result-object v4
+
+    .line 71
+    iput-object v4, p0, Landroidx/mediarouter/app/d;->T:Ljava/util/Set;
+
+    .line 72
+    .line 73
+    iget-object v4, p0, Landroidx/mediarouter/app/d;->S:Ljava/util/List;
+
+    .line 74
+    .line 75
+    invoke-static {v4, v0}, Landroidx/mediarouter/app/g;->g(Ljava/util/List;Ljava/util/List;)Ljava/util/Set;
+
+    .line 76
+    .line 77
+    .line 78
+    move-result-object v0
+
+    .line 79
+    iput-object v0, p0, Landroidx/mediarouter/app/d;->U:Ljava/util/Set;
+
+    .line 80
+    .line 81
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->S:Ljava/util/List;
+
+    .line 82
+    .line 83
+    const/4 v4, 0x0
+
+    .line 84
+    iget-object v5, p0, Landroidx/mediarouter/app/d;->T:Ljava/util/Set;
+
+    .line 85
+    .line 86
+    invoke-interface {v0, v4, v5}, Ljava/util/List;->addAll(ILjava/util/Collection;)Z
+
+    .line 87
+    .line 88
+    .line 89
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->S:Ljava/util/List;
+
+    .line 90
+    .line 91
+    iget-object v4, p0, Landroidx/mediarouter/app/d;->U:Ljava/util/Set;
+
+    .line 92
+    .line 93
+    invoke-interface {v0, v4}, Ljava/util/List;->removeAll(Ljava/util/Collection;)Z
+
+    .line 94
+    .line 95
+    .line 96
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->R:Landroidx/mediarouter/app/d$r;
+
+    .line 97
+    .line 98
+    invoke-virtual {v0}, Landroid/widget/BaseAdapter;->notifyDataSetChanged()V
+
+    .line 99
+    .line 100
+    .line 101
+    if-eqz p1, :cond_4
+
+    .line 102
+    .line 103
+    iget-boolean p1, p0, Landroidx/mediarouter/app/d;->q0:Z
+
+    .line 104
+    .line 105
+    if-eqz p1, :cond_4
+
+    .line 106
+    .line 107
+    iget-object p1, p0, Landroidx/mediarouter/app/d;->T:Ljava/util/Set;
+
+    .line 108
+    .line 109
+    invoke-interface {p1}, Ljava/util/Set;->size()I
+
+    .line 110
+    .line 111
+    .line 112
+    move-result p1
+
+    .line 113
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->U:Ljava/util/Set;
+
+    .line 114
+    .line 115
+    invoke-interface {v0}, Ljava/util/Set;->size()I
+
+    .line 116
+    .line 117
+    .line 118
+    move-result v0
+
+    .line 119
+    add-int/2addr p1, v0
+
+    .line 120
+    if-lez p1, :cond_4
+
+    .line 121
+    .line 122
+    invoke-direct {p0, v2, v3}, Landroidx/mediarouter/app/d;->m(Ljava/util/Map;Ljava/util/Map;)V
+
+    .line 123
+    .line 124
+    .line 125
+    goto :goto_2
+
+    .line 126
+    :cond_4
+    iput-object v1, p0, Landroidx/mediarouter/app/d;->T:Ljava/util/Set;
+
+    .line 127
+    .line 128
+    iput-object v1, p0, Landroidx/mediarouter/app/d;->U:Ljava/util/Set;
+
+    .line 129
+    .line 130
+    :goto_2
+    return-void
+.end method
+
+.method static I(Landroid/view/View;I)V
+    .locals 1
+
+    .line 1
+    invoke-virtual {p0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    .line 2
+    .line 3
+    .line 4
+    move-result-object v0
+
+    .line 5
+    iput p1, v0, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    .line 6
+    .line 7
+    invoke-virtual {p0, v0}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 8
+    .line 9
+    .line 10
+    return-void
+.end method
+
+.method private J(Landroid/support/v4/media/session/MediaSessionCompat$Token;)V
+    .locals 3
+
+    .line 1
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->e0:Landroid/support/v4/media/session/MediaControllerCompat;
+
+    .line 2
+    .line 3
+    const/4 v1, 0x0
+
+    .line 4
+    if-eqz v0, :cond_0
+
+    .line 5
+    .line 6
+    iget-object v2, p0, Landroidx/mediarouter/app/d;->f0:Landroidx/mediarouter/app/d$o;
+
+    .line 7
+    .line 8
+    invoke-virtual {v0, v2}, Landroid/support/v4/media/session/MediaControllerCompat;->g(Landroid/support/v4/media/session/MediaControllerCompat$a;)V
+
+    .line 9
+    .line 10
+    .line 11
+    iput-object v1, p0, Landroidx/mediarouter/app/d;->e0:Landroid/support/v4/media/session/MediaControllerCompat;
+
+    .line 12
+    .line 13
+    :cond_0
+    if-nez p1, :cond_1
+
+    .line 14
+    .line 15
+    return-void
+
+    .line 16
+    :cond_1
+    iget-boolean v0, p0, Landroidx/mediarouter/app/d;->v:Z
+
+    .line 17
+    .line 18
+    if-nez v0, :cond_2
+
+    .line 19
+    .line 20
+    return-void
+
+    .line 21
+    :cond_2
+    new-instance v0, Landroid/support/v4/media/session/MediaControllerCompat;
+
+    .line 22
+    .line 23
+    iget-object v2, p0, Landroidx/mediarouter/app/d;->t:Landroid/content/Context;
+
+    .line 24
+    .line 25
+    invoke-direct {v0, v2, p1}, Landroid/support/v4/media/session/MediaControllerCompat;-><init>(Landroid/content/Context;Landroid/support/v4/media/session/MediaSessionCompat$Token;)V
+
+    .line 26
+    .line 27
+    .line 28
+    iput-object v0, p0, Landroidx/mediarouter/app/d;->e0:Landroid/support/v4/media/session/MediaControllerCompat;
+
+    .line 29
+    .line 30
+    iget-object p1, p0, Landroidx/mediarouter/app/d;->f0:Landroidx/mediarouter/app/d$o;
+
+    .line 31
+    .line 32
+    invoke-virtual {v0, p1}, Landroid/support/v4/media/session/MediaControllerCompat;->e(Landroid/support/v4/media/session/MediaControllerCompat$a;)V
+
+    .line 33
+    .line 34
+    .line 35
+    iget-object p1, p0, Landroidx/mediarouter/app/d;->e0:Landroid/support/v4/media/session/MediaControllerCompat;
+
+    .line 36
+    .line 37
+    invoke-virtual {p1}, Landroid/support/v4/media/session/MediaControllerCompat;->a()Landroid/support/v4/media/MediaMetadataCompat;
+
+    .line 38
+    .line 39
+    .line 40
+    move-result-object p1
+
+    .line 41
+    if-nez p1, :cond_3
+
+    .line 42
+    .line 43
+    goto :goto_0
+
+    .line 44
+    :cond_3
+    invoke-virtual {p1}, Landroid/support/v4/media/MediaMetadataCompat;->e()Landroid/support/v4/media/MediaDescriptionCompat;
+
+    .line 45
+    .line 46
+    .line 47
+    move-result-object v1
+
+    .line 48
+    :goto_0
+    iput-object v1, p0, Landroidx/mediarouter/app/d;->h0:Landroid/support/v4/media/MediaDescriptionCompat;
+
+    .line 49
+    .line 50
+    iget-object p1, p0, Landroidx/mediarouter/app/d;->e0:Landroid/support/v4/media/session/MediaControllerCompat;
+
+    .line 51
+    .line 52
+    invoke-virtual {p1}, Landroid/support/v4/media/session/MediaControllerCompat;->b()Landroid/support/v4/media/session/PlaybackStateCompat;
+
+    .line 53
+    .line 54
+    .line 55
+    move-result-object p1
+
+    .line 56
+    iput-object p1, p0, Landroidx/mediarouter/app/d;->g0:Landroid/support/v4/media/session/PlaybackStateCompat;
+
+    .line 57
+    .line 58
+    invoke-virtual {p0}, Landroidx/mediarouter/app/d;->N()V
+
+    .line 59
+    .line 60
+    .line 61
+    const/4 p1, 0x0
+
+    .line 62
+    invoke-virtual {p0, p1}, Landroidx/mediarouter/app/d;->M(Z)V
+
+    .line 63
+    .line 64
+    .line 65
+    return-void
+.end method
+
+.method private R(Z)V
+    .locals 4
+
+    .line 1
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->P:Landroid/view/View;
+
+    .line 2
+    .line 3
+    iget-object v1, p0, Landroidx/mediarouter/app/d;->O:Landroid/widget/LinearLayout;
+
+    .line 4
+    .line 5
+    invoke-virtual {v1}, Landroid/view/View;->getVisibility()I
+
+    .line 6
+    .line 7
+    .line 8
+    move-result v1
+
+    .line 9
+    const/4 v2, 0x0
+
+    .line 10
+    const/16 v3, 0x8
+
+    .line 11
+    .line 12
+    if-nez v1, :cond_0
+
+    .line 13
+    .line 14
+    if-eqz p1, :cond_0
+
+    .line 15
+    .line 16
+    const/4 v1, 0x0
+
+    .line 17
+    goto :goto_0
+
+    .line 18
+    :cond_0
+    const/16 v1, 0x8
+
+    .line 19
+    .line 20
+    :goto_0
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    .line 21
+    .line 22
+    .line 23
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->M:Landroid/widget/LinearLayout;
+
+    .line 24
+    .line 25
+    iget-object v1, p0, Landroidx/mediarouter/app/d;->O:Landroid/widget/LinearLayout;
+
+    .line 26
+    .line 27
+    invoke-virtual {v1}, Landroid/view/View;->getVisibility()I
+
+    .line 28
+    .line 29
+    .line 30
+    move-result v1
+
+    .line 31
+    if-ne v1, v3, :cond_1
+
+    .line 32
+    .line 33
+    if-nez p1, :cond_1
+
+    .line 34
+    .line 35
+    const/16 v2, 0x8
+
+    .line 36
+    .line 37
+    :cond_1
+    invoke-virtual {v0, v2}, Landroid/view/View;->setVisibility(I)V
+
+    .line 38
+    .line 39
+    .line 40
+    return-void
+.end method
+
+.method private S()V
+    .locals 8
+
+    .line 1
+    invoke-direct {p0}, Landroidx/mediarouter/app/d;->p()Z
+
+    .line 2
+    .line 3
+    .line 4
+    move-result v0
+
+    .line 5
+    if-eqz v0, :cond_10
+
+    .line 6
+    .line 7
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->h0:Landroid/support/v4/media/MediaDescriptionCompat;
+
+    .line 8
+    .line 9
+    const/4 v1, 0x0
+
+    .line 10
+    if-nez v0, :cond_0
+
+    .line 11
+    .line 12
+    move-object v0, v1
+
+    .line 13
+    goto :goto_0
+
+    .line 14
+    :cond_0
+    invoke-virtual {v0}, Landroid/support/v4/media/MediaDescriptionCompat;->f()Ljava/lang/CharSequence;
+
+    .line 15
+    .line 16
+    .line 17
+    move-result-object v0
+
+    .line 18
+    :goto_0
+    invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    .line 19
+    .line 20
+    .line 21
+    move-result v2
+
+    .line 22
+    const/4 v3, 0x1
+
+    .line 23
+    xor-int/2addr v2, v3
+
+    .line 24
+    iget-object v4, p0, Landroidx/mediarouter/app/d;->h0:Landroid/support/v4/media/MediaDescriptionCompat;
+
+    .line 25
+    .line 26
+    if-nez v4, :cond_1
+
+    .line 27
+    .line 28
+    goto :goto_1
+
+    .line 29
+    :cond_1
+    invoke-virtual {v4}, Landroid/support/v4/media/MediaDescriptionCompat;->e()Ljava/lang/CharSequence;
+
+    .line 30
+    .line 31
+    .line 32
+    move-result-object v1
+
+    .line 33
+    :goto_1
+    invoke-static {v1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    .line 34
+    .line 35
+    .line 36
+    move-result v4
+
+    .line 37
+    xor-int/2addr v4, v3
+
+    .line 38
+    iget-object v5, p0, Landroidx/mediarouter/app/d;->s:Lr0/t0$i;
+
+    .line 39
+    .line 40
+    invoke-virtual {v5}, Lr0/t0$i;->p()I
+
+    .line 41
+    .line 42
+    .line 43
+    move-result v5
+
+    .line 44
+    const/4 v6, -0x1
+
+    .line 45
+    const/4 v7, 0x0
+
+    .line 46
+    if-eq v5, v6, :cond_3
+
+    .line 47
+    .line 48
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->I:Landroid/widget/TextView;
+
+    .line 49
+    .line 50
+    sget v1, Lq0/j;->f:I
+
+    .line 51
+    .line 52
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(I)V
+
+    .line 53
+    .line 54
+    .line 55
+    :goto_2
+    const/4 v0, 0x1
+
+    .line 56
+    :cond_2
+    const/4 v1, 0x0
+
+    .line 57
+    goto :goto_5
+
+    .line 58
+    :cond_3
+    iget-object v5, p0, Landroidx/mediarouter/app/d;->g0:Landroid/support/v4/media/session/PlaybackStateCompat;
+
+    .line 59
+    .line 60
+    if-eqz v5, :cond_7
+
+    .line 61
+    .line 62
+    invoke-virtual {v5}, Landroid/support/v4/media/session/PlaybackStateCompat;->g()I
+
+    .line 63
+    .line 64
+    .line 65
+    move-result v5
+
+    .line 66
+    if-nez v5, :cond_4
+
+    .line 67
+    .line 68
+    goto :goto_4
+
+    .line 69
+    :cond_4
+    if-nez v2, :cond_5
+
+    .line 70
+    .line 71
+    if-nez v4, :cond_5
+
+    .line 72
+    .line 73
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->I:Landroid/widget/TextView;
+
+    .line 74
+    .line 75
+    sget v1, Lq0/j;->j:I
+
+    .line 76
+    .line 77
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(I)V
+
+    .line 78
+    .line 79
+    .line 80
+    goto :goto_2
+
+    .line 81
+    :cond_5
+    if-eqz v2, :cond_6
+
+    .line 82
+    .line 83
+    iget-object v2, p0, Landroidx/mediarouter/app/d;->I:Landroid/widget/TextView;
+
+    .line 84
+    .line 85
+    invoke-virtual {v2, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 86
+    .line 87
+    .line 88
+    const/4 v0, 0x1
+
+    .line 89
+    goto :goto_3
+
+    .line 90
+    :cond_6
+    const/4 v0, 0x0
+
+    .line 91
+    :goto_3
+    if-eqz v4, :cond_2
+
+    .line 92
+    .line 93
+    iget-object v2, p0, Landroidx/mediarouter/app/d;->J:Landroid/widget/TextView;
+
+    .line 94
+    .line 95
+    invoke-virtual {v2, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 96
+    .line 97
+    .line 98
+    const/4 v1, 0x1
+
+    .line 99
+    goto :goto_5
+
+    .line 100
+    :cond_7
+    :goto_4
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->I:Landroid/widget/TextView;
+
+    .line 101
+    .line 102
+    sget v1, Lq0/j;->k:I
+
+    .line 103
+    .line 104
+    invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(I)V
+
+    .line 105
+    .line 106
+    .line 107
+    goto :goto_2
+
+    .line 108
+    :goto_5
+    iget-object v2, p0, Landroidx/mediarouter/app/d;->I:Landroid/widget/TextView;
+
+    .line 109
+    .line 110
+    const/16 v4, 0x8
+
+    .line 111
+    .line 112
+    if-eqz v0, :cond_8
+
+    .line 113
+    .line 114
+    const/4 v0, 0x0
+
+    .line 115
+    goto :goto_6
+
+    .line 116
+    :cond_8
+    const/16 v0, 0x8
+
+    .line 117
+    .line 118
+    :goto_6
+    invoke-virtual {v2, v0}, Landroid/view/View;->setVisibility(I)V
+
+    .line 119
+    .line 120
+    .line 121
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->J:Landroid/widget/TextView;
+
+    .line 122
+    .line 123
+    if-eqz v1, :cond_9
+
+    .line 124
+    .line 125
+    const/4 v1, 0x0
+
+    .line 126
+    goto :goto_7
+
+    .line 127
+    :cond_9
+    const/16 v1, 0x8
+
+    .line 128
+    .line 129
+    :goto_7
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    .line 130
+    .line 131
+    .line 132
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->g0:Landroid/support/v4/media/session/PlaybackStateCompat;
+
+    .line 133
+    .line 134
+    if-eqz v0, :cond_10
+
+    .line 135
+    .line 136
+    invoke-virtual {v0}, Landroid/support/v4/media/session/PlaybackStateCompat;->g()I
+
+    .line 137
+    .line 138
+    .line 139
+    move-result v0
+
+    .line 140
+    const/4 v1, 0x6
+
+    .line 141
+    if-eq v0, v1, :cond_b
+
+    .line 142
+    .line 143
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->g0:Landroid/support/v4/media/session/PlaybackStateCompat;
+
+    .line 144
+    .line 145
+    invoke-virtual {v0}, Landroid/support/v4/media/session/PlaybackStateCompat;->g()I
+
+    .line 146
+    .line 147
+    .line 148
+    move-result v0
+
+    .line 149
+    const/4 v1, 0x3
+
+    .line 150
+    if-ne v0, v1, :cond_a
+
+    .line 151
+    .line 152
+    goto :goto_8
+
+    .line 153
+    :cond_a
+    const/4 v0, 0x0
+
+    .line 154
+    goto :goto_9
+
+    .line 155
+    :cond_b
+    :goto_8
+    const/4 v0, 0x1
+
+    .line 156
+    :goto_9
+    iget-object v1, p0, Landroidx/mediarouter/app/d;->A:Landroid/widget/ImageButton;
+
+    .line 157
+    .line 158
+    invoke-virtual {v1}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    .line 159
+    .line 160
+    .line 161
+    move-result-object v1
+
+    .line 162
+    if-eqz v0, :cond_c
+
+    .line 163
+    .line 164
+    invoke-virtual {p0}, Landroidx/mediarouter/app/d;->B()Z
+
+    .line 165
+    .line 166
+    .line 167
+    move-result v2
+
+    .line 168
+    if-eqz v2, :cond_c
+
+    .line 169
+    .line 170
+    sget v0, Lq0/a;->c:I
+
+    .line 171
+    .line 172
+    sget v2, Lq0/j;->l:I
+
+    .line 173
+    .line 174
+    goto :goto_a
+
+    .line 175
+    :cond_c
+    if-eqz v0, :cond_d
+
+    .line 176
+    .line 177
+    invoke-virtual {p0}, Landroidx/mediarouter/app/d;->D()Z
+
+    .line 178
+    .line 179
+    .line 180
+    move-result v2
+
+    .line 181
+    if-eqz v2, :cond_d
+
+    .line 182
+    .line 183
+    sget v0, Lq0/a;->g:I
+
+    .line 184
+    .line 185
+    sget v2, Lq0/j;->n:I
+
+    .line 186
+    .line 187
+    goto :goto_a
+
+    .line 188
+    :cond_d
+    if-nez v0, :cond_e
+
+    .line 189
+    .line 190
+    invoke-virtual {p0}, Landroidx/mediarouter/app/d;->C()Z
+
+    .line 191
+    .line 192
+    .line 193
+    move-result v0
+
+    .line 194
+    if-eqz v0, :cond_e
+
+    .line 195
+    .line 196
+    sget v0, Lq0/a;->d:I
+
+    .line 197
+    .line 198
+    sget v2, Lq0/j;->m:I
+
+    .line 199
+    .line 200
+    goto :goto_a
+
+    .line 201
+    :cond_e
+    const/4 v0, 0x0
+
+    .line 202
+    const/4 v2, 0x0
+
+    .line 203
+    const/4 v3, 0x0
+
+    .line 204
+    :goto_a
+    iget-object v5, p0, Landroidx/mediarouter/app/d;->A:Landroid/widget/ImageButton;
+
+    .line 205
+    .line 206
+    if-eqz v3, :cond_f
+
+    .line 207
+    .line 208
+    goto :goto_b
+
+    .line 209
+    :cond_f
+    const/16 v7, 0x8
+
+    .line 210
+    .line 211
+    :goto_b
+    invoke-virtual {v5, v7}, Landroid/view/View;->setVisibility(I)V
+
+    .line 212
+    .line 213
+    .line 214
+    if-eqz v3, :cond_10
+
+    .line 215
+    .line 216
+    iget-object v3, p0, Landroidx/mediarouter/app/d;->A:Landroid/widget/ImageButton;
+
+    .line 217
+    .line 218
+    invoke-static {v1, v0}, Landroidx/mediarouter/app/j;->p(Landroid/content/Context;I)I
+
+    .line 219
+    .line 220
+    .line 221
+    move-result v0
+
+    .line 222
+    invoke-virtual {v3, v0}, Landroid/widget/ImageView;->setImageResource(I)V
+
+    .line 223
+    .line 224
+    .line 225
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->A:Landroid/widget/ImageButton;
+
+    .line 226
+    .line 227
+    invoke-virtual {v1}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    .line 228
+    .line 229
+    .line 230
+    move-result-object v1
+
+    .line 231
+    invoke-virtual {v1, v2}, Landroid/content/res/Resources;->getText(I)Ljava/lang/CharSequence;
+
+    .line 232
+    .line 233
+    .line 234
+    move-result-object v1
+
+    .line 235
+    invoke-virtual {v0, v1}, Landroid/view/View;->setContentDescription(Ljava/lang/CharSequence;)V
+
+    .line 236
+    .line 237
+    .line 238
+    :cond_10
+    return-void
+.end method
+
+.method private T()V
+    .locals 4
+
+    .line 1
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->s:Lr0/t0$i;
+
+    .line 2
+    .line 3
+    invoke-virtual {p0, v0}, Landroidx/mediarouter/app/d;->E(Lr0/t0$i;)Z
+
+    .line 4
+    .line 5
+    .line 6
+    move-result v0
+
+    .line 7
+    const/16 v1, 0x8
+
+    .line 8
+    .line 9
+    if-eqz v0, :cond_1
+
+    .line 10
+    .line 11
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->O:Landroid/widget/LinearLayout;
+
+    .line 12
+    .line 13
+    invoke-virtual {v0}, Landroid/view/View;->getVisibility()I
+
+    .line 14
+    .line 15
+    .line 16
+    move-result v0
+
+    .line 17
+    if-ne v0, v1, :cond_2
+
+    .line 18
+    .line 19
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->O:Landroid/widget/LinearLayout;
+
+    .line 20
+    .line 21
+    const/4 v2, 0x0
+
+    .line 22
+    invoke-virtual {v0, v2}, Landroid/view/View;->setVisibility(I)V
+
+    .line 23
+    .line 24
+    .line 25
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->W:Landroid/widget/SeekBar;
+
+    .line 26
+    .line 27
+    iget-object v3, p0, Landroidx/mediarouter/app/d;->s:Lr0/t0$i;
+
+    .line 28
+    .line 29
+    invoke-virtual {v3}, Lr0/t0$i;->u()I
+
+    .line 30
+    .line 31
+    .line 32
+    move-result v3
+
+    .line 33
+    invoke-virtual {v0, v3}, Landroid/widget/ProgressBar;->setMax(I)V
+
+    .line 34
+    .line 35
+    .line 36
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->W:Landroid/widget/SeekBar;
+
+    .line 37
+    .line 38
+    iget-object v3, p0, Landroidx/mediarouter/app/d;->s:Lr0/t0$i;
+
+    .line 39
+    .line 40
+    invoke-virtual {v3}, Lr0/t0$i;->s()I
+
+    .line 41
+    .line 42
+    .line 43
+    move-result v3
+
+    .line 44
+    invoke-virtual {v0, v3}, Landroid/widget/ProgressBar;->setProgress(I)V
+
+    .line 45
+    .line 46
+    .line 47
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->C:Landroidx/mediarouter/app/MediaRouteExpandCollapseButton;
+
+    .line 48
+    .line 49
+    iget-object v3, p0, Landroidx/mediarouter/app/d;->s:Lr0/t0$i;
+
+    .line 50
+    .line 51
+    invoke-virtual {v3}, Lr0/t0$i;->y()Z
+
+    .line 52
+    .line 53
+    .line 54
+    move-result v3
+
+    .line 55
+    if-eqz v3, :cond_0
+
+    .line 56
+    .line 57
+    const/4 v1, 0x0
+
+    .line 58
+    :cond_0
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    .line 59
+    .line 60
+    .line 61
+    goto :goto_0
+
+    .line 62
+    :cond_1
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->O:Landroid/widget/LinearLayout;
+
+    .line 63
+    .line 64
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    .line 65
+    .line 66
+    .line 67
+    :cond_2
+    :goto_0
+    return-void
+.end method
+
+.method private static V(Landroid/net/Uri;Landroid/net/Uri;)Z
+    .locals 2
+
+    .line 1
+    const/4 v0, 0x1
+
+    .line 2
+    if-eqz p0, :cond_0
+
+    .line 3
+    .line 4
+    invoke-virtual {p0, p1}, Landroid/net/Uri;->equals(Ljava/lang/Object;)Z
+
+    .line 5
+    .line 6
+    .line 7
+    move-result v1
+
+    .line 8
+    if-eqz v1, :cond_0
+
+    .line 9
+    .line 10
+    return v0
+
+    .line 11
+    :cond_0
+    if-nez p0, :cond_1
+
+    .line 12
+    .line 13
+    if-nez p1, :cond_1
+
+    .line 14
+    .line 15
+    return v0
+
+    .line 16
+    :cond_1
+    const/4 p0, 0x0
+
+    .line 17
+    return p0
+.end method
+
+.method private m(Ljava/util/Map;Ljava/util/Map;)V
+    .locals 2
+
+    .line 1
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->Q:Landroidx/mediarouter/app/OverlayListView;
+
+    .line 2
+    .line 3
+    const/4 v1, 0x0
+
+    .line 4
+    invoke-virtual {v0, v1}, Landroid/view/View;->setEnabled(Z)V
+
+    .line 5
+    .line 6
+    .line 7
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->Q:Landroidx/mediarouter/app/OverlayListView;
+
+    .line 8
+    .line 9
+    invoke-virtual {v0}, Landroid/view/View;->requestLayout()V
+
+    .line 10
+    .line 11
+    .line 12
+    const/4 v0, 0x1
+
+    .line 13
+    iput-boolean v0, p0, Landroidx/mediarouter/app/d;->r0:Z
+
+    .line 14
+    .line 15
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->Q:Landroidx/mediarouter/app/OverlayListView;
+
+    .line 16
+    .line 17
+    invoke-virtual {v0}, Landroid/view/View;->getViewTreeObserver()Landroid/view/ViewTreeObserver;
+
+    .line 18
+    .line 19
+    .line 20
+    move-result-object v0
+
+    .line 21
+    new-instance v1, Landroidx/mediarouter/app/d$k;
+
+    .line 22
+    .line 23
+    invoke-direct {v1, p0, p1, p2}, Landroidx/mediarouter/app/d$k;-><init>(Landroidx/mediarouter/app/d;Ljava/util/Map;Ljava/util/Map;)V
+
+    .line 24
+    .line 25
+    .line 26
+    invoke-virtual {v0, v1}, Landroid/view/ViewTreeObserver;->addOnGlobalLayoutListener(Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;)V
+
+    .line 27
+    .line 28
+    .line 29
+    return-void
+.end method
+
+.method private o(Landroid/view/View;I)V
+    .locals 4
+
+    .line 1
+    invoke-static {p1}, Landroidx/mediarouter/app/d;->w(Landroid/view/View;)I
+
+    .line 2
+    .line 3
+    .line 4
+    move-result v0
+
+    .line 5
+    new-instance v1, Landroidx/mediarouter/app/d$j;
+
+    .line 6
+    .line 7
+    invoke-direct {v1, p0, v0, p2, p1}, Landroidx/mediarouter/app/d$j;-><init>(Landroidx/mediarouter/app/d;IILandroid/view/View;)V
+
+    .line 8
+    .line 9
+    .line 10
+    iget p2, p0, Landroidx/mediarouter/app/d;->t0:I
+
+    .line 11
+    .line 12
+    int-to-long v2, p2
+
+    .line 13
+    invoke-virtual {v1, v2, v3}, Landroid/view/animation/Animation;->setDuration(J)V
+
+    .line 14
+    .line 15
+    .line 16
+    sget p2, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    .line 17
+    .line 18
+    const/16 v0, 0x15
+
+    .line 19
+    .line 20
+    if-lt p2, v0, :cond_0
+
+    .line 21
+    .line 22
+    iget-object p2, p0, Landroidx/mediarouter/app/d;->w0:Landroid/view/animation/Interpolator;
+
+    .line 23
+    .line 24
+    invoke-virtual {v1, p2}, Landroid/view/animation/Animation;->setInterpolator(Landroid/view/animation/Interpolator;)V
+
+    .line 25
+    .line 26
+    .line 27
+    :cond_0
+    invoke-virtual {p1, v1}, Landroid/view/View;->startAnimation(Landroid/view/animation/Animation;)V
+
+    .line 28
+    .line 29
+    .line 30
+    return-void
+.end method
+
+.method private p()Z
+    .locals 1
+
+    .line 1
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->x:Landroid/view/View;
+
+    .line 2
+    .line 3
+    if-nez v0, :cond_1
+
+    .line 4
+    .line 5
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->h0:Landroid/support/v4/media/MediaDescriptionCompat;
+
+    .line 6
+    .line 7
+    if-nez v0, :cond_0
+
+    .line 8
+    .line 9
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->g0:Landroid/support/v4/media/session/PlaybackStateCompat;
+
+    .line 10
+    .line 11
+    if-eqz v0, :cond_1
+
+    .line 12
+    .line 13
+    :cond_0
+    const/4 v0, 0x1
+
+    .line 14
+    goto :goto_0
+
+    .line 15
+    :cond_1
+    const/4 v0, 0x0
+
+    .line 16
+    :goto_0
+    return v0
+.end method
+
+.method private s()V
+    .locals 8
+
+    .line 1
+    new-instance v0, Landroidx/mediarouter/app/d$c;
+
+    .line 2
+    .line 3
+    invoke-direct {v0, p0}, Landroidx/mediarouter/app/d$c;-><init>(Landroidx/mediarouter/app/d;)V
+
+    .line 4
+    .line 5
+    .line 6
+    iget-object v1, p0, Landroidx/mediarouter/app/d;->Q:Landroidx/mediarouter/app/OverlayListView;
+
+    .line 7
+    .line 8
+    invoke-virtual {v1}, Landroid/widget/AdapterView;->getFirstVisiblePosition()I
+
+    .line 9
+    .line 10
+    .line 11
+    move-result v1
+
+    .line 12
+    const/4 v2, 0x0
+
+    .line 13
+    const/4 v3, 0x0
+
+    .line 14
+    :goto_0
+    iget-object v4, p0, Landroidx/mediarouter/app/d;->Q:Landroidx/mediarouter/app/OverlayListView;
+
+    .line 15
+    .line 16
+    invoke-virtual {v4}, Landroid/view/ViewGroup;->getChildCount()I
+
+    .line 17
+    .line 18
+    .line 19
+    move-result v4
+
+    .line 20
+    if-ge v2, v4, :cond_2
+
+    .line 21
+    .line 22
+    iget-object v4, p0, Landroidx/mediarouter/app/d;->Q:Landroidx/mediarouter/app/OverlayListView;
+
+    .line 23
+    .line 24
+    invoke-virtual {v4, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    .line 25
+    .line 26
+    .line 27
+    move-result-object v4
+
+    .line 28
+    add-int v5, v1, v2
+
+    .line 29
+    .line 30
+    iget-object v6, p0, Landroidx/mediarouter/app/d;->R:Landroidx/mediarouter/app/d$r;
+
+    .line 31
+    .line 32
+    invoke-interface {v6, v5}, Landroid/widget/Adapter;->getItem(I)Ljava/lang/Object;
+
+    .line 33
+    .line 34
+    .line 35
+    move-result-object v5
+
+    .line 36
+    check-cast v5, Lr0/t0$i;
+
+    .line 37
+    .line 38
+    iget-object v6, p0, Landroidx/mediarouter/app/d;->T:Ljava/util/Set;
+
+    .line 39
+    .line 40
+    invoke-interface {v6, v5}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+
+    .line 41
+    .line 42
+    .line 43
+    move-result v5
+
+    .line 44
+    if-eqz v5, :cond_1
+
+    .line 45
+    .line 46
+    new-instance v5, Landroid/view/animation/AlphaAnimation;
+
+    .line 47
+    .line 48
+    const/4 v6, 0x0
+
+    .line 49
+    const/high16 v7, 0x3f800000    # 1.0f
+
+    .line 50
+    .line 51
+    invoke-direct {v5, v6, v7}, Landroid/view/animation/AlphaAnimation;-><init>(FF)V
+
+    .line 52
+    .line 53
+    .line 54
+    iget v6, p0, Landroidx/mediarouter/app/d;->u0:I
+
+    .line 55
+    .line 56
+    int-to-long v6, v6
+
+    .line 57
+    invoke-virtual {v5, v6, v7}, Landroid/view/animation/Animation;->setDuration(J)V
+
+    .line 58
+    .line 59
+    .line 60
+    const/4 v6, 0x1
+
+    .line 61
+    invoke-virtual {v5, v6}, Landroid/view/animation/Animation;->setFillEnabled(Z)V
+
+    .line 62
+    .line 63
+    .line 64
+    invoke-virtual {v5, v6}, Landroid/view/animation/Animation;->setFillAfter(Z)V
+
+    .line 65
+    .line 66
+    .line 67
+    if-nez v3, :cond_0
+
+    .line 68
+    .line 69
+    invoke-virtual {v5, v0}, Landroid/view/animation/Animation;->setAnimationListener(Landroid/view/animation/Animation$AnimationListener;)V
+
+    .line 70
+    .line 71
+    .line 72
+    const/4 v3, 0x1
+
+    .line 73
+    :cond_0
+    invoke-virtual {v4}, Landroid/view/View;->clearAnimation()V
+
+    .line 74
+    .line 75
+    .line 76
+    invoke-virtual {v4, v5}, Landroid/view/View;->startAnimation(Landroid/view/animation/Animation;)V
+
+    .line 77
+    .line 78
+    .line 79
+    :cond_1
+    add-int/lit8 v2, v2, 0x1
+
+    .line 80
+    .line 81
+    goto :goto_0
+
+    .line 82
+    :cond_2
+    return-void
+.end method
+
+.method private static w(Landroid/view/View;)I
+    .locals 0
+
+    .line 1
+    invoke-virtual {p0}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    .line 2
+    .line 3
+    .line 4
+    move-result-object p0
+
+    .line 5
+    iget p0, p0, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    .line 6
+    .line 7
+    return p0
+.end method
+
+.method private x(Z)I
+    .locals 3
+
+    .line 1
+    const/4 v0, 0x0
+
+    .line 2
+    if-nez p1, :cond_0
+
+    .line 3
+    .line 4
+    iget-object v1, p0, Landroidx/mediarouter/app/d;->O:Landroid/widget/LinearLayout;
+
+    .line 5
+    .line 6
+    invoke-virtual {v1}, Landroid/view/View;->getVisibility()I
+
+    .line 7
+    .line 8
+    .line 9
+    move-result v1
+
+    .line 10
+    if-nez v1, :cond_3
+
+    .line 11
+    .line 12
+    :cond_0
+    iget-object v1, p0, Landroidx/mediarouter/app/d;->M:Landroid/widget/LinearLayout;
+
+    .line 13
+    .line 14
+    invoke-virtual {v1}, Landroid/view/View;->getPaddingTop()I
+
+    .line 15
+    .line 16
+    .line 17
+    move-result v1
+
+    .line 18
+    iget-object v2, p0, Landroidx/mediarouter/app/d;->M:Landroid/widget/LinearLayout;
+
+    .line 19
+    .line 20
+    invoke-virtual {v2}, Landroid/view/View;->getPaddingBottom()I
+
+    .line 21
+    .line 22
+    .line 23
+    move-result v2
+
+    .line 24
+    add-int/2addr v1, v2
+
+    .line 25
+    add-int/2addr v0, v1
+
+    .line 26
+    if-eqz p1, :cond_1
+
+    .line 27
+    .line 28
+    iget-object v1, p0, Landroidx/mediarouter/app/d;->N:Landroid/widget/RelativeLayout;
+
+    .line 29
+    .line 30
+    invoke-virtual {v1}, Landroid/view/View;->getMeasuredHeight()I
+
+    .line 31
+    .line 32
+    .line 33
+    move-result v1
+
+    .line 34
+    add-int/2addr v0, v1
+
+    .line 35
+    :cond_1
+    iget-object v1, p0, Landroidx/mediarouter/app/d;->O:Landroid/widget/LinearLayout;
+
+    .line 36
+    .line 37
+    invoke-virtual {v1}, Landroid/view/View;->getVisibility()I
+
+    .line 38
+    .line 39
+    .line 40
+    move-result v1
+
+    .line 41
+    if-nez v1, :cond_2
+
+    .line 42
+    .line 43
+    iget-object v1, p0, Landroidx/mediarouter/app/d;->O:Landroid/widget/LinearLayout;
+
+    .line 44
+    .line 45
+    invoke-virtual {v1}, Landroid/view/View;->getMeasuredHeight()I
+
+    .line 46
+    .line 47
+    .line 48
+    move-result v1
+
+    .line 49
+    add-int/2addr v0, v1
+
+    .line 50
+    :cond_2
+    if-eqz p1, :cond_3
+
+    .line 51
+    .line 52
+    iget-object p1, p0, Landroidx/mediarouter/app/d;->O:Landroid/widget/LinearLayout;
+
+    .line 53
+    .line 54
+    invoke-virtual {p1}, Landroid/view/View;->getVisibility()I
+
+    .line 55
+    .line 56
+    .line 57
+    move-result p1
+
+    .line 58
+    if-nez p1, :cond_3
+
+    .line 59
+    .line 60
+    iget-object p1, p0, Landroidx/mediarouter/app/d;->P:Landroid/view/View;
+
+    .line 61
+    .line 62
+    invoke-virtual {p1}, Landroid/view/View;->getMeasuredHeight()I
+
+    .line 63
+    .line 64
+    .line 65
+    move-result p1
+
+    .line 66
+    add-int/2addr v0, p1
+
+    .line 67
+    :cond_3
+    return v0
+.end method
+
+.method static y(Landroid/graphics/Bitmap;)Z
+    .locals 0
+
+    .line 1
+    if-eqz p0, :cond_0
+
+    .line 2
+    .line 3
+    invoke-virtual {p0}, Landroid/graphics/Bitmap;->isRecycled()Z
+
+    .line 4
+    .line 5
+    .line 6
+    move-result p0
+
+    .line 7
+    if-eqz p0, :cond_0
+
+    .line 8
+    .line 9
+    const/4 p0, 0x1
+
+    .line 10
+    goto :goto_0
+
+    .line 11
+    :cond_0
+    const/4 p0, 0x0
+
+    .line 12
+    :goto_0
+    return p0
+.end method
+
+.method private z()Z
+    .locals 5
+
+    .line 1
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->h0:Landroid/support/v4/media/MediaDescriptionCompat;
+
+    .line 2
+    .line 3
+    const/4 v1, 0x0
+
+    .line 4
+    if-nez v0, :cond_0
+
+    .line 5
+    .line 6
+    move-object v0, v1
+
+    .line 7
+    goto :goto_0
+
+    .line 8
+    :cond_0
+    invoke-virtual {v0}, Landroid/support/v4/media/MediaDescriptionCompat;->b()Landroid/graphics/Bitmap;
+
+    .line 9
+    .line 10
+    .line 11
+    move-result-object v0
+
+    .line 12
+    :goto_0
+    iget-object v2, p0, Landroidx/mediarouter/app/d;->h0:Landroid/support/v4/media/MediaDescriptionCompat;
+
+    .line 13
+    .line 14
+    if-nez v2, :cond_1
+
+    .line 15
+    .line 16
+    goto :goto_1
+
+    .line 17
+    :cond_1
+    invoke-virtual {v2}, Landroid/support/v4/media/MediaDescriptionCompat;->c()Landroid/net/Uri;
+
+    .line 18
+    .line 19
+    .line 20
+    move-result-object v1
+
+    .line 21
+    :goto_1
+    iget-object v2, p0, Landroidx/mediarouter/app/d;->i0:Landroidx/mediarouter/app/d$n;
+
+    .line 22
+    .line 23
+    if-nez v2, :cond_2
+
+    .line 24
+    .line 25
+    iget-object v2, p0, Landroidx/mediarouter/app/d;->j0:Landroid/graphics/Bitmap;
+
+    .line 26
+    .line 27
+    goto :goto_2
+
+    .line 28
+    :cond_2
+    invoke-virtual {v2}, Landroidx/mediarouter/app/d$n;->b()Landroid/graphics/Bitmap;
+
+    .line 29
+    .line 30
+    .line 31
+    move-result-object v2
+
+    .line 32
+    :goto_2
+    iget-object v3, p0, Landroidx/mediarouter/app/d;->i0:Landroidx/mediarouter/app/d$n;
+
+    .line 33
+    .line 34
+    if-nez v3, :cond_3
+
+    .line 35
+    .line 36
+    iget-object v3, p0, Landroidx/mediarouter/app/d;->k0:Landroid/net/Uri;
+
+    .line 37
+    .line 38
+    goto :goto_3
+
+    .line 39
+    :cond_3
+    invoke-virtual {v3}, Landroidx/mediarouter/app/d$n;->c()Landroid/net/Uri;
+
+    .line 40
+    .line 41
+    .line 42
+    move-result-object v3
+
+    .line 43
+    :goto_3
+    const/4 v4, 0x1
+
+    .line 44
+    if-eq v2, v0, :cond_4
+
+    .line 45
+    .line 46
+    return v4
+
+    .line 47
+    :cond_4
+    if-nez v2, :cond_5
+
+    .line 48
+    .line 49
+    invoke-static {v3, v1}, Landroidx/mediarouter/app/d;->V(Landroid/net/Uri;Landroid/net/Uri;)Z
+
+    .line 50
+    .line 51
+    .line 52
+    move-result v0
+
+    .line 53
+    if-nez v0, :cond_5
+
+    .line 54
+    .line 55
+    return v4
+
+    .line 56
+    :cond_5
+    const/4 v0, 0x0
+
+    .line 57
+    return v0
+.end method
+
+
+# virtual methods
+.method B()Z
+    .locals 5
+
+    .line 1
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->g0:Landroid/support/v4/media/session/PlaybackStateCompat;
+
+    .line 2
+    .line 3
+    invoke-virtual {v0}, Landroid/support/v4/media/session/PlaybackStateCompat;->b()J
+
+    .line 4
+    .line 5
+    .line 6
+    move-result-wide v0
+
+    .line 7
+    const-wide/16 v2, 0x202
+
+    .line 8
+    .line 9
+    and-long/2addr v0, v2
+
+    .line 10
+    const-wide/16 v2, 0x0
+
+    .line 11
+    .line 12
+    cmp-long v4, v0, v2
+
+    .line 13
+    .line 14
+    if-eqz v4, :cond_0
+
+    .line 15
+    .line 16
+    const/4 v0, 0x1
+
+    .line 17
+    goto :goto_0
+
+    .line 18
+    :cond_0
+    const/4 v0, 0x0
+
+    .line 19
+    :goto_0
+    return v0
+.end method
+
+.method C()Z
+    .locals 5
+
+    .line 1
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->g0:Landroid/support/v4/media/session/PlaybackStateCompat;
+
+    .line 2
+    .line 3
+    invoke-virtual {v0}, Landroid/support/v4/media/session/PlaybackStateCompat;->b()J
+
+    .line 4
+    .line 5
+    .line 6
+    move-result-wide v0
+
+    .line 7
+    const-wide/16 v2, 0x204
+
+    .line 8
+    .line 9
+    and-long/2addr v0, v2
+
+    .line 10
+    const-wide/16 v2, 0x0
+
+    .line 11
+    .line 12
+    cmp-long v4, v0, v2
+
+    .line 13
+    .line 14
+    if-eqz v4, :cond_0
+
+    .line 15
+    .line 16
+    const/4 v0, 0x1
+
+    .line 17
+    goto :goto_0
+
+    .line 18
+    :cond_0
+    const/4 v0, 0x0
+
+    .line 19
+    :goto_0
+    return v0
+.end method
+
+.method D()Z
+    .locals 5
+
+    .line 1
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->g0:Landroid/support/v4/media/session/PlaybackStateCompat;
+
+    .line 2
+    .line 3
+    invoke-virtual {v0}, Landroid/support/v4/media/session/PlaybackStateCompat;->b()J
+
+    .line 4
+    .line 5
+    .line 6
+    move-result-wide v0
+
+    .line 7
+    const-wide/16 v2, 0x1
+
+    .line 8
+    .line 9
+    and-long/2addr v0, v2
+
+    .line 10
+    const-wide/16 v2, 0x0
+
+    .line 11
+    .line 12
+    cmp-long v4, v0, v2
+
+    .line 13
+    .line 14
+    if-eqz v4, :cond_0
+
+    .line 15
+    .line 16
+    const/4 v0, 0x1
+
+    .line 17
+    goto :goto_0
+
+    .line 18
+    :cond_0
+    const/4 v0, 0x0
+
+    .line 19
+    :goto_0
+    return v0
+.end method
+
+.method E(Lr0/t0$i;)Z
+    .locals 1
+
+    .line 1
+    iget-boolean v0, p0, Landroidx/mediarouter/app/d;->L:Z
+
+    .line 2
+    .line 3
+    if-eqz v0, :cond_0
+
+    .line 4
+    .line 5
+    invoke-virtual {p1}, Lr0/t0$i;->t()I
+
+    .line 6
+    .line 7
+    .line 8
+    move-result p1
+
+    .line 9
+    const/4 v0, 0x1
+
+    .line 10
+    if-ne p1, v0, :cond_0
+
+    .line 11
+    .line 12
+    goto :goto_0
+
+    .line 13
+    :cond_0
+    const/4 v0, 0x0
+
+    .line 14
+    :goto_0
+    return v0
+.end method
+
+.method F()V
+    .locals 2
+
+    .line 1
+    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    .line 2
+    .line 3
+    const/16 v1, 0x15
+
+    .line 4
+    .line 5
+    if-lt v0, v1, :cond_1
+
+    .line 6
+    .line 7
+    iget-boolean v0, p0, Landroidx/mediarouter/app/d;->q0:Z
+
+    .line 8
+    .line 9
+    if-eqz v0, :cond_0
+
+    .line 10
+    .line 11
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->x0:Landroid/view/animation/Interpolator;
+
+    .line 12
+    .line 13
+    goto :goto_0
+
+    .line 14
+    :cond_0
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->y0:Landroid/view/animation/Interpolator;
+
+    .line 15
+    .line 16
+    :goto_0
+    iput-object v0, p0, Landroidx/mediarouter/app/d;->w0:Landroid/view/animation/Interpolator;
+
+    .line 17
+    .line 18
+    goto :goto_1
+
+    .line 19
+    :cond_1
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->z0:Landroid/view/animation/Interpolator;
+
+    .line 20
+    .line 21
+    iput-object v0, p0, Landroidx/mediarouter/app/d;->w0:Landroid/view/animation/Interpolator;
+
+    .line 22
+    .line 23
+    :goto_1
+    return-void
+.end method
+
+.method public G(Landroid/os/Bundle;)Landroid/view/View;
+    .locals 0
+
+    .line 1
+    const/4 p1, 0x0
+
+    return-object p1
+.end method
+
+.method K()V
+    .locals 2
+
+    .line 1
+    const/4 v0, 0x1
+
+    .line 2
+    invoke-virtual {p0, v0}, Landroidx/mediarouter/app/d;->q(Z)V
+
+    .line 3
+    .line 4
+    .line 5
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->Q:Landroidx/mediarouter/app/OverlayListView;
+
+    .line 6
+    .line 7
+    invoke-virtual {v0}, Landroid/view/View;->requestLayout()V
+
+    .line 8
+    .line 9
+    .line 10
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->Q:Landroidx/mediarouter/app/OverlayListView;
+
+    .line 11
+    .line 12
+    invoke-virtual {v0}, Landroid/view/View;->getViewTreeObserver()Landroid/view/ViewTreeObserver;
+
+    .line 13
+    .line 14
+    .line 15
+    move-result-object v0
+
+    .line 16
+    new-instance v1, Landroidx/mediarouter/app/d$b;
+
+    .line 17
+    .line 18
+    invoke-direct {v1, p0}, Landroidx/mediarouter/app/d$b;-><init>(Landroidx/mediarouter/app/d;)V
+
+    .line 19
+    .line 20
+    .line 21
+    invoke-virtual {v0, v1}, Landroid/view/ViewTreeObserver;->addOnGlobalLayoutListener(Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;)V
+
+    .line 22
+    .line 23
+    .line 24
+    return-void
+.end method
+
+.method L()V
+    .locals 1
+
+    .line 1
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->T:Ljava/util/Set;
+
+    .line 2
+    .line 3
+    if-eqz v0, :cond_0
+
+    .line 4
+    .line 5
+    invoke-interface {v0}, Ljava/util/Set;->size()I
+
+    .line 6
+    .line 7
+    .line 8
+    move-result v0
+
+    .line 9
+    if-eqz v0, :cond_0
+
+    .line 10
+    .line 11
+    invoke-direct {p0}, Landroidx/mediarouter/app/d;->s()V
+
+    .line 12
+    .line 13
+    .line 14
+    goto :goto_0
+
+    .line 15
+    :cond_0
+    const/4 v0, 0x1
+
+    .line 16
+    invoke-virtual {p0, v0}, Landroidx/mediarouter/app/d;->t(Z)V
+
+    .line 17
+    .line 18
+    .line 19
+    :goto_0
+    return-void
+.end method
+
+.method M(Z)V
+    .locals 3
+
+    .line 1
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->Y:Lr0/t0$i;
+
+    .line 2
+    .line 3
+    if-eqz v0, :cond_0
+
+    .line 4
+    .line 5
+    const/4 v0, 0x1
+
+    .line 6
+    iput-boolean v0, p0, Landroidx/mediarouter/app/d;->o0:Z
+
+    .line 7
+    .line 8
+    iget-boolean v0, p0, Landroidx/mediarouter/app/d;->p0:Z
+
+    .line 9
+    .line 10
+    or-int/2addr p1, v0
+
+    .line 11
+    iput-boolean p1, p0, Landroidx/mediarouter/app/d;->p0:Z
+
+    .line 12
+    .line 13
+    return-void
+
+    .line 14
+    :cond_0
+    const/4 v0, 0x0
+
+    .line 15
+    iput-boolean v0, p0, Landroidx/mediarouter/app/d;->o0:Z
+
+    .line 16
+    .line 17
+    iput-boolean v0, p0, Landroidx/mediarouter/app/d;->p0:Z
+
+    .line 18
+    .line 19
+    iget-object v1, p0, Landroidx/mediarouter/app/d;->s:Lr0/t0$i;
+
+    .line 20
+    .line 21
+    invoke-virtual {v1}, Lr0/t0$i;->C()Z
+
+    .line 22
+    .line 23
+    .line 24
+    move-result v1
+
+    .line 25
+    if-eqz v1, :cond_6
+
+    .line 26
+    .line 27
+    iget-object v1, p0, Landroidx/mediarouter/app/d;->s:Lr0/t0$i;
+
+    .line 28
+    .line 29
+    invoke-virtual {v1}, Lr0/t0$i;->w()Z
+
+    .line 30
+    .line 31
+    .line 32
+    move-result v1
+
+    .line 33
+    if-eqz v1, :cond_1
+
+    .line 34
+    .line 35
+    goto :goto_2
+
+    .line 36
+    :cond_1
+    iget-boolean v1, p0, Landroidx/mediarouter/app/d;->u:Z
+
+    .line 37
+    .line 38
+    if-nez v1, :cond_2
+
+    .line 39
+    .line 40
+    return-void
+
+    .line 41
+    :cond_2
+    iget-object v1, p0, Landroidx/mediarouter/app/d;->K:Landroid/widget/TextView;
+
+    .line 42
+    .line 43
+    iget-object v2, p0, Landroidx/mediarouter/app/d;->s:Lr0/t0$i;
+
+    .line 44
+    .line 45
+    invoke-virtual {v2}, Lr0/t0$i;->m()Ljava/lang/String;
+
+    .line 46
+    .line 47
+    .line 48
+    move-result-object v2
+
+    .line 49
+    invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+
+    .line 50
+    .line 51
+    .line 52
+    iget-object v1, p0, Landroidx/mediarouter/app/d;->y:Landroid/widget/Button;
+
+    .line 53
+    .line 54
+    iget-object v2, p0, Landroidx/mediarouter/app/d;->s:Lr0/t0$i;
+
+    .line 55
+    .line 56
+    invoke-virtual {v2}, Lr0/t0$i;->a()Z
+
+    .line 57
+    .line 58
+    .line 59
+    move-result v2
+
+    .line 60
+    if-eqz v2, :cond_3
+
+    .line 61
+    .line 62
+    goto :goto_0
+
+    .line 63
+    :cond_3
+    const/16 v0, 0x8
+
+    .line 64
+    .line 65
+    :goto_0
+    invoke-virtual {v1, v0}, Landroid/view/View;->setVisibility(I)V
+
+    .line 66
+    .line 67
+    .line 68
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->x:Landroid/view/View;
+
+    .line 69
+    .line 70
+    if-nez v0, :cond_5
+
+    .line 71
+    .line 72
+    iget-boolean v0, p0, Landroidx/mediarouter/app/d;->l0:Z
+
+    .line 73
+    .line 74
+    if-eqz v0, :cond_5
+
+    .line 75
+    .line 76
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->m0:Landroid/graphics/Bitmap;
+
+    .line 77
+    .line 78
+    invoke-static {v0}, Landroidx/mediarouter/app/d;->y(Landroid/graphics/Bitmap;)Z
+
+    .line 79
+    .line 80
+    .line 81
+    move-result v0
+
+    .line 82
+    if-eqz v0, :cond_4
+
+    .line 83
+    .line 84
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    .line 85
+    .line 86
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    .line 87
+    .line 88
+    .line 89
+    const-string v1, "Can\'t set artwork image with recycled bitmap: "
+
+    .line 90
+    .line 91
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 92
+    .line 93
+    .line 94
+    iget-object v1, p0, Landroidx/mediarouter/app/d;->m0:Landroid/graphics/Bitmap;
+
+    .line 95
+    .line 96
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    .line 97
+    .line 98
+    .line 99
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    .line 100
+    .line 101
+    .line 102
+    move-result-object v0
+
+    .line 103
+    const-string v1, "MediaRouteCtrlDialog"
+
+    .line 104
+    .line 105
+    invoke-static {v1, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
+
+    .line 106
+    .line 107
+    .line 108
+    goto :goto_1
+
+    .line 109
+    :cond_4
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->H:Landroid/widget/ImageView;
+
+    .line 110
+    .line 111
+    iget-object v1, p0, Landroidx/mediarouter/app/d;->m0:Landroid/graphics/Bitmap;
+
+    .line 112
+    .line 113
+    invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setImageBitmap(Landroid/graphics/Bitmap;)V
+
+    .line 114
+    .line 115
+    .line 116
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->H:Landroid/widget/ImageView;
+
+    .line 117
+    .line 118
+    iget v1, p0, Landroidx/mediarouter/app/d;->n0:I
+
+    .line 119
+    .line 120
+    invoke-virtual {v0, v1}, Landroid/view/View;->setBackgroundColor(I)V
+
+    .line 121
+    .line 122
+    .line 123
+    :goto_1
+    invoke-virtual {p0}, Landroidx/mediarouter/app/d;->r()V
+
+    .line 124
+    .line 125
+    .line 126
+    :cond_5
+    invoke-direct {p0}, Landroidx/mediarouter/app/d;->T()V
+
+    .line 127
+    .line 128
+    .line 129
+    invoke-direct {p0}, Landroidx/mediarouter/app/d;->S()V
+
+    .line 130
+    .line 131
+    .line 132
+    invoke-virtual {p0, p1}, Landroidx/mediarouter/app/d;->P(Z)V
+
+    .line 133
+    .line 134
+    .line 135
+    return-void
+
+    .line 136
+    :cond_6
+    :goto_2
+    invoke-virtual {p0}, Landroidx/appcompat/app/z;->dismiss()V
+
+    .line 137
+    .line 138
+    .line 139
+    return-void
+.end method
+
+.method N()V
+    .locals 2
+
+    .line 1
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->x:Landroid/view/View;
+
+    .line 2
+    .line 3
+    if-nez v0, :cond_2
+
+    .line 4
+    .line 5
+    invoke-direct {p0}, Landroidx/mediarouter/app/d;->z()Z
+
+    .line 6
+    .line 7
+    .line 8
+    move-result v0
+
+    .line 9
+    if-nez v0, :cond_0
+
+    .line 10
+    .line 11
+    goto :goto_0
+
+    .line 12
+    :cond_0
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->i0:Landroidx/mediarouter/app/d$n;
+
+    .line 13
+    .line 14
+    if-eqz v0, :cond_1
+
+    .line 15
+    .line 16
+    const/4 v1, 0x1
+
+    .line 17
+    invoke-virtual {v0, v1}, Landroid/os/AsyncTask;->cancel(Z)Z
+
+    .line 18
+    .line 19
+    .line 20
+    :cond_1
+    new-instance v0, Landroidx/mediarouter/app/d$n;
+
+    .line 21
+    .line 22
+    invoke-direct {v0, p0}, Landroidx/mediarouter/app/d$n;-><init>(Landroidx/mediarouter/app/d;)V
+
+    .line 23
+    .line 24
+    .line 25
+    iput-object v0, p0, Landroidx/mediarouter/app/d;->i0:Landroidx/mediarouter/app/d$n;
+
+    .line 26
+    .line 27
+    const/4 v1, 0x0
+
+    .line 28
+    new-array v1, v1, [Ljava/lang/Void;
+
+    .line 29
+    .line 30
+    invoke-virtual {v0, v1}, Landroid/os/AsyncTask;->execute([Ljava/lang/Object;)Landroid/os/AsyncTask;
+
+    .line 31
+    .line 32
+    .line 33
+    :cond_2
+    :goto_0
+    return-void
+.end method
+
+.method O()V
+    .locals 3
+
+    .line 1
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->t:Landroid/content/Context;
+
+    .line 2
+    .line 3
+    invoke-static {v0}, Landroidx/mediarouter/app/g;->b(Landroid/content/Context;)I
+
+    .line 4
+    .line 5
+    .line 6
+    move-result v0
+
+    .line 7
+    invoke-virtual {p0}, Landroid/app/Dialog;->getWindow()Landroid/view/Window;
+
+    .line 8
+    .line 9
+    .line 10
+    move-result-object v1
+
+    .line 11
+    const/4 v2, -0x2
+
+    .line 12
+    invoke-virtual {v1, v0, v2}, Landroid/view/Window;->setLayout(II)V
+
+    .line 13
+    .line 14
+    .line 15
+    invoke-virtual {p0}, Landroid/app/Dialog;->getWindow()Landroid/view/Window;
+
+    .line 16
+    .line 17
+    .line 18
+    move-result-object v1
+
+    .line 19
+    invoke-virtual {v1}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+
+    .line 20
+    .line 21
+    .line 22
+    move-result-object v1
+
+    .line 23
+    invoke-virtual {v1}, Landroid/view/View;->getPaddingLeft()I
+
+    .line 24
+    .line 25
+    .line 26
+    move-result v2
+
+    .line 27
+    sub-int/2addr v0, v2
+
+    .line 28
+    invoke-virtual {v1}, Landroid/view/View;->getPaddingRight()I
+
+    .line 29
+    .line 30
+    .line 31
+    move-result v1
+
+    .line 32
+    sub-int/2addr v0, v1
+
+    .line 33
+    iput v0, p0, Landroidx/mediarouter/app/d;->w:I
+
+    .line 34
+    .line 35
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->t:Landroid/content/Context;
+
+    .line 36
+    .line 37
+    invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    .line 38
+    .line 39
+    .line 40
+    move-result-object v0
+
+    .line 41
+    sget v1, Lq0/d;->c:I
+
+    .line 42
+    .line 43
+    invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
+
+    .line 44
+    .line 45
+    .line 46
+    move-result v1
+
+    .line 47
+    iput v1, p0, Landroidx/mediarouter/app/d;->Z:I
+
+    .line 48
+    .line 49
+    sget v1, Lq0/d;->b:I
+
+    .line 50
+    .line 51
+    invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
+
+    .line 52
+    .line 53
+    .line 54
+    move-result v1
+
+    .line 55
+    iput v1, p0, Landroidx/mediarouter/app/d;->a0:I
+
+    .line 56
+    .line 57
+    sget v1, Lq0/d;->d:I
+
+    .line 58
+    .line 59
+    invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
+
+    .line 60
+    .line 61
+    .line 62
+    move-result v0
+
+    .line 63
+    iput v0, p0, Landroidx/mediarouter/app/d;->b0:I
+
+    .line 64
+    .line 65
+    const/4 v0, 0x0
+
+    .line 66
+    iput-object v0, p0, Landroidx/mediarouter/app/d;->j0:Landroid/graphics/Bitmap;
+
+    .line 67
+    .line 68
+    iput-object v0, p0, Landroidx/mediarouter/app/d;->k0:Landroid/net/Uri;
+
+    .line 69
+    .line 70
+    invoke-virtual {p0}, Landroidx/mediarouter/app/d;->N()V
+
+    .line 71
+    .line 72
+    .line 73
+    const/4 v0, 0x0
+
+    .line 74
+    invoke-virtual {p0, v0}, Landroidx/mediarouter/app/d;->M(Z)V
+
+    .line 75
+    .line 76
+    .line 77
+    return-void
+.end method
+
+.method P(Z)V
+    .locals 2
+
+    .line 1
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->F:Landroid/widget/FrameLayout;
+
+    .line 2
+    .line 3
+    invoke-virtual {v0}, Landroid/view/View;->requestLayout()V
+
+    .line 4
+    .line 5
+    .line 6
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->F:Landroid/widget/FrameLayout;
+
+    .line 7
+    .line 8
+    invoke-virtual {v0}, Landroid/view/View;->getViewTreeObserver()Landroid/view/ViewTreeObserver;
+
+    .line 9
+    .line 10
+    .line 11
+    move-result-object v0
+
+    .line 12
+    new-instance v1, Landroidx/mediarouter/app/d$i;
+
+    .line 13
+    .line 14
+    invoke-direct {v1, p0, p1}, Landroidx/mediarouter/app/d$i;-><init>(Landroidx/mediarouter/app/d;Z)V
+
+    .line 15
+    .line 16
+    .line 17
+    invoke-virtual {v0, v1}, Landroid/view/ViewTreeObserver;->addOnGlobalLayoutListener(Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;)V
+
+    .line 18
+    .line 19
+    .line 20
+    return-void
+.end method
+
+.method Q(Z)V
+    .locals 9
+
+    .line 1
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->M:Landroid/widget/LinearLayout;
+
+    .line 2
+    .line 3
+    invoke-static {v0}, Landroidx/mediarouter/app/d;->w(Landroid/view/View;)I
+
+    .line 4
+    .line 5
+    .line 6
+    move-result v0
+
+    .line 7
+    iget-object v1, p0, Landroidx/mediarouter/app/d;->M:Landroid/widget/LinearLayout;
+
+    .line 8
+    .line 9
+    const/4 v2, -0x1
+
+    .line 10
+    invoke-static {v1, v2}, Landroidx/mediarouter/app/d;->I(Landroid/view/View;I)V
+
+    .line 11
+    .line 12
+    .line 13
+    invoke-direct {p0}, Landroidx/mediarouter/app/d;->p()Z
+
+    .line 14
+    .line 15
+    .line 16
+    move-result v1
+
+    .line 17
+    invoke-direct {p0, v1}, Landroidx/mediarouter/app/d;->R(Z)V
+
+    .line 18
+    .line 19
+    .line 20
+    invoke-virtual {p0}, Landroid/app/Dialog;->getWindow()Landroid/view/Window;
+
+    .line 21
+    .line 22
+    .line 23
+    move-result-object v1
+
+    .line 24
+    invoke-virtual {v1}, Landroid/view/Window;->getDecorView()Landroid/view/View;
+
+    .line 25
+    .line 26
+    .line 27
+    move-result-object v1
+
+    .line 28
+    invoke-virtual {p0}, Landroid/app/Dialog;->getWindow()Landroid/view/Window;
+
+    .line 29
+    .line 30
+    .line 31
+    move-result-object v2
+
+    .line 32
+    invoke-virtual {v2}, Landroid/view/Window;->getAttributes()Landroid/view/WindowManager$LayoutParams;
+
+    .line 33
+    .line 34
+    .line 35
+    move-result-object v2
+
+    .line 36
+    iget v2, v2, Landroid/view/WindowManager$LayoutParams;->width:I
+
+    .line 37
+    .line 38
+    const/high16 v3, 0x40000000    # 2.0f
+
+    .line 39
+    .line 40
+    invoke-static {v2, v3}, Landroid/view/View$MeasureSpec;->makeMeasureSpec(II)I
+
+    .line 41
+    .line 42
+    .line 43
+    move-result v2
+
+    .line 44
+    const/4 v3, 0x0
+
+    .line 45
+    invoke-virtual {v1, v2, v3}, Landroid/view/View;->measure(II)V
+
+    .line 46
+    .line 47
+    .line 48
+    iget-object v2, p0, Landroidx/mediarouter/app/d;->M:Landroid/widget/LinearLayout;
+
+    .line 49
+    .line 50
+    invoke-static {v2, v0}, Landroidx/mediarouter/app/d;->I(Landroid/view/View;I)V
+
+    .line 51
+    .line 52
+    .line 53
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->x:Landroid/view/View;
+
+    .line 54
+    .line 55
+    if-nez v0, :cond_1
+
+    .line 56
+    .line 57
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->H:Landroid/widget/ImageView;
+
+    .line 58
+    .line 59
+    invoke-virtual {v0}, Landroid/widget/ImageView;->getDrawable()Landroid/graphics/drawable/Drawable;
+
+    .line 60
+    .line 61
+    .line 62
+    move-result-object v0
+
+    .line 63
+    instance-of v0, v0, Landroid/graphics/drawable/BitmapDrawable;
+
+    .line 64
+    .line 65
+    if-eqz v0, :cond_1
+
+    .line 66
+    .line 67
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->H:Landroid/widget/ImageView;
+
+    .line 68
+    .line 69
+    invoke-virtual {v0}, Landroid/widget/ImageView;->getDrawable()Landroid/graphics/drawable/Drawable;
+
+    .line 70
+    .line 71
+    .line 72
+    move-result-object v0
+
+    .line 73
+    check-cast v0, Landroid/graphics/drawable/BitmapDrawable;
+
+    .line 74
+    .line 75
+    invoke-virtual {v0}, Landroid/graphics/drawable/BitmapDrawable;->getBitmap()Landroid/graphics/Bitmap;
+
+    .line 76
+    .line 77
+    .line 78
+    move-result-object v0
+
+    .line 79
+    if-eqz v0, :cond_1
+
+    .line 80
+    .line 81
+    invoke-virtual {v0}, Landroid/graphics/Bitmap;->getWidth()I
+
+    .line 82
+    .line 83
+    .line 84
+    move-result v2
+
+    .line 85
+    invoke-virtual {v0}, Landroid/graphics/Bitmap;->getHeight()I
+
+    .line 86
+    .line 87
+    .line 88
+    move-result v4
+
+    .line 89
+    invoke-virtual {p0, v2, v4}, Landroidx/mediarouter/app/d;->u(II)I
+
+    .line 90
+    .line 91
+    .line 92
+    move-result v2
+
+    .line 93
+    iget-object v4, p0, Landroidx/mediarouter/app/d;->H:Landroid/widget/ImageView;
+
+    .line 94
+    .line 95
+    invoke-virtual {v0}, Landroid/graphics/Bitmap;->getWidth()I
+
+    .line 96
+    .line 97
+    .line 98
+    move-result v5
+
+    .line 99
+    invoke-virtual {v0}, Landroid/graphics/Bitmap;->getHeight()I
+
+    .line 100
+    .line 101
+    .line 102
+    move-result v0
+
+    .line 103
+    if-lt v5, v0, :cond_0
+
+    .line 104
+    .line 105
+    sget-object v0, Landroid/widget/ImageView$ScaleType;->FIT_XY:Landroid/widget/ImageView$ScaleType;
+
+    .line 106
+    .line 107
+    goto :goto_0
+
+    .line 108
+    :cond_0
+    sget-object v0, Landroid/widget/ImageView$ScaleType;->FIT_CENTER:Landroid/widget/ImageView$ScaleType;
+
+    .line 109
+    .line 110
+    :goto_0
+    invoke-virtual {v4, v0}, Landroid/widget/ImageView;->setScaleType(Landroid/widget/ImageView$ScaleType;)V
+
+    .line 111
+    .line 112
+    .line 113
+    goto :goto_1
+
+    .line 114
+    :cond_1
+    const/4 v2, 0x0
+
+    .line 115
+    :goto_1
+    invoke-direct {p0}, Landroidx/mediarouter/app/d;->p()Z
+
+    .line 116
+    .line 117
+    .line 118
+    move-result v0
+
+    .line 119
+    invoke-direct {p0, v0}, Landroidx/mediarouter/app/d;->x(Z)I
+
+    .line 120
+    .line 121
+    .line 122
+    move-result v0
+
+    .line 123
+    iget-object v4, p0, Landroidx/mediarouter/app/d;->S:Ljava/util/List;
+
+    .line 124
+    .line 125
+    invoke-interface {v4}, Ljava/util/List;->size()I
+
+    .line 126
+    .line 127
+    .line 128
+    move-result v4
+
+    .line 129
+    iget-object v5, p0, Landroidx/mediarouter/app/d;->s:Lr0/t0$i;
+
+    .line 130
+    .line 131
+    invoke-virtual {v5}, Lr0/t0$i;->y()Z
+
+    .line 132
+    .line 133
+    .line 134
+    move-result v5
+
+    .line 135
+    if-eqz v5, :cond_2
+
+    .line 136
+    .line 137
+    iget v5, p0, Landroidx/mediarouter/app/d;->a0:I
+
+    .line 138
+    .line 139
+    iget-object v6, p0, Landroidx/mediarouter/app/d;->s:Lr0/t0$i;
+
+    .line 140
+    .line 141
+    invoke-virtual {v6}, Lr0/t0$i;->l()Ljava/util/List;
+
+    .line 142
+    .line 143
+    .line 144
+    move-result-object v6
+
+    .line 145
+    invoke-interface {v6}, Ljava/util/List;->size()I
+
+    .line 146
+    .line 147
+    .line 148
+    move-result v6
+
+    .line 149
+    mul-int v5, v5, v6
+
+    .line 150
+    .line 151
+    goto :goto_2
+
+    .line 152
+    :cond_2
+    const/4 v5, 0x0
+
+    .line 153
+    :goto_2
+    if-lez v4, :cond_3
+
+    .line 154
+    .line 155
+    iget v4, p0, Landroidx/mediarouter/app/d;->c0:I
+
+    .line 156
+    .line 157
+    add-int/2addr v5, v4
+
+    .line 158
+    :cond_3
+    iget v4, p0, Landroidx/mediarouter/app/d;->b0:I
+
+    .line 159
+    .line 160
+    invoke-static {v5, v4}, Ljava/lang/Math;->min(II)I
+
+    .line 161
+    .line 162
+    .line 163
+    move-result v4
+
+    .line 164
+    iget-boolean v5, p0, Landroidx/mediarouter/app/d;->q0:Z
+
+    .line 165
+    .line 166
+    if-eqz v5, :cond_4
+
+    .line 167
+    .line 168
+    goto :goto_3
+
+    .line 169
+    :cond_4
+    const/4 v4, 0x0
+
+    .line 170
+    :goto_3
+    invoke-static {v2, v4}, Ljava/lang/Math;->max(II)I
+
+    .line 171
+    .line 172
+    .line 173
+    move-result v5
+
+    .line 174
+    add-int/2addr v5, v0
+
+    .line 175
+    new-instance v6, Landroid/graphics/Rect;
+
+    .line 176
+    .line 177
+    invoke-direct {v6}, Landroid/graphics/Rect;-><init>()V
+
+    .line 178
+    .line 179
+    .line 180
+    invoke-virtual {v1, v6}, Landroid/view/View;->getWindowVisibleDisplayFrame(Landroid/graphics/Rect;)V
+
+    .line 181
+    .line 182
+    .line 183
+    iget-object v1, p0, Landroidx/mediarouter/app/d;->E:Landroid/widget/LinearLayout;
+
+    .line 184
+    .line 185
+    invoke-virtual {v1}, Landroid/view/View;->getMeasuredHeight()I
+
+    .line 186
+    .line 187
+    .line 188
+    move-result v1
+
+    .line 189
+    iget-object v7, p0, Landroidx/mediarouter/app/d;->F:Landroid/widget/FrameLayout;
+
+    .line 190
+    .line 191
+    invoke-virtual {v7}, Landroid/view/View;->getMeasuredHeight()I
+
+    .line 192
+    .line 193
+    .line 194
+    move-result v7
+
+    .line 195
+    sub-int/2addr v1, v7
+
+    .line 196
+    invoke-virtual {v6}, Landroid/graphics/Rect;->height()I
+
+    .line 197
+    .line 198
+    .line 199
+    move-result v7
+
+    .line 200
+    sub-int/2addr v7, v1
+
+    .line 201
+    iget-object v1, p0, Landroidx/mediarouter/app/d;->x:Landroid/view/View;
+
+    .line 202
+    .line 203
+    const/16 v8, 0x8
+
+    .line 204
+    .line 205
+    if-nez v1, :cond_5
+
+    .line 206
+    .line 207
+    if-lez v2, :cond_5
+
+    .line 208
+    .line 209
+    if-gt v5, v7, :cond_5
+
+    .line 210
+    .line 211
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->H:Landroid/widget/ImageView;
+
+    .line 212
+    .line 213
+    invoke-virtual {v0, v3}, Landroid/widget/ImageView;->setVisibility(I)V
+
+    .line 214
+    .line 215
+    .line 216
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->H:Landroid/widget/ImageView;
+
+    .line 217
+    .line 218
+    invoke-static {v0, v2}, Landroidx/mediarouter/app/d;->I(Landroid/view/View;I)V
+
+    .line 219
+    .line 220
+    .line 221
+    goto :goto_4
+
+    .line 222
+    :cond_5
+    iget-object v1, p0, Landroidx/mediarouter/app/d;->Q:Landroidx/mediarouter/app/OverlayListView;
+
+    .line 223
+    .line 224
+    invoke-static {v1}, Landroidx/mediarouter/app/d;->w(Landroid/view/View;)I
+
+    .line 225
+    .line 226
+    .line 227
+    move-result v1
+
+    .line 228
+    iget-object v2, p0, Landroidx/mediarouter/app/d;->M:Landroid/widget/LinearLayout;
+
+    .line 229
+    .line 230
+    invoke-virtual {v2}, Landroid/view/View;->getMeasuredHeight()I
+
+    .line 231
+    .line 232
+    .line 233
+    move-result v2
+
+    .line 234
+    add-int/2addr v1, v2
+
+    .line 235
+    iget-object v2, p0, Landroidx/mediarouter/app/d;->F:Landroid/widget/FrameLayout;
+
+    .line 236
+    .line 237
+    invoke-virtual {v2}, Landroid/view/View;->getMeasuredHeight()I
+
+    .line 238
+    .line 239
+    .line 240
+    move-result v2
+
+    .line 241
+    if-lt v1, v2, :cond_6
+
+    .line 242
+    .line 243
+    iget-object v1, p0, Landroidx/mediarouter/app/d;->H:Landroid/widget/ImageView;
+
+    .line 244
+    .line 245
+    invoke-virtual {v1, v8}, Landroid/widget/ImageView;->setVisibility(I)V
+
+    .line 246
+    .line 247
+    .line 248
+    :cond_6
+    add-int v5, v4, v0
+
+    .line 249
+    .line 250
+    const/4 v2, 0x0
+
+    .line 251
+    :goto_4
+    invoke-direct {p0}, Landroidx/mediarouter/app/d;->p()Z
+
+    .line 252
+    .line 253
+    .line 254
+    move-result v0
+
+    .line 255
+    if-eqz v0, :cond_7
+
+    .line 256
+    .line 257
+    if-gt v5, v7, :cond_7
+
+    .line 258
+    .line 259
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->N:Landroid/widget/RelativeLayout;
+
+    .line 260
+    .line 261
+    invoke-virtual {v0, v3}, Landroid/view/View;->setVisibility(I)V
+
+    .line 262
+    .line 263
+    .line 264
+    goto :goto_5
+
+    .line 265
+    :cond_7
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->N:Landroid/widget/RelativeLayout;
+
+    .line 266
+    .line 267
+    invoke-virtual {v0, v8}, Landroid/view/View;->setVisibility(I)V
+
+    .line 268
+    .line 269
+    .line 270
+    :goto_5
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->N:Landroid/widget/RelativeLayout;
+
+    .line 271
+    .line 272
+    invoke-virtual {v0}, Landroid/view/View;->getVisibility()I
+
+    .line 273
+    .line 274
+    .line 275
+    move-result v0
+
+    .line 276
+    const/4 v1, 0x1
+
+    .line 277
+    if-nez v0, :cond_8
+
+    .line 278
+    .line 279
+    const/4 v0, 0x1
+
+    .line 280
+    goto :goto_6
+
+    .line 281
+    :cond_8
+    const/4 v0, 0x0
+
+    .line 282
+    :goto_6
+    invoke-direct {p0, v0}, Landroidx/mediarouter/app/d;->R(Z)V
+
+    .line 283
+    .line 284
+    .line 285
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->N:Landroid/widget/RelativeLayout;
+
+    .line 286
+    .line 287
+    invoke-virtual {v0}, Landroid/view/View;->getVisibility()I
+
+    .line 288
+    .line 289
+    .line 290
+    move-result v0
+
+    .line 291
+    if-nez v0, :cond_9
+
+    .line 292
+    .line 293
+    const/4 v3, 0x1
+
+    .line 294
+    :cond_9
+    invoke-direct {p0, v3}, Landroidx/mediarouter/app/d;->x(Z)I
+
+    .line 295
+    .line 296
+    .line 297
+    move-result v0
+
+    .line 298
+    invoke-static {v2, v4}, Ljava/lang/Math;->max(II)I
+
+    .line 299
+    .line 300
+    .line 301
+    move-result v1
+
+    .line 302
+    add-int/2addr v1, v0
+
+    .line 303
+    if-le v1, v7, :cond_a
+
+    .line 304
+    .line 305
+    sub-int/2addr v1, v7
+
+    .line 306
+    sub-int/2addr v4, v1
+
+    .line 307
+    goto :goto_7
+
+    .line 308
+    :cond_a
+    move v7, v1
+
+    .line 309
+    :goto_7
+    iget-object v1, p0, Landroidx/mediarouter/app/d;->M:Landroid/widget/LinearLayout;
+
+    .line 310
+    .line 311
+    invoke-virtual {v1}, Landroid/view/View;->clearAnimation()V
+
+    .line 312
+    .line 313
+    .line 314
+    iget-object v1, p0, Landroidx/mediarouter/app/d;->Q:Landroidx/mediarouter/app/OverlayListView;
+
+    .line 315
+    .line 316
+    invoke-virtual {v1}, Landroid/view/View;->clearAnimation()V
+
+    .line 317
+    .line 318
+    .line 319
+    iget-object v1, p0, Landroidx/mediarouter/app/d;->F:Landroid/widget/FrameLayout;
+
+    .line 320
+    .line 321
+    invoke-virtual {v1}, Landroid/view/View;->clearAnimation()V
+
+    .line 322
+    .line 323
+    .line 324
+    if-eqz p1, :cond_b
+
+    .line 325
+    .line 326
+    iget-object v1, p0, Landroidx/mediarouter/app/d;->M:Landroid/widget/LinearLayout;
+
+    .line 327
+    .line 328
+    invoke-direct {p0, v1, v0}, Landroidx/mediarouter/app/d;->o(Landroid/view/View;I)V
+
+    .line 329
+    .line 330
+    .line 331
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->Q:Landroidx/mediarouter/app/OverlayListView;
+
+    .line 332
+    .line 333
+    invoke-direct {p0, v0, v4}, Landroidx/mediarouter/app/d;->o(Landroid/view/View;I)V
+
+    .line 334
+    .line 335
+    .line 336
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->F:Landroid/widget/FrameLayout;
+
+    .line 337
+    .line 338
+    invoke-direct {p0, v0, v7}, Landroidx/mediarouter/app/d;->o(Landroid/view/View;I)V
+
+    .line 339
+    .line 340
+    .line 341
+    goto :goto_8
+
+    .line 342
+    :cond_b
+    iget-object v1, p0, Landroidx/mediarouter/app/d;->M:Landroid/widget/LinearLayout;
+
+    .line 343
+    .line 344
+    invoke-static {v1, v0}, Landroidx/mediarouter/app/d;->I(Landroid/view/View;I)V
+
+    .line 345
+    .line 346
+    .line 347
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->Q:Landroidx/mediarouter/app/OverlayListView;
+
+    .line 348
+    .line 349
+    invoke-static {v0, v4}, Landroidx/mediarouter/app/d;->I(Landroid/view/View;I)V
+
+    .line 350
+    .line 351
+    .line 352
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->F:Landroid/widget/FrameLayout;
+
+    .line 353
+    .line 354
+    invoke-static {v0, v7}, Landroidx/mediarouter/app/d;->I(Landroid/view/View;I)V
+
+    .line 355
+    .line 356
+    .line 357
+    :goto_8
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->D:Landroid/widget/FrameLayout;
+
+    .line 358
+    .line 359
+    invoke-virtual {v6}, Landroid/graphics/Rect;->height()I
+
+    .line 360
+    .line 361
+    .line 362
+    move-result v1
+
+    .line 363
+    invoke-static {v0, v1}, Landroidx/mediarouter/app/d;->I(Landroid/view/View;I)V
+
+    .line 364
+    .line 365
+    .line 366
+    invoke-direct {p0, p1}, Landroidx/mediarouter/app/d;->H(Z)V
+
+    .line 367
+    .line 368
+    .line 369
+    return-void
+.end method
+
+.method U(Landroid/view/View;)V
+    .locals 2
+
+    .line 1
+    sget v0, Lq0/f;->Z:I
+
+    .line 2
+    .line 3
+    invoke-virtual {p1, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+
+    .line 4
+    .line 5
+    .line 6
+    move-result-object v0
+
+    .line 7
+    check-cast v0, Landroid/widget/LinearLayout;
+
+    .line 8
+    .line 9
+    iget v1, p0, Landroidx/mediarouter/app/d;->a0:I
+
+    .line 10
+    .line 11
+    invoke-static {v0, v1}, Landroidx/mediarouter/app/d;->I(Landroid/view/View;I)V
+
+    .line 12
+    .line 13
+    .line 14
+    sget v0, Lq0/f;->X:I
+
+    .line 15
+    .line 16
+    invoke-virtual {p1, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+
+    .line 17
+    .line 18
+    .line 19
+    move-result-object p1
+
+    .line 20
+    invoke-virtual {p1}, Landroid/view/View;->getLayoutParams()Landroid/view/ViewGroup$LayoutParams;
+
+    .line 21
+    .line 22
+    .line 23
+    move-result-object v0
+
+    .line 24
+    iget v1, p0, Landroidx/mediarouter/app/d;->Z:I
+
+    .line 25
+    .line 26
+    iput v1, v0, Landroid/view/ViewGroup$LayoutParams;->width:I
+
+    .line 27
+    .line 28
+    iput v1, v0, Landroid/view/ViewGroup$LayoutParams;->height:I
+
+    .line 29
+    .line 30
+    invoke-virtual {p1, v0}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 31
+    .line 32
+    .line 33
+    return-void
+.end method
+
+.method n(Ljava/util/Map;Ljava/util/Map;)V
+    .locals 16
+
+    .line 1
+    move-object/from16 v0, p0
+
+    .line 2
+    .line 3
+    move-object/from16 v1, p1
+
+    .line 4
+    .line 5
+    iget-object v2, v0, Landroidx/mediarouter/app/d;->T:Ljava/util/Set;
+
+    .line 6
+    .line 7
+    if-eqz v2, :cond_6
+
+    .line 8
+    .line 9
+    iget-object v3, v0, Landroidx/mediarouter/app/d;->U:Ljava/util/Set;
+
+    .line 10
+    .line 11
+    if-nez v3, :cond_0
+
+    .line 12
+    .line 13
+    goto/16 :goto_4
+
+    .line 14
+    .line 15
+    :cond_0
+    invoke-interface {v2}, Ljava/util/Set;->size()I
+
+    .line 16
+    .line 17
+    .line 18
+    move-result v2
+
+    .line 19
+    iget-object v3, v0, Landroidx/mediarouter/app/d;->U:Ljava/util/Set;
+
+    .line 20
+    .line 21
+    invoke-interface {v3}, Ljava/util/Set;->size()I
+
+    .line 22
+    .line 23
+    .line 24
+    move-result v3
+
+    .line 25
+    sub-int/2addr v2, v3
+
+    .line 26
+    new-instance v3, Landroidx/mediarouter/app/d$l;
+
+    .line 27
+    .line 28
+    invoke-direct {v3, v0}, Landroidx/mediarouter/app/d$l;-><init>(Landroidx/mediarouter/app/d;)V
+
+    .line 29
+    .line 30
+    .line 31
+    iget-object v4, v0, Landroidx/mediarouter/app/d;->Q:Landroidx/mediarouter/app/OverlayListView;
+
+    .line 32
+    .line 33
+    invoke-virtual {v4}, Landroid/widget/AdapterView;->getFirstVisiblePosition()I
+
+    .line 34
+    .line 35
+    .line 36
+    move-result v4
+
+    .line 37
+    const/4 v5, 0x0
+
+    .line 38
+    const/4 v6, 0x0
+
+    .line 39
+    :goto_0
+    iget-object v7, v0, Landroidx/mediarouter/app/d;->Q:Landroidx/mediarouter/app/OverlayListView;
+
+    .line 40
+    .line 41
+    invoke-virtual {v7}, Landroid/view/ViewGroup;->getChildCount()I
+
+    .line 42
+    .line 43
+    .line 44
+    move-result v7
+
+    .line 45
+    const/4 v8, 0x0
+
+    .line 46
+    if-ge v5, v7, :cond_4
+
+    .line 47
+    .line 48
+    iget-object v7, v0, Landroidx/mediarouter/app/d;->Q:Landroidx/mediarouter/app/OverlayListView;
+
+    .line 49
+    .line 50
+    invoke-virtual {v7, v5}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    .line 51
+    .line 52
+    .line 53
+    move-result-object v7
+
+    .line 54
+    add-int v9, v4, v5
+
+    .line 55
+    .line 56
+    iget-object v10, v0, Landroidx/mediarouter/app/d;->R:Landroidx/mediarouter/app/d$r;
+
+    .line 57
+    .line 58
+    invoke-interface {v10, v9}, Landroid/widget/Adapter;->getItem(I)Ljava/lang/Object;
+
+    .line 59
+    .line 60
+    .line 61
+    move-result-object v9
+
+    .line 62
+    check-cast v9, Lr0/t0$i;
+
+    .line 63
+    .line 64
+    invoke-interface {v1, v9}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 65
+    .line 66
+    .line 67
+    move-result-object v10
+
+    .line 68
+    check-cast v10, Landroid/graphics/Rect;
+
+    .line 69
+    .line 70
+    invoke-virtual {v7}, Landroid/view/View;->getTop()I
+
+    .line 71
+    .line 72
+    .line 73
+    move-result v11
+
+    .line 74
+    if-eqz v10, :cond_1
+
+    .line 75
+    .line 76
+    iget v10, v10, Landroid/graphics/Rect;->top:I
+
+    .line 77
+    .line 78
+    goto :goto_1
+
+    .line 79
+    :cond_1
+    iget v10, v0, Landroidx/mediarouter/app/d;->a0:I
+
+    .line 80
+    .line 81
+    mul-int v10, v10, v2
+
+    .line 82
+    .line 83
+    add-int/2addr v10, v11
+
+    .line 84
+    :goto_1
+    new-instance v12, Landroid/view/animation/AnimationSet;
+
+    .line 85
+    .line 86
+    const/4 v13, 0x1
+
+    .line 87
+    invoke-direct {v12, v13}, Landroid/view/animation/AnimationSet;-><init>(Z)V
+
+    .line 88
+    .line 89
+    .line 90
+    iget-object v14, v0, Landroidx/mediarouter/app/d;->T:Ljava/util/Set;
+
+    .line 91
+    .line 92
+    if-eqz v14, :cond_2
+
+    .line 93
+    .line 94
+    invoke-interface {v14, v9}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+
+    .line 95
+    .line 96
+    .line 97
+    move-result v14
+
+    .line 98
+    if-eqz v14, :cond_2
+
+    .line 99
+    .line 100
+    new-instance v10, Landroid/view/animation/AlphaAnimation;
+
+    .line 101
+    .line 102
+    invoke-direct {v10, v8, v8}, Landroid/view/animation/AlphaAnimation;-><init>(FF)V
+
+    .line 103
+    .line 104
+    .line 105
+    iget v14, v0, Landroidx/mediarouter/app/d;->u0:I
+
+    .line 106
+    .line 107
+    int-to-long v14, v14
+
+    .line 108
+    invoke-virtual {v10, v14, v15}, Landroid/view/animation/Animation;->setDuration(J)V
+
+    .line 109
+    .line 110
+    .line 111
+    invoke-virtual {v12, v10}, Landroid/view/animation/AnimationSet;->addAnimation(Landroid/view/animation/Animation;)V
+
+    .line 112
+    .line 113
+    .line 114
+    move v10, v11
+
+    .line 115
+    :cond_2
+    new-instance v14, Landroid/view/animation/TranslateAnimation;
+
+    .line 116
+    .line 117
+    sub-int/2addr v10, v11
+
+    .line 118
+    int-to-float v10, v10
+
+    .line 119
+    invoke-direct {v14, v8, v8, v10, v8}, Landroid/view/animation/TranslateAnimation;-><init>(FFFF)V
+
+    .line 120
+    .line 121
+    .line 122
+    iget v8, v0, Landroidx/mediarouter/app/d;->t0:I
+
+    .line 123
+    .line 124
+    int-to-long v10, v8
+
+    .line 125
+    invoke-virtual {v14, v10, v11}, Landroid/view/animation/Animation;->setDuration(J)V
+
+    .line 126
+    .line 127
+    .line 128
+    invoke-virtual {v12, v14}, Landroid/view/animation/AnimationSet;->addAnimation(Landroid/view/animation/Animation;)V
+
+    .line 129
+    .line 130
+    .line 131
+    invoke-virtual {v12, v13}, Landroid/view/animation/AnimationSet;->setFillAfter(Z)V
+
+    .line 132
+    .line 133
+    .line 134
+    invoke-virtual {v12, v13}, Landroid/view/animation/Animation;->setFillEnabled(Z)V
+
+    .line 135
+    .line 136
+    .line 137
+    iget-object v8, v0, Landroidx/mediarouter/app/d;->w0:Landroid/view/animation/Interpolator;
+
+    .line 138
+    .line 139
+    invoke-virtual {v12, v8}, Landroid/view/animation/Animation;->setInterpolator(Landroid/view/animation/Interpolator;)V
+
+    .line 140
+    .line 141
+    .line 142
+    if-nez v6, :cond_3
+
+    .line 143
+    .line 144
+    invoke-virtual {v12, v3}, Landroid/view/animation/Animation;->setAnimationListener(Landroid/view/animation/Animation$AnimationListener;)V
+
+    .line 145
+    .line 146
+    .line 147
+    const/4 v6, 0x1
+
+    .line 148
+    :cond_3
+    invoke-virtual {v7}, Landroid/view/View;->clearAnimation()V
+
+    .line 149
+    .line 150
+    .line 151
+    invoke-virtual {v7, v12}, Landroid/view/View;->startAnimation(Landroid/view/animation/Animation;)V
+
+    .line 152
+    .line 153
+    .line 154
+    invoke-interface {v1, v9}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 155
+    .line 156
+    .line 157
+    move-object/from16 v7, p2
+
+    .line 158
+    .line 159
+    invoke-interface {v7, v9}, Ljava/util/Map;->remove(Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 160
+    .line 161
+    .line 162
+    add-int/lit8 v5, v5, 0x1
+
+    .line 163
+    .line 164
+    goto :goto_0
+
+    .line 165
+    :cond_4
+    move-object/from16 v7, p2
+
+    .line 166
+    .line 167
+    invoke-interface/range {p2 .. p2}, Ljava/util/Map;->entrySet()Ljava/util/Set;
+
+    .line 168
+    .line 169
+    .line 170
+    move-result-object v3
+
+    .line 171
+    invoke-interface {v3}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+
+    .line 172
+    .line 173
+    .line 174
+    move-result-object v3
+
+    .line 175
+    :goto_2
+    invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
+
+    .line 176
+    .line 177
+    .line 178
+    move-result v4
+
+    .line 179
+    if-eqz v4, :cond_6
+
+    .line 180
+    .line 181
+    invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    .line 182
+    .line 183
+    .line 184
+    move-result-object v4
+
+    .line 185
+    check-cast v4, Ljava/util/Map$Entry;
+
+    .line 186
+    .line 187
+    invoke-interface {v4}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
+
+    .line 188
+    .line 189
+    .line 190
+    move-result-object v5
+
+    .line 191
+    check-cast v5, Lr0/t0$i;
+
+    .line 192
+    .line 193
+    invoke-interface {v4}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+
+    .line 194
+    .line 195
+    .line 196
+    move-result-object v4
+
+    .line 197
+    check-cast v4, Landroid/graphics/drawable/BitmapDrawable;
+
+    .line 198
+    .line 199
+    invoke-interface {v1, v5}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 200
+    .line 201
+    .line 202
+    move-result-object v6
+
+    .line 203
+    check-cast v6, Landroid/graphics/Rect;
+
+    .line 204
+    .line 205
+    iget-object v7, v0, Landroidx/mediarouter/app/d;->U:Ljava/util/Set;
+
+    .line 206
+    .line 207
+    invoke-interface {v7, v5}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+
+    .line 208
+    .line 209
+    .line 210
+    move-result v7
+
+    .line 211
+    if-eqz v7, :cond_5
+
+    .line 212
+    .line 213
+    new-instance v5, Landroidx/mediarouter/app/OverlayListView$a;
+
+    .line 214
+    .line 215
+    invoke-direct {v5, v4, v6}, Landroidx/mediarouter/app/OverlayListView$a;-><init>(Landroid/graphics/drawable/BitmapDrawable;Landroid/graphics/Rect;)V
+
+    .line 216
+    .line 217
+    .line 218
+    const/high16 v4, 0x3f800000    # 1.0f
+
+    .line 219
+    .line 220
+    invoke-virtual {v5, v4, v8}, Landroidx/mediarouter/app/OverlayListView$a;->c(FF)Landroidx/mediarouter/app/OverlayListView$a;
+
+    .line 221
+    .line 222
+    .line 223
+    move-result-object v4
+
+    .line 224
+    iget v5, v0, Landroidx/mediarouter/app/d;->v0:I
+
+    .line 225
+    .line 226
+    int-to-long v5, v5
+
+    .line 227
+    invoke-virtual {v4, v5, v6}, Landroidx/mediarouter/app/OverlayListView$a;->e(J)Landroidx/mediarouter/app/OverlayListView$a;
+
+    .line 228
+    .line 229
+    .line 230
+    move-result-object v4
+
+    .line 231
+    iget-object v5, v0, Landroidx/mediarouter/app/d;->w0:Landroid/view/animation/Interpolator;
+
+    .line 232
+    .line 233
+    invoke-virtual {v4, v5}, Landroidx/mediarouter/app/OverlayListView$a;->f(Landroid/view/animation/Interpolator;)Landroidx/mediarouter/app/OverlayListView$a;
+
+    .line 234
+    .line 235
+    .line 236
+    move-result-object v4
+
+    .line 237
+    goto :goto_3
+
+    .line 238
+    :cond_5
+    iget v7, v0, Landroidx/mediarouter/app/d;->a0:I
+
+    .line 239
+    .line 240
+    mul-int v7, v7, v2
+
+    .line 241
+    .line 242
+    new-instance v9, Landroidx/mediarouter/app/OverlayListView$a;
+
+    .line 243
+    .line 244
+    invoke-direct {v9, v4, v6}, Landroidx/mediarouter/app/OverlayListView$a;-><init>(Landroid/graphics/drawable/BitmapDrawable;Landroid/graphics/Rect;)V
+
+    .line 245
+    .line 246
+    .line 247
+    invoke-virtual {v9, v7}, Landroidx/mediarouter/app/OverlayListView$a;->g(I)Landroidx/mediarouter/app/OverlayListView$a;
+
+    .line 248
+    .line 249
+    .line 250
+    move-result-object v4
+
+    .line 251
+    iget v6, v0, Landroidx/mediarouter/app/d;->t0:I
+
+    .line 252
+    .line 253
+    int-to-long v6, v6
+
+    .line 254
+    invoke-virtual {v4, v6, v7}, Landroidx/mediarouter/app/OverlayListView$a;->e(J)Landroidx/mediarouter/app/OverlayListView$a;
+
+    .line 255
+    .line 256
+    .line 257
+    move-result-object v4
+
+    .line 258
+    iget-object v6, v0, Landroidx/mediarouter/app/d;->w0:Landroid/view/animation/Interpolator;
+
+    .line 259
+    .line 260
+    invoke-virtual {v4, v6}, Landroidx/mediarouter/app/OverlayListView$a;->f(Landroid/view/animation/Interpolator;)Landroidx/mediarouter/app/OverlayListView$a;
+
+    .line 261
+    .line 262
+    .line 263
+    move-result-object v4
+
+    .line 264
+    new-instance v6, Landroidx/mediarouter/app/d$a;
+
+    .line 265
+    .line 266
+    invoke-direct {v6, v0, v5}, Landroidx/mediarouter/app/d$a;-><init>(Landroidx/mediarouter/app/d;Lr0/t0$i;)V
+
+    .line 267
+    .line 268
+    .line 269
+    invoke-virtual {v4, v6}, Landroidx/mediarouter/app/OverlayListView$a;->d(Landroidx/mediarouter/app/OverlayListView$a$a;)Landroidx/mediarouter/app/OverlayListView$a;
+
+    .line 270
+    .line 271
+    .line 272
+    move-result-object v4
+
+    .line 273
+    iget-object v6, v0, Landroidx/mediarouter/app/d;->V:Ljava/util/Set;
+
+    .line 274
+    .line 275
+    invoke-interface {v6, v5}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+
+    .line 276
+    .line 277
+    .line 278
+    :goto_3
+    iget-object v5, v0, Landroidx/mediarouter/app/d;->Q:Landroidx/mediarouter/app/OverlayListView;
+
+    .line 279
+    .line 280
+    invoke-virtual {v5, v4}, Landroidx/mediarouter/app/OverlayListView;->a(Landroidx/mediarouter/app/OverlayListView$a;)V
+
+    .line 281
+    .line 282
+    .line 283
+    goto :goto_2
+
+    .line 284
+    :cond_6
+    :goto_4
+    return-void
+.end method
+
+.method public onAttachedToWindow()V
+    .locals 4
+
+    .line 1
+    invoke-super {p0}, Landroid/app/Dialog;->onAttachedToWindow()V
+
+    .line 2
+    .line 3
+    .line 4
+    const/4 v0, 0x1
+
+    .line 5
+    iput-boolean v0, p0, Landroidx/mediarouter/app/d;->v:Z
+
+    .line 6
+    .line 7
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->q:Lr0/t0;
+
+    .line 8
+    .line 9
+    sget-object v1, Lr0/s0;->c:Lr0/s0;
+
+    .line 10
+    .line 11
+    iget-object v2, p0, Landroidx/mediarouter/app/d;->r:Landroidx/mediarouter/app/d$p;
+
+    .line 12
+    .line 13
+    const/4 v3, 0x2
+
+    .line 14
+    invoke-virtual {v0, v1, v2, v3}, Lr0/t0;->b(Lr0/s0;Lr0/t0$b;I)V
+
+    .line 15
+    .line 16
+    .line 17
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->q:Lr0/t0;
+
+    .line 18
+    .line 19
+    invoke-virtual {v0}, Lr0/t0;->j()Landroid/support/v4/media/session/MediaSessionCompat$Token;
+
+    .line 20
+    .line 21
+    .line 22
+    move-result-object v0
+
+    .line 23
+    invoke-direct {p0, v0}, Landroidx/mediarouter/app/d;->J(Landroid/support/v4/media/session/MediaSessionCompat$Token;)V
+
+    .line 24
+    .line 25
+    .line 26
+    return-void
+.end method
+
+.method protected onCreate(Landroid/os/Bundle;)V
+    .locals 5
+
+    .line 1
+    invoke-super {p0, p1}, Landroidx/appcompat/app/c;->onCreate(Landroid/os/Bundle;)V
+
+    .line 2
+    .line 3
+    .line 4
+    invoke-virtual {p0}, Landroid/app/Dialog;->getWindow()Landroid/view/Window;
+
+    .line 5
+    .line 6
+    .line 7
+    move-result-object v0
+
+    .line 8
+    const v1, 0x106000d
+
+    .line 9
+    .line 10
+    .line 11
+    invoke-virtual {v0, v1}, Landroid/view/Window;->setBackgroundDrawableResource(I)V
+
+    .line 12
+    .line 13
+    .line 14
+    sget v0, Lq0/i;->h:I
+
+    .line 15
+    .line 16
+    invoke-virtual {p0, v0}, Landroidx/appcompat/app/z;->setContentView(I)V
+
+    .line 17
+    .line 18
+    .line 19
+    const v0, 0x102001b
+
+    .line 20
+    .line 21
+    .line 22
+    invoke-virtual {p0, v0}, Landroidx/appcompat/app/z;->findViewById(I)Landroid/view/View;
+
+    .line 23
+    .line 24
+    .line 25
+    move-result-object v0
+
+    .line 26
+    const/16 v1, 0x8
+
+    .line 27
+    .line 28
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    .line 29
+    .line 30
+    .line 31
+    new-instance v0, Landroidx/mediarouter/app/d$m;
+
+    .line 32
+    .line 33
+    invoke-direct {v0, p0}, Landroidx/mediarouter/app/d$m;-><init>(Landroidx/mediarouter/app/d;)V
+
+    .line 34
+    .line 35
+    .line 36
+    sget v2, Lq0/f;->J:I
+
+    .line 37
+    .line 38
+    invoke-virtual {p0, v2}, Landroidx/appcompat/app/z;->findViewById(I)Landroid/view/View;
+
+    .line 39
+    .line 40
+    .line 41
+    move-result-object v2
+
+    .line 42
+    check-cast v2, Landroid/widget/FrameLayout;
+
+    .line 43
+    .line 44
+    iput-object v2, p0, Landroidx/mediarouter/app/d;->D:Landroid/widget/FrameLayout;
+
+    .line 45
+    .line 46
+    new-instance v3, Landroidx/mediarouter/app/d$e;
+
+    .line 47
+    .line 48
+    invoke-direct {v3, p0}, Landroidx/mediarouter/app/d$e;-><init>(Landroidx/mediarouter/app/d;)V
+
+    .line 49
+    .line 50
+    .line 51
+    invoke-virtual {v2, v3}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 52
+    .line 53
+    .line 54
+    sget v2, Lq0/f;->I:I
+
+    .line 55
+    .line 56
+    invoke-virtual {p0, v2}, Landroidx/appcompat/app/z;->findViewById(I)Landroid/view/View;
+
+    .line 57
+    .line 58
+    .line 59
+    move-result-object v2
+
+    .line 60
+    check-cast v2, Landroid/widget/LinearLayout;
+
+    .line 61
+    .line 62
+    iput-object v2, p0, Landroidx/mediarouter/app/d;->E:Landroid/widget/LinearLayout;
+
+    .line 63
+    .line 64
+    new-instance v3, Landroidx/mediarouter/app/d$f;
+
+    .line 65
+    .line 66
+    invoke-direct {v3, p0}, Landroidx/mediarouter/app/d$f;-><init>(Landroidx/mediarouter/app/d;)V
+
+    .line 67
+    .line 68
+    .line 69
+    invoke-virtual {v2, v3}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 70
+    .line 71
+    .line 72
+    iget-object v2, p0, Landroidx/mediarouter/app/d;->t:Landroid/content/Context;
+
+    .line 73
+    .line 74
+    invoke-static {v2}, Landroidx/mediarouter/app/j;->d(Landroid/content/Context;)I
+
+    .line 75
+    .line 76
+    .line 77
+    move-result v2
+
+    .line 78
+    const v3, 0x102001a
+
+    .line 79
+    .line 80
+    .line 81
+    invoke-virtual {p0, v3}, Landroidx/appcompat/app/z;->findViewById(I)Landroid/view/View;
+
+    .line 82
+    .line 83
+    .line 84
+    move-result-object v3
+
+    .line 85
+    check-cast v3, Landroid/widget/Button;
+
+    .line 86
+    .line 87
+    iput-object v3, p0, Landroidx/mediarouter/app/d;->y:Landroid/widget/Button;
+
+    .line 88
+    .line 89
+    sget v4, Lq0/j;->h:I
+
+    .line 90
+    .line 91
+    invoke-virtual {v3, v4}, Landroid/widget/TextView;->setText(I)V
+
+    .line 92
+    .line 93
+    .line 94
+    iget-object v3, p0, Landroidx/mediarouter/app/d;->y:Landroid/widget/Button;
+
+    .line 95
+    .line 96
+    invoke-virtual {v3, v2}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 97
+    .line 98
+    .line 99
+    iget-object v3, p0, Landroidx/mediarouter/app/d;->y:Landroid/widget/Button;
+
+    .line 100
+    .line 101
+    invoke-virtual {v3, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 102
+    .line 103
+    .line 104
+    const v3, 0x1020019
+
+    .line 105
+    .line 106
+    .line 107
+    invoke-virtual {p0, v3}, Landroidx/appcompat/app/z;->findViewById(I)Landroid/view/View;
+
+    .line 108
+    .line 109
+    .line 110
+    move-result-object v3
+
+    .line 111
+    check-cast v3, Landroid/widget/Button;
+
+    .line 112
+    .line 113
+    iput-object v3, p0, Landroidx/mediarouter/app/d;->z:Landroid/widget/Button;
+
+    .line 114
+    .line 115
+    sget v4, Lq0/j;->o:I
+
+    .line 116
+    .line 117
+    invoke-virtual {v3, v4}, Landroid/widget/TextView;->setText(I)V
+
+    .line 118
+    .line 119
+    .line 120
+    iget-object v3, p0, Landroidx/mediarouter/app/d;->z:Landroid/widget/Button;
+
+    .line 121
+    .line 122
+    invoke-virtual {v3, v2}, Landroid/widget/TextView;->setTextColor(I)V
+
+    .line 123
+    .line 124
+    .line 125
+    iget-object v2, p0, Landroidx/mediarouter/app/d;->z:Landroid/widget/Button;
+
+    .line 126
+    .line 127
+    invoke-virtual {v2, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 128
+    .line 129
+    .line 130
+    sget v2, Lq0/f;->N:I
+
+    .line 131
+    .line 132
+    invoke-virtual {p0, v2}, Landroidx/appcompat/app/z;->findViewById(I)Landroid/view/View;
+
+    .line 133
+    .line 134
+    .line 135
+    move-result-object v2
+
+    .line 136
+    check-cast v2, Landroid/widget/TextView;
+
+    .line 137
+    .line 138
+    iput-object v2, p0, Landroidx/mediarouter/app/d;->K:Landroid/widget/TextView;
+
+    .line 139
+    .line 140
+    sget v2, Lq0/f;->A:I
+
+    .line 141
+    .line 142
+    invoke-virtual {p0, v2}, Landroidx/appcompat/app/z;->findViewById(I)Landroid/view/View;
+
+    .line 143
+    .line 144
+    .line 145
+    move-result-object v2
+
+    .line 146
+    check-cast v2, Landroid/widget/ImageButton;
+
+    .line 147
+    .line 148
+    iput-object v2, p0, Landroidx/mediarouter/app/d;->B:Landroid/widget/ImageButton;
+
+    .line 149
+    .line 150
+    invoke-virtual {v2, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 151
+    .line 152
+    .line 153
+    sget v2, Lq0/f;->G:I
+
+    .line 154
+    .line 155
+    invoke-virtual {p0, v2}, Landroidx/appcompat/app/z;->findViewById(I)Landroid/view/View;
+
+    .line 156
+    .line 157
+    .line 158
+    move-result-object v2
+
+    .line 159
+    check-cast v2, Landroid/widget/FrameLayout;
+
+    .line 160
+    .line 161
+    iput-object v2, p0, Landroidx/mediarouter/app/d;->G:Landroid/widget/FrameLayout;
+
+    .line 162
+    .line 163
+    sget v2, Lq0/f;->H:I
+
+    .line 164
+    .line 165
+    invoke-virtual {p0, v2}, Landroidx/appcompat/app/z;->findViewById(I)Landroid/view/View;
+
+    .line 166
+    .line 167
+    .line 168
+    move-result-object v2
+
+    .line 169
+    check-cast v2, Landroid/widget/FrameLayout;
+
+    .line 170
+    .line 171
+    iput-object v2, p0, Landroidx/mediarouter/app/d;->F:Landroid/widget/FrameLayout;
+
+    .line 172
+    .line 173
+    new-instance v2, Landroidx/mediarouter/app/d$g;
+
+    .line 174
+    .line 175
+    invoke-direct {v2, p0}, Landroidx/mediarouter/app/d$g;-><init>(Landroidx/mediarouter/app/d;)V
+
+    .line 176
+    .line 177
+    .line 178
+    sget v3, Lq0/f;->a:I
+
+    .line 179
+    .line 180
+    invoke-virtual {p0, v3}, Landroidx/appcompat/app/z;->findViewById(I)Landroid/view/View;
+
+    .line 181
+    .line 182
+    .line 183
+    move-result-object v3
+
+    .line 184
+    check-cast v3, Landroid/widget/ImageView;
+
+    .line 185
+    .line 186
+    iput-object v3, p0, Landroidx/mediarouter/app/d;->H:Landroid/widget/ImageView;
+
+    .line 187
+    .line 188
+    invoke-virtual {v3, v2}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 189
+    .line 190
+    .line 191
+    sget v3, Lq0/f;->F:I
+
+    .line 192
+    .line 193
+    invoke-virtual {p0, v3}, Landroidx/appcompat/app/z;->findViewById(I)Landroid/view/View;
+
+    .line 194
+    .line 195
+    .line 196
+    move-result-object v3
+
+    .line 197
+    invoke-virtual {v3, v2}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 198
+    .line 199
+    .line 200
+    sget v2, Lq0/f;->M:I
+
+    .line 201
+    .line 202
+    invoke-virtual {p0, v2}, Landroidx/appcompat/app/z;->findViewById(I)Landroid/view/View;
+
+    .line 203
+    .line 204
+    .line 205
+    move-result-object v2
+
+    .line 206
+    check-cast v2, Landroid/widget/LinearLayout;
+
+    .line 207
+    .line 208
+    iput-object v2, p0, Landroidx/mediarouter/app/d;->M:Landroid/widget/LinearLayout;
+
+    .line 209
+    .line 210
+    sget v2, Lq0/f;->B:I
+
+    .line 211
+    .line 212
+    invoke-virtual {p0, v2}, Landroidx/appcompat/app/z;->findViewById(I)Landroid/view/View;
+
+    .line 213
+    .line 214
+    .line 215
+    move-result-object v2
+
+    .line 216
+    iput-object v2, p0, Landroidx/mediarouter/app/d;->P:Landroid/view/View;
+
+    .line 217
+    .line 218
+    sget v2, Lq0/f;->U:I
+
+    .line 219
+    .line 220
+    invoke-virtual {p0, v2}, Landroidx/appcompat/app/z;->findViewById(I)Landroid/view/View;
+
+    .line 221
+    .line 222
+    .line 223
+    move-result-object v2
+
+    .line 224
+    check-cast v2, Landroid/widget/RelativeLayout;
+
+    .line 225
+    .line 226
+    iput-object v2, p0, Landroidx/mediarouter/app/d;->N:Landroid/widget/RelativeLayout;
+
+    .line 227
+    .line 228
+    sget v2, Lq0/f;->E:I
+
+    .line 229
+    .line 230
+    invoke-virtual {p0, v2}, Landroidx/appcompat/app/z;->findViewById(I)Landroid/view/View;
+
+    .line 231
+    .line 232
+    .line 233
+    move-result-object v2
+
+    .line 234
+    check-cast v2, Landroid/widget/TextView;
+
+    .line 235
+    .line 236
+    iput-object v2, p0, Landroidx/mediarouter/app/d;->I:Landroid/widget/TextView;
+
+    .line 237
+    .line 238
+    sget v2, Lq0/f;->D:I
+
+    .line 239
+    .line 240
+    invoke-virtual {p0, v2}, Landroidx/appcompat/app/z;->findViewById(I)Landroid/view/View;
+
+    .line 241
+    .line 242
+    .line 243
+    move-result-object v2
+
+    .line 244
+    check-cast v2, Landroid/widget/TextView;
+
+    .line 245
+    .line 246
+    iput-object v2, p0, Landroidx/mediarouter/app/d;->J:Landroid/widget/TextView;
+
+    .line 247
+    .line 248
+    sget v2, Lq0/f;->C:I
+
+    .line 249
+    .line 250
+    invoke-virtual {p0, v2}, Landroidx/appcompat/app/z;->findViewById(I)Landroid/view/View;
+
+    .line 251
+    .line 252
+    .line 253
+    move-result-object v2
+
+    .line 254
+    check-cast v2, Landroid/widget/ImageButton;
+
+    .line 255
+    .line 256
+    iput-object v2, p0, Landroidx/mediarouter/app/d;->A:Landroid/widget/ImageButton;
+
+    .line 257
+    .line 258
+    invoke-virtual {v2, v0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 259
+    .line 260
+    .line 261
+    sget v0, Lq0/f;->V:I
+
+    .line 262
+    .line 263
+    invoke-virtual {p0, v0}, Landroidx/appcompat/app/z;->findViewById(I)Landroid/view/View;
+
+    .line 264
+    .line 265
+    .line 266
+    move-result-object v0
+
+    .line 267
+    check-cast v0, Landroid/widget/LinearLayout;
+
+    .line 268
+    .line 269
+    iput-object v0, p0, Landroidx/mediarouter/app/d;->O:Landroid/widget/LinearLayout;
+
+    .line 270
+    .line 271
+    invoke-virtual {v0, v1}, Landroid/view/View;->setVisibility(I)V
+
+    .line 272
+    .line 273
+    .line 274
+    sget v0, Lq0/f;->Y:I
+
+    .line 275
+    .line 276
+    invoke-virtual {p0, v0}, Landroidx/appcompat/app/z;->findViewById(I)Landroid/view/View;
+
+    .line 277
+    .line 278
+    .line 279
+    move-result-object v0
+
+    .line 280
+    check-cast v0, Landroid/widget/SeekBar;
+
+    .line 281
+    .line 282
+    iput-object v0, p0, Landroidx/mediarouter/app/d;->W:Landroid/widget/SeekBar;
+
+    .line 283
+    .line 284
+    iget-object v1, p0, Landroidx/mediarouter/app/d;->s:Lr0/t0$i;
+
+    .line 285
+    .line 286
+    invoke-virtual {v0, v1}, Landroid/view/View;->setTag(Ljava/lang/Object;)V
+
+    .line 287
+    .line 288
+    .line 289
+    new-instance v0, Landroidx/mediarouter/app/d$q;
+
+    .line 290
+    .line 291
+    invoke-direct {v0, p0}, Landroidx/mediarouter/app/d$q;-><init>(Landroidx/mediarouter/app/d;)V
+
+    .line 292
+    .line 293
+    .line 294
+    iput-object v0, p0, Landroidx/mediarouter/app/d;->X:Landroidx/mediarouter/app/d$q;
+
+    .line 295
+    .line 296
+    iget-object v1, p0, Landroidx/mediarouter/app/d;->W:Landroid/widget/SeekBar;
+
+    .line 297
+    .line 298
+    invoke-virtual {v1, v0}, Landroid/widget/SeekBar;->setOnSeekBarChangeListener(Landroid/widget/SeekBar$OnSeekBarChangeListener;)V
+
+    .line 299
+    .line 300
+    .line 301
+    sget v0, Lq0/f;->W:I
+
+    .line 302
+    .line 303
+    invoke-virtual {p0, v0}, Landroidx/appcompat/app/z;->findViewById(I)Landroid/view/View;
+
+    .line 304
+    .line 305
+    .line 306
+    move-result-object v0
+
+    .line 307
+    check-cast v0, Landroidx/mediarouter/app/OverlayListView;
+
+    .line 308
+    .line 309
+    iput-object v0, p0, Landroidx/mediarouter/app/d;->Q:Landroidx/mediarouter/app/OverlayListView;
+
+    .line 310
+    .line 311
+    new-instance v0, Ljava/util/ArrayList;
+
+    .line 312
+    .line 313
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    .line 314
+    .line 315
+    .line 316
+    iput-object v0, p0, Landroidx/mediarouter/app/d;->S:Ljava/util/List;
+
+    .line 317
+    .line 318
+    new-instance v0, Landroidx/mediarouter/app/d$r;
+
+    .line 319
+    .line 320
+    iget-object v1, p0, Landroidx/mediarouter/app/d;->Q:Landroidx/mediarouter/app/OverlayListView;
+
+    .line 321
+    .line 322
+    invoke-virtual {v1}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    .line 323
+    .line 324
+    .line 325
+    move-result-object v1
+
+    .line 326
+    iget-object v2, p0, Landroidx/mediarouter/app/d;->S:Ljava/util/List;
+
+    .line 327
+    .line 328
+    invoke-direct {v0, p0, v1, v2}, Landroidx/mediarouter/app/d$r;-><init>(Landroidx/mediarouter/app/d;Landroid/content/Context;Ljava/util/List;)V
+
+    .line 329
+    .line 330
+    .line 331
+    iput-object v0, p0, Landroidx/mediarouter/app/d;->R:Landroidx/mediarouter/app/d$r;
+
+    .line 332
+    .line 333
+    iget-object v1, p0, Landroidx/mediarouter/app/d;->Q:Landroidx/mediarouter/app/OverlayListView;
+
+    .line 334
+    .line 335
+    invoke-virtual {v1, v0}, Landroid/widget/AbsListView;->setAdapter(Landroid/widget/ListAdapter;)V
+
+    .line 336
+    .line 337
+    .line 338
+    new-instance v0, Ljava/util/HashSet;
+
+    .line 339
+    .line 340
+    invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
+
+    .line 341
+    .line 342
+    .line 343
+    iput-object v0, p0, Landroidx/mediarouter/app/d;->V:Ljava/util/Set;
+
+    .line 344
+    .line 345
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->t:Landroid/content/Context;
+
+    .line 346
+    .line 347
+    iget-object v1, p0, Landroidx/mediarouter/app/d;->M:Landroid/widget/LinearLayout;
+
+    .line 348
+    .line 349
+    iget-object v2, p0, Landroidx/mediarouter/app/d;->Q:Landroidx/mediarouter/app/OverlayListView;
+
+    .line 350
+    .line 351
+    iget-object v3, p0, Landroidx/mediarouter/app/d;->s:Lr0/t0$i;
+
+    .line 352
+    .line 353
+    invoke-virtual {v3}, Lr0/t0$i;->y()Z
+
+    .line 354
+    .line 355
+    .line 356
+    move-result v3
+
+    .line 357
+    invoke-static {v0, v1, v2, v3}, Landroidx/mediarouter/app/j;->u(Landroid/content/Context;Landroid/view/View;Landroid/view/View;Z)V
+
+    .line 358
+    .line 359
+    .line 360
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->t:Landroid/content/Context;
+
+    .line 361
+    .line 362
+    iget-object v1, p0, Landroidx/mediarouter/app/d;->W:Landroid/widget/SeekBar;
+
+    .line 363
+    .line 364
+    check-cast v1, Landroidx/mediarouter/app/MediaRouteVolumeSlider;
+
+    .line 365
+    .line 366
+    iget-object v2, p0, Landroidx/mediarouter/app/d;->M:Landroid/widget/LinearLayout;
+
+    .line 367
+    .line 368
+    invoke-static {v0, v1, v2}, Landroidx/mediarouter/app/j;->w(Landroid/content/Context;Landroidx/mediarouter/app/MediaRouteVolumeSlider;Landroid/view/View;)V
+
+    .line 369
+    .line 370
+    .line 371
+    new-instance v0, Ljava/util/HashMap;
+
+    .line 372
+    .line 373
+    invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
+
+    .line 374
+    .line 375
+    .line 376
+    iput-object v0, p0, Landroidx/mediarouter/app/d;->d0:Ljava/util/Map;
+
+    .line 377
+    .line 378
+    iget-object v1, p0, Landroidx/mediarouter/app/d;->s:Lr0/t0$i;
+
+    .line 379
+    .line 380
+    iget-object v2, p0, Landroidx/mediarouter/app/d;->W:Landroid/widget/SeekBar;
+
+    .line 381
+    .line 382
+    invoke-interface {v0, v1, v2}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    .line 383
+    .line 384
+    .line 385
+    sget v0, Lq0/f;->K:I
+
+    .line 386
+    .line 387
+    invoke-virtual {p0, v0}, Landroidx/appcompat/app/z;->findViewById(I)Landroid/view/View;
+
+    .line 388
+    .line 389
+    .line 390
+    move-result-object v0
+
+    .line 391
+    check-cast v0, Landroidx/mediarouter/app/MediaRouteExpandCollapseButton;
+
+    .line 392
+    .line 393
+    iput-object v0, p0, Landroidx/mediarouter/app/d;->C:Landroidx/mediarouter/app/MediaRouteExpandCollapseButton;
+
+    .line 394
+    .line 395
+    new-instance v1, Landroidx/mediarouter/app/d$h;
+
+    .line 396
+    .line 397
+    invoke-direct {v1, p0}, Landroidx/mediarouter/app/d$h;-><init>(Landroidx/mediarouter/app/d;)V
+
+    .line 398
+    .line 399
+    .line 400
+    invoke-virtual {v0, v1}, Landroidx/mediarouter/app/MediaRouteExpandCollapseButton;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 401
+    .line 402
+    .line 403
+    invoke-virtual {p0}, Landroidx/mediarouter/app/d;->F()V
+
+    .line 404
+    .line 405
+    .line 406
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->t:Landroid/content/Context;
+
+    .line 407
+    .line 408
+    invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    .line 409
+    .line 410
+    .line 411
+    move-result-object v0
+
+    .line 412
+    sget v1, Lq0/g;->b:I
+
+    .line 413
+    .line 414
+    invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getInteger(I)I
+
+    .line 415
+    .line 416
+    .line 417
+    move-result v0
+
+    .line 418
+    iput v0, p0, Landroidx/mediarouter/app/d;->t0:I
+
+    .line 419
+    .line 420
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->t:Landroid/content/Context;
+
+    .line 421
+    .line 422
+    invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    .line 423
+    .line 424
+    .line 425
+    move-result-object v0
+
+    .line 426
+    sget v1, Lq0/g;->c:I
+
+    .line 427
+    .line 428
+    invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getInteger(I)I
+
+    .line 429
+    .line 430
+    .line 431
+    move-result v0
+
+    .line 432
+    iput v0, p0, Landroidx/mediarouter/app/d;->u0:I
+
+    .line 433
+    .line 434
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->t:Landroid/content/Context;
+
+    .line 435
+    .line 436
+    invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    .line 437
+    .line 438
+    .line 439
+    move-result-object v0
+
+    .line 440
+    sget v1, Lq0/g;->d:I
+
+    .line 441
+    .line 442
+    invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getInteger(I)I
+
+    .line 443
+    .line 444
+    .line 445
+    move-result v0
+
+    .line 446
+    iput v0, p0, Landroidx/mediarouter/app/d;->v0:I
+
+    .line 447
+    .line 448
+    invoke-virtual {p0, p1}, Landroidx/mediarouter/app/d;->G(Landroid/os/Bundle;)Landroid/view/View;
+
+    .line 449
+    .line 450
+    .line 451
+    move-result-object p1
+
+    .line 452
+    iput-object p1, p0, Landroidx/mediarouter/app/d;->x:Landroid/view/View;
+
+    .line 453
+    .line 454
+    if-eqz p1, :cond_0
+
+    .line 455
+    .line 456
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->G:Landroid/widget/FrameLayout;
+
+    .line 457
+    .line 458
+    invoke-virtual {v0, p1}, Landroid/view/ViewGroup;->addView(Landroid/view/View;)V
+
+    .line 459
+    .line 460
+    .line 461
+    iget-object p1, p0, Landroidx/mediarouter/app/d;->G:Landroid/widget/FrameLayout;
+
+    .line 462
+    .line 463
+    const/4 v0, 0x0
+
+    .line 464
+    invoke-virtual {p1, v0}, Landroid/view/View;->setVisibility(I)V
+
+    .line 465
+    .line 466
+    .line 467
+    :cond_0
+    const/4 p1, 0x1
+
+    .line 468
+    iput-boolean p1, p0, Landroidx/mediarouter/app/d;->u:Z
+
+    .line 469
+    .line 470
+    invoke-virtual {p0}, Landroidx/mediarouter/app/d;->O()V
+
+    .line 471
+    .line 472
+    .line 473
+    return-void
+.end method
+
+.method public onDetachedFromWindow()V
+    .locals 2
+
+    .line 1
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->q:Lr0/t0;
+
+    .line 2
+    .line 3
+    iget-object v1, p0, Landroidx/mediarouter/app/d;->r:Landroidx/mediarouter/app/d$p;
+
+    .line 4
+    .line 5
+    invoke-virtual {v0, v1}, Lr0/t0;->q(Lr0/t0$b;)V
+
+    .line 6
+    .line 7
+    .line 8
+    const/4 v0, 0x0
+
+    .line 9
+    invoke-direct {p0, v0}, Landroidx/mediarouter/app/d;->J(Landroid/support/v4/media/session/MediaSessionCompat$Token;)V
+
+    .line 10
+    .line 11
+    .line 12
+    const/4 v0, 0x0
+
+    .line 13
+    iput-boolean v0, p0, Landroidx/mediarouter/app/d;->v:Z
+
+    .line 14
+    .line 15
+    invoke-super {p0}, Landroid/app/Dialog;->onDetachedFromWindow()V
+
+    .line 16
+    .line 17
+    .line 18
+    return-void
+.end method
+
+.method public onKeyDown(ILandroid/view/KeyEvent;)Z
+    .locals 2
+
+    .line 1
+    const/16 v0, 0x19
+
+    .line 2
+    .line 3
+    if-eq p1, v0, :cond_1
+
+    .line 4
+    .line 5
+    const/16 v1, 0x18
+
+    .line 6
+    .line 7
+    if-ne p1, v1, :cond_0
+
+    .line 8
+    .line 9
+    goto :goto_0
+
+    .line 10
+    :cond_0
+    invoke-super {p0, p1, p2}, Landroidx/appcompat/app/c;->onKeyDown(ILandroid/view/KeyEvent;)Z
+
+    .line 11
+    .line 12
+    .line 13
+    move-result p1
+
+    .line 14
+    return p1
+
+    .line 15
+    :cond_1
+    :goto_0
+    iget-object p2, p0, Landroidx/mediarouter/app/d;->s:Lr0/t0$i;
+
+    .line 16
+    .line 17
+    const/4 v1, 0x1
+
+    .line 18
+    if-ne p1, v0, :cond_2
+
+    .line 19
+    .line 20
+    const/4 p1, -0x1
+
+    .line 21
+    goto :goto_1
+
+    .line 22
+    :cond_2
+    const/4 p1, 0x1
+
+    .line 23
+    :goto_1
+    invoke-virtual {p2, p1}, Lr0/t0$i;->H(I)V
+
+    .line 24
+    .line 25
+    .line 26
+    return v1
+.end method
+
+.method public onKeyUp(ILandroid/view/KeyEvent;)Z
+    .locals 1
+
+    .line 1
+    const/16 v0, 0x19
+
+    .line 2
+    .line 3
+    if-eq p1, v0, :cond_1
+
+    .line 4
+    .line 5
+    const/16 v0, 0x18
+
+    .line 6
+    .line 7
+    if-ne p1, v0, :cond_0
+
+    .line 8
+    .line 9
+    goto :goto_0
+
+    .line 10
+    :cond_0
+    invoke-super {p0, p1, p2}, Landroidx/appcompat/app/c;->onKeyUp(ILandroid/view/KeyEvent;)Z
+
+    .line 11
+    .line 12
+    .line 13
+    move-result p1
+
+    .line 14
+    return p1
+
+    .line 15
+    :cond_1
+    :goto_0
+    const/4 p1, 0x1
+
+    .line 16
+    return p1
+.end method
+
+.method q(Z)V
+    .locals 10
+
+    .line 1
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->Q:Landroidx/mediarouter/app/OverlayListView;
+
+    .line 2
+    .line 3
+    invoke-virtual {v0}, Landroid/widget/AdapterView;->getFirstVisiblePosition()I
+
+    .line 4
+    .line 5
+    .line 6
+    move-result v0
+
+    .line 7
+    const/4 v1, 0x0
+
+    .line 8
+    const/4 v2, 0x0
+
+    .line 9
+    :goto_0
+    iget-object v3, p0, Landroidx/mediarouter/app/d;->Q:Landroidx/mediarouter/app/OverlayListView;
+
+    .line 10
+    .line 11
+    invoke-virtual {v3}, Landroid/view/ViewGroup;->getChildCount()I
+
+    .line 12
+    .line 13
+    .line 14
+    move-result v3
+
+    .line 15
+    if-ge v2, v3, :cond_1
+
+    .line 16
+    .line 17
+    iget-object v3, p0, Landroidx/mediarouter/app/d;->Q:Landroidx/mediarouter/app/OverlayListView;
+
+    .line 18
+    .line 19
+    invoke-virtual {v3, v2}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
+
+    .line 20
+    .line 21
+    .line 22
+    move-result-object v3
+
+    .line 23
+    add-int v4, v0, v2
+
+    .line 24
+    .line 25
+    iget-object v5, p0, Landroidx/mediarouter/app/d;->R:Landroidx/mediarouter/app/d$r;
+
+    .line 26
+    .line 27
+    invoke-interface {v5, v4}, Landroid/widget/Adapter;->getItem(I)Ljava/lang/Object;
+
+    .line 28
+    .line 29
+    .line 30
+    move-result-object v4
+
+    .line 31
+    check-cast v4, Lr0/t0$i;
+
+    .line 32
+    .line 33
+    if-eqz p1, :cond_0
+
+    .line 34
+    .line 35
+    iget-object v5, p0, Landroidx/mediarouter/app/d;->T:Ljava/util/Set;
+
+    .line 36
+    .line 37
+    if-eqz v5, :cond_0
+
+    .line 38
+    .line 39
+    invoke-interface {v5, v4}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+
+    .line 40
+    .line 41
+    .line 42
+    move-result v4
+
+    .line 43
+    if-eqz v4, :cond_0
+
+    .line 44
+    .line 45
+    goto :goto_1
+
+    .line 46
+    :cond_0
+    sget v4, Lq0/f;->Z:I
+
+    .line 47
+    .line 48
+    invoke-virtual {v3, v4}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+
+    .line 49
+    .line 50
+    .line 51
+    move-result-object v4
+
+    .line 52
+    check-cast v4, Landroid/widget/LinearLayout;
+
+    .line 53
+    .line 54
+    invoke-virtual {v4, v1}, Landroid/view/View;->setVisibility(I)V
+
+    .line 55
+    .line 56
+    .line 57
+    new-instance v4, Landroid/view/animation/AnimationSet;
+
+    .line 58
+    .line 59
+    const/4 v5, 0x1
+
+    .line 60
+    invoke-direct {v4, v5}, Landroid/view/animation/AnimationSet;-><init>(Z)V
+
+    .line 61
+    .line 62
+    .line 63
+    new-instance v6, Landroid/view/animation/AlphaAnimation;
+
+    .line 64
+    .line 65
+    const/high16 v7, 0x3f800000    # 1.0f
+
+    .line 66
+    .line 67
+    invoke-direct {v6, v7, v7}, Landroid/view/animation/AlphaAnimation;-><init>(FF)V
+
+    .line 68
+    .line 69
+    .line 70
+    const-wide/16 v7, 0x0
+
+    .line 71
+    .line 72
+    invoke-virtual {v6, v7, v8}, Landroid/view/animation/Animation;->setDuration(J)V
+
+    .line 73
+    .line 74
+    .line 75
+    invoke-virtual {v4, v6}, Landroid/view/animation/AnimationSet;->addAnimation(Landroid/view/animation/Animation;)V
+
+    .line 76
+    .line 77
+    .line 78
+    new-instance v6, Landroid/view/animation/TranslateAnimation;
+
+    .line 79
+    .line 80
+    const/4 v9, 0x0
+
+    .line 81
+    invoke-direct {v6, v9, v9, v9, v9}, Landroid/view/animation/TranslateAnimation;-><init>(FFFF)V
+
+    .line 82
+    .line 83
+    .line 84
+    invoke-virtual {v6, v7, v8}, Landroid/view/animation/Animation;->setDuration(J)V
+
+    .line 85
+    .line 86
+    .line 87
+    invoke-virtual {v4, v5}, Landroid/view/animation/AnimationSet;->setFillAfter(Z)V
+
+    .line 88
+    .line 89
+    .line 90
+    invoke-virtual {v4, v5}, Landroid/view/animation/Animation;->setFillEnabled(Z)V
+
+    .line 91
+    .line 92
+    .line 93
+    invoke-virtual {v3}, Landroid/view/View;->clearAnimation()V
+
+    .line 94
+    .line 95
+    .line 96
+    invoke-virtual {v3, v4}, Landroid/view/View;->startAnimation(Landroid/view/animation/Animation;)V
+
+    .line 97
+    .line 98
+    .line 99
+    :goto_1
+    add-int/lit8 v2, v2, 0x1
+
+    .line 100
+    .line 101
+    goto :goto_0
+
+    .line 102
+    :cond_1
+    iget-object v0, p0, Landroidx/mediarouter/app/d;->Q:Landroidx/mediarouter/app/OverlayListView;
+
+    .line 103
+    .line 104
+    invoke-virtual {v0}, Landroidx/mediarouter/app/OverlayListView;->c()V
+
+    .line 105
+    .line 106
+    .line 107
+    if-nez p1, :cond_2
+
+    .line 108
+    .line 109
+    invoke-virtual {p0, v1}, Landroidx/mediarouter/app/d;->t(Z)V
+
+    .line 110
+    .line 111
+    .line 112
+    :cond_2
+    return-void
+.end method
+
+.method r()V
+    .locals 2
+
+    .line 1
+    const/4 v0, 0x0
+
+    .line 2
+    iput-boolean v0, p0, Landroidx/mediarouter/app/d;->l0:Z
+
+    .line 3
+    .line 4
+    const/4 v1, 0x0
+
+    .line 5
+    iput-object v1, p0, Landroidx/mediarouter/app/d;->m0:Landroid/graphics/Bitmap;
+
+    .line 6
+    .line 7
+    iput v0, p0, Landroidx/mediarouter/app/d;->n0:I
+
+    .line 8
+    .line 9
+    return-void
+.end method
+
+.method t(Z)V
+    .locals 2
+
+    .line 1
+    const/4 v0, 0x0
+
+    .line 2
+    iput-object v0, p0, Landroidx/mediarouter/app/d;->T:Ljava/util/Set;
+
+    .line 3
+    .line 4
+    iput-object v0, p0, Landroidx/mediarouter/app/d;->U:Ljava/util/Set;
+
+    .line 5
+    .line 6
+    const/4 v0, 0x0
+
+    .line 7
+    iput-boolean v0, p0, Landroidx/mediarouter/app/d;->r0:Z
+
+    .line 8
+    .line 9
+    iget-boolean v1, p0, Landroidx/mediarouter/app/d;->s0:Z
+
+    .line 10
+    .line 11
+    if-eqz v1, :cond_0
+
+    .line 12
+    .line 13
+    iput-boolean v0, p0, Landroidx/mediarouter/app/d;->s0:Z
+
+    .line 14
+    .line 15
+    invoke-virtual {p0, p1}, Landroidx/mediarouter/app/d;->P(Z)V
+
+    .line 16
+    .line 17
+    .line 18
+    :cond_0
+    iget-object p1, p0, Landroidx/mediarouter/app/d;->Q:Landroidx/mediarouter/app/OverlayListView;
+
+    .line 19
+    .line 20
+    const/4 v0, 0x1
+
+    .line 21
+    invoke-virtual {p1, v0}, Landroid/view/View;->setEnabled(Z)V
+
+    .line 22
+    .line 23
+    .line 24
+    return-void
+.end method
+
+.method u(II)I
+    .locals 2
+
+    .line 1
+    const/high16 v0, 0x3f000000    # 0.5f
+
+    .line 2
+    .line 3
+    if-lt p1, p2, :cond_0
+
+    .line 4
+    .line 5
+    iget v1, p0, Landroidx/mediarouter/app/d;->w:I
+
+    .line 6
+    .line 7
+    int-to-float v1, v1
+
+    .line 8
+    int-to-float p2, p2
+
+    .line 9
+    mul-float v1, v1, p2
+
+    .line 10
+    .line 11
+    int-to-float p1, p1
+
+    .line 12
+    div-float/2addr v1, p1
+
+    .line 13
+    add-float/2addr v1, v0
+
+    .line 14
+    float-to-int p1, v1
+
+    .line 15
+    return p1
+
+    .line 16
+    :cond_0
+    iget p1, p0, Landroidx/mediarouter/app/d;->w:I
+
+    .line 17
+    .line 18
+    int-to-float p1, p1
+
+    .line 19
+    const/high16 p2, 0x41100000    # 9.0f
+
+    .line 20
+    .line 21
+    mul-float p1, p1, p2
+
+    .line 22
+    .line 23
+    const/high16 p2, 0x41800000    # 16.0f
+
+    .line 24
+    .line 25
+    div-float/2addr p1, p2
+
+    .line 26
+    add-float/2addr p1, v0
+
+    .line 27
+    float-to-int p1, p1
+
+    .line 28
+    return p1
+.end method

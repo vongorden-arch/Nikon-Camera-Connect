@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="@drawable/md3_drawer_header_bg" android:layout_width="match_parent" android:layout_height="208.0dp" android:paddingStart="24.0dp" android:paddingTop="24.0dp" android:paddingEnd="24.0dp" android:paddingBottom="20.0dp" android:gravity="bottom"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/drawerHeaderIcon" android:layout_width="60.0dp" android:layout_height="60.0dp" android:src="@drawable/drawer_app_icon" android:scaleType="fitCenter" android:importantForAccessibility="no" />
+    <TextView android:id="@id/drawerHeaderLicense" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="14.0dp" android:textAppearance="?attr/textAppearanceHeadlineSmall" android:textColor="@color/md_on_primary" android:textStyle="bold" android:fontFamily="sans-serif-medium" />
+    <TextView android:id="@id/drawerHeaderVersion" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:textAppearance="?attr/textAppearanceBodySmall" android:textColor="#D9FFFFFF" />
+    <TextView android:id="@id/drawerHeaderTrial" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dp" android:text="" android:textAppearance="?attr/textAppearanceLabelMedium" android:textColor="@color/md_on_primary" />
+</LinearLayout>

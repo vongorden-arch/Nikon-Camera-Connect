@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.preference.PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:sample="http://schemas.android.com/apk/res-auto">
+    <androidx.preference.PreferenceCategory android:title="@string/pref_cat_1" android:key="category1">
+        <com.rupiapps.cameraconnectcast.helper.seekbarpreference.SeekBarPreferenceCompat android:enabled="true" android:title="@string/pref1_title" android:key="prefNumColumnsPInt" android:summary="@string/pref1_msg" android:defaultValue="4" sample:msbp_dialogEnabled="false" sample:msbp_interval="1" sample:msbp_maxValue="5" sample:msbp_measurementUnit="" sample:msbp_minValue="2" />
+        <com.rupiapps.cameraconnectcast.helper.seekbarpreference.SeekBarPreferenceCompat android:title="@string/pref2_title" android:key="prefNumColumnsLInt" android:summary="@string/pref2_msg" android:defaultValue="6" sample:msbp_dialogEnabled="false" sample:msbp_interval="1" sample:msbp_maxValue="8" sample:msbp_measurementUnit="" sample:msbp_minValue="3" />
+        <androidx.preference.SwitchPreferenceCompat android:title="@string/pref11_title" android:key="prefDarkmode" android:summary="@string/pref11_msg" android:defaultValue="false" />
+    </androidx.preference.PreferenceCategory>
+    <androidx.preference.PreferenceCategory android:title="@string/action_start_liveview" android:key="category2">
+        <androidx.preference.SwitchPreferenceCompat android:title="@string/pref16_title" android:key="prefUsePortrait" android:summary="@string/pref16_msg" android:defaultValue="false" />
+        <androidx.preference.SwitchPreferenceCompat android:title="@string/pref19_title" android:key="prefShowThumbs" android:summary="@string/pref19_msg" android:defaultValue="true" />
+    </androidx.preference.PreferenceCategory>
+    <androidx.preference.PreferenceCategory android:title="@string/pref_cat_4" android:key="category3">
+        <androidx.preference.SwitchPreferenceCompat android:title="@string/pref5_title" android:key="prefGallery" android:summary="@string/pref5_msg" android:defaultValue="true" />
+        <androidx.preference.SwitchPreferenceCompat android:title="@string/pref10_title" android:key="prefPlayer" android:summary="@string/pref10_msg" android:defaultValue="false" />
+        <androidx.preference.SwitchPreferenceCompat android:title="@string/pref12_title" android:key="prefHiResBmp" android:summary="@string/pref12_msg" android:defaultValue="false" />
+        <androidx.preference.Preference android:title="@string/pref13_title" android:key="prefDownloadDir" />
+    </androidx.preference.PreferenceCategory>
+    <androidx.preference.PreferenceCategory android:title="@string/pref_cat_6" android:key="category4">
+        <com.rupiapps.cameraconnectcast.helper.seekbarpreference.SeekBarPreferenceCompat android:title="@string/pref8_title" android:key="prefNumPicsPbInt" android:summary="@string/pref8_summary" android:defaultValue="4" sample:msbp_dialogEnabled="false" sample:msbp_interval="1" sample:msbp_maxValue="5" sample:msbp_measurementUnit="" sample:msbp_minValue="1" />
+        <com.rupiapps.cameraconnectcast.helper.seekbarpreference.SeekBarPreferenceCompat android:title="@string/pref9_title" android:key="prefCountDownPbInt" android:summary="@string/pref9_summary" android:defaultValue="5" sample:msbp_dialogEnabled="false" sample:msbp_interval="1" sample:msbp_maxValue="10" sample:msbp_measurementUnit="s" sample:msbp_minValue="2" />
+        <androidx.preference.SwitchPreferenceCompat android:title="@string/pref20_title" android:key="prefFlipPb" android:summary="@string/pref20_msg" android:defaultValue="true" />
+    </androidx.preference.PreferenceCategory>
+    <androidx.preference.PreferenceCategory android:title="@string/pref_cat_3" android:key="category6">
+        <com.rupiapps.cameraconnectcast.helper.seekbarpreference.SeekBarPreferenceCompat android:title="@string/pref4_title" android:key="prefJpegQualityInt" android:summary="@string/pref4_msg" android:defaultValue="85" android:dialogMessage="@string/pref4_msg" sample:msbp_dialogEnabled="false" sample:msbp_interval="5" sample:msbp_maxValue="95" sample:msbp_measurementUnit="%" sample:msbp_minValue="40" />
+    </androidx.preference.PreferenceCategory>
+    <androidx.preference.PreferenceCategory android:title="@string/pref_cat_5" android:key="category7">
+        <androidx.preference.Preference android:title="@string/pref7_title" android:key="prefClearCacheButton" android:summary="@string/pref7_msg" />
+    </androidx.preference.PreferenceCategory>
+    <androidx.preference.PreferenceCategory android:title="@string/pref_cat_8" android:key="category9">
+        <androidx.preference.Preference android:title="@string/pref17_title" android:key="prefReset" android:summary="@string/pref17_msg" />
+        <androidx.preference.Preference android:title="@string/pref18_title" android:key="prefTime" android:summary="" />
+    </androidx.preference.PreferenceCategory>
+    <androidx.preference.PreferenceCategory android:title="@string/pref_cat_7" android:key="category8">
+        <androidx.preference.Preference android:title="@string/pref14_title" android:key="prefVersion" android:summary="" />
+    </androidx.preference.PreferenceCategory>
+</androidx.preference.PreferenceScreen>

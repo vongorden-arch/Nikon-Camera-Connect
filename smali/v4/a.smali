@@ -1,0 +1,17 @@
+.class public abstract Lv4/a;
+.super Lv4/b;
+.source "SourceFile"
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    .line 1
+    invoke-direct {p0}, Lv4/b;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    return-void
+.end method

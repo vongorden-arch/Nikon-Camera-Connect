@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:id="@id/settings_background" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/md_page_background"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="16.0dp" android:layout_marginTop="14.0dp" android:layout_marginEnd="16.0dp" android:layout_marginBottom="2.0dp" android:background="@drawable/md3_card_white_bg" android:gravity="center_vertical" android:padding="16.0dp">
+        <FrameLayout android:layout_width="48.0dp" android:layout_height="48.0dp" android:background="@drawable/md3_icon_tile">
+            <ImageView android:layout_width="26.0dp" android:layout_height="26.0dp" android:layout_gravity="center" android:src="@drawable/ic_einstellungen_96" app:tint="@color/md_primary" android:contentDescription="" android:importantForAccessibility="no" />
+        </FrameLayout>
+        <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="14.0dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="按你的习惯来拍" android:textAppearance="?attr/textAppearanceTitleMedium" android:textColor="@color/md_on_surface" android:fontFamily="sans-serif-medium" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="网格、实时取景、延时拍照与存储选项集中管理。" android:textAppearance="?attr/textAppearanceBodySmall" android:textColor="@color/md_on_surface_variant" />
+        </LinearLayout>
+    </LinearLayout>
+    <androidx.fragment.app.FragmentContainerView android:name="com.rupiapps.cameraconnectcast.MyPreferenceFragment" android:id="@id/myfragment" android:tag="com.rupiapps.cameraconnectcast.MyPreferenceFragment" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0" />
+</LinearLayout>

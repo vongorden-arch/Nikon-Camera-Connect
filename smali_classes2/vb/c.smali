@@ -1,0 +1,35 @@
+.class public abstract Lvb/c;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+
+# direct methods
+.method public static a(Ljava/lang/String;)Lvb/a;
+    .locals 0
+
+    .line 1
+    invoke-static {p0}, Lwb/c;->e(Ljava/lang/String;)Lvb/a;
+
+    .line 2
+    .line 3
+    .line 4
+    move-result-object p0
+
+    .line 5
+    return-object p0
+.end method
+
+.method public static b(Ljava/lang/String;Ljava/lang/String;Lzb/g;)Lyb/g;
+    .locals 0
+
+    .line 1
+    invoke-virtual {p2, p0, p1}, Lzb/g;->d(Ljava/lang/String;Ljava/lang/String;)Lyb/g;
+
+    .line 2
+    .line 3
+    .line 4
+    move-result-object p0
+
+    .line 5
+    return-object p0
+.end method

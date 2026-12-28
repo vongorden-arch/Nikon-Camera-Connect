@@ -1,0 +1,41 @@
+.class Li3/t$c;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Li3/t;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0xa
+    name = "c"
+.end annotation
+
+
+# instance fields
+.field public a:I
+
+.field public b:I
+
+.field public c:F
+
+
+# direct methods
+.method private constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+.method synthetic constructor <init>(Li3/t$a;)V
+    .locals 0
+
+    .line 1
+    invoke-direct {p0}, Li3/t$c;-><init>()V
+
+    return-void
+.end method

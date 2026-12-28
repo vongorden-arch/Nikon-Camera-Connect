@@ -1,0 +1,3 @@
+.class abstract Lka/m;
+.super Lka/l;
+.source "SourceFile"

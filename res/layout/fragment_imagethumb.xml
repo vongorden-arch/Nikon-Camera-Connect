@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="4.0dp" android:background="@drawable/md3_thumb_bg" android:clipToOutline="true"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.rupiapps.commonlib.views.ThumbImageView android:id="@id/imgThumb" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:adjustViewBounds="true" android:contentDescription="照片缩略图" />
+    <ImageView android:id="@id/gradient1" android:layout_width="match_parent" android:layout_height="36.0dp" android:layout_alignParentBottom="true" android:src="@drawable/thumbgradient" android:importantForAccessibility="no" />
+    <LinearLayout android:id="@id/exif_rating_empty" android:orientation="horizontal" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true">
+        <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="-10.0dp" android:src="@drawable/ic_star_empty" android:scaleX="0.5" android:scaleY="0.5" />
+        <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="-10.0dp" android:src="@drawable/ic_star_empty" android:scaleX="0.5" android:scaleY="0.5" />
+        <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="-10.0dp" android:src="@drawable/ic_star_empty" android:scaleX="0.5" android:scaleY="0.5" />
+        <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="-10.0dp" android:src="@drawable/ic_star_empty" android:scaleX="0.5" android:scaleY="0.5" />
+        <ImageView android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ic_star_empty" android:scaleX="0.5" android:scaleY="0.5" />
+    </LinearLayout>
+    <LinearLayout android:id="@id/exif_rating_full" android:orientation="horizontal" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true">
+        <ImageView android:id="@id/star1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="-10.0dp" android:src="@drawable/ic_star_full" android:scaleX="0.5" android:scaleY="0.5" />
+        <ImageView android:id="@id/star2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="-10.0dp" android:src="@drawable/ic_star_full" android:scaleX="0.5" android:scaleY="0.5" />
+        <ImageView android:id="@id/star3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="-10.0dp" android:src="@drawable/ic_star_full" android:scaleX="0.5" android:scaleY="0.5" />
+        <ImageView android:id="@id/star4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="-10.0dp" android:src="@drawable/ic_star_full" android:scaleX="0.5" android:scaleY="0.5" />
+        <ImageView android:id="@id/star5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ic_star_full" android:scaleX="0.5" android:scaleY="0.5" />
+    </LinearLayout>
+    <ImageView android:id="@id/gradient2" android:visibility="gone" android:layout_width="match_parent" android:layout_height="1.0dp" android:layout_alignParentTop="true" android:importantForAccessibility="no" />
+    <ImageView android:id="@id/savedicon_bg" android:layout_width="36.0dp" android:layout_height="36.0dp" android:layout_centerHorizontal="true" android:layout_centerVertical="true" android:background="@drawable/md3_thumb_badge_bg" android:importantForAccessibility="no" />
+    <ImageView android:id="@id/savedicon" android:layout_width="24.0dp" android:layout_height="24.0dp" android:layout_centerHorizontal="true" android:layout_centerVertical="true" android:src="@drawable/ic_done_white_24dp" android:contentDescription="已保存" />
+    <ImageView android:id="@id/checked" android:visibility="gone" android:layout_width="24.0dp" android:layout_height="24.0dp" android:layout_alignParentStart="true" android:layout_alignParentTop="true" android:layout_margin="8.0dp" android:src="@drawable/ic_checked" android:contentDescription="已选择" />
+    <ImageView android:id="@id/unchecked" android:visibility="gone" android:layout_width="24.0dp" android:layout_height="24.0dp" android:layout_alignParentStart="true" android:layout_alignParentTop="true" android:layout_margin="8.0dp" android:src="@drawable/ic_unchecked" android:contentDescription="未选择" />
+    <TextView android:id="@id/txtThumb" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentTop="true" android:layout_centerHorizontal="true" android:textColor="#00FFFFFF" android:textSize="12.0sp" />
+    <ImageView android:id="@id/protectedicon" android:layout_width="16.0dp" android:layout_height="16.0dp" android:layout_alignParentStart="true" android:layout_alignParentTop="true" android:layout_margin="8.0dp" android:src="@drawable/ic_lock_outline_white_18dp" android:contentDescription="照片已锁定" />
+</RelativeLayout>

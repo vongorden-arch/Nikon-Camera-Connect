@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:iconTint="@color/md_on_surface" android:icon="@drawable/ic_kaufen_96" android:id="@id/action_purchase" android:title="@string/action_purchase" />
+    <item android:iconTint="@color/md_on_surface" android:icon="@drawable/ic_subscription" android:id="@id/action_subscription" android:title="@string/action_subscription" />
+    <item android:iconTint="@color/md_on_surface" android:icon="@drawable/ic_rate" android:id="@id/action_rate" android:title="@string/saythanks" />
+    <item android:iconTint="@color/md_on_surface" android:icon="@drawable/ic_clearall" android:id="@id/action_clearcache" android:title="@string/pref7_title" />
+    <item android:iconTint="@color/md_on_surface" android:icon="@drawable/ic_manual" android:id="@id/action_manual" android:title="@string/action_manual" />
+    <item android:iconTint="@color/md_on_surface" android:icon="@drawable/ic_einstellungen_96" android:id="@id/action_settings" android:title="@string/action_settings" />
+</menu>

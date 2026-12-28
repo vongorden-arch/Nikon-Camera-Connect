@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:id="@id/exifcontainer" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="300.0dp" android:layout_alignParentBottom="true"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/exifback" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/exifback" />
+    <Button android:id="@id/exifhandle" android:background="@drawable/exif_handle" android:layout_width="match_parent" android:layout_height="20.0dp" android:layout_alignParentTop="true" />
+    <TextView android:textSize="32.0sp" android:textStyle="bold" android:textColor="#ffffff" android:id="@id/filename" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="10.0dp" android:layout_marginTop="10.0dp" android:text="测试" android:layout_alignParentTop="true" android:layout_centerHorizontal="true" android:layout_marginStart="10.0dp" />
+</RelativeLayout>

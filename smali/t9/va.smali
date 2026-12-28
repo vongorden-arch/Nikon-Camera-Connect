@@ -1,0 +1,46 @@
+.class Lt9/va;
+.super Lt9/wa;
+.source "SourceFile"
+
+
+# direct methods
+.method constructor <init>()V
+    .locals 0
+
+    .line 1
+    invoke-direct {p0}, Lt9/wa;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    return-void
+.end method
+
+
+# virtual methods
+.method public l(S)Z
+    .locals 1
+
+    .line 1
+    const/16 v0, 0x501c
+
+    if-eq p1, v0, :cond_1
+
+    const/16 v0, 0x500a
+
+    if-ne p1, v0, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    const/4 p1, 0x0
+
+    goto :goto_1
+
+    :cond_1
+    :goto_0
+    const/4 p1, 0x1
+
+    :goto_1
+    return p1
+.end method

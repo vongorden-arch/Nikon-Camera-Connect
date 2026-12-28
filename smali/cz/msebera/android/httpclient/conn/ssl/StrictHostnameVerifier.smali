@@ -1,0 +1,47 @@
+.class public Lcz/msebera/android/httpclient/conn/ssl/StrictHostnameVerifier;
+.super Lcz/msebera/android/httpclient/conn/ssl/AbstractVerifier;
+.source "SourceFile"
+
+
+# annotations
+.annotation build Lcz/msebera/android/httpclient/annotation/Immutable;
+.end annotation
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    .line 1
+    invoke-direct {p0}, Lcz/msebera/android/httpclient/conn/ssl/AbstractVerifier;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    return-void
+.end method
+
+
+# virtual methods
+.method public final a(Ljava/lang/String;[Ljava/lang/String;[Ljava/lang/String;)V
+    .locals 1
+
+    .line 1
+    const/4 v0, 0x1
+
+    .line 2
+    invoke-virtual {p0, p1, p2, p3, v0}, Lcz/msebera/android/httpclient/conn/ssl/AbstractVerifier;->k(Ljava/lang/String;[Ljava/lang/String;[Ljava/lang/String;Z)V
+
+    .line 3
+    .line 4
+    .line 5
+    return-void
+.end method
+
+.method public final toString()Ljava/lang/String;
+    .locals 1
+
+    const-string v0, "STRICT"
+
+    return-object v0
+.end method

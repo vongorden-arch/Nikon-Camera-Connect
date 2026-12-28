@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="16.0dp" android:layout_marginTop="6.0dp" android:layout_marginEnd="16.0dp" android:layout_marginBottom="6.0dp" android:background="@drawable/md3_pref_row_bg" android:clipChildren="false" android:clipToPadding="false" android:paddingStart="18.0dp" android:paddingTop="14.0dp" android:paddingEnd="14.0dp" android:paddingBottom="8.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+            <TextView android:ellipsize="end" android:id="@android:id/title" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="2" android:textAppearance="@style/TextAppearance.CCC.PrefTitle" />
+            <TextView android:id="@android:id/summary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3.0dp" android:maxLines="3" android:textAppearance="@style/TextAppearance.CCC.PrefSummary" />
+        </LinearLayout>
+        <TextView android:id="@id/seekbar_value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10.0dp" android:background="@drawable/md3_value_pill_bg" android:gravity="center" android:minWidth="44.0dp" android:paddingStart="12.0dp" android:paddingTop="5.0dp" android:paddingEnd="12.0dp" android:paddingBottom="5.0dp" android:singleLine="true" android:textAppearance="?attr/textAppearanceLabelLarge" android:textColor="@color/md_primary" android:fontFamily="sans-serif-medium" />
+    </LinearLayout>
+    <androidx.preference.UnPressableLinearLayout android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dp">
+        <SeekBar android:id="@id/seekbar" android:background="@null" android:focusable="false" android:clickable="false" android:layout_width="match_parent" android:layout_height="40.0dp" android:paddingStart="12.0dp" android:paddingTop="10.0dp" android:paddingEnd="12.0dp" android:paddingBottom="10.0dp" android:progressDrawable="@drawable/md3_seekbar_track" android:splitTrack="false" android:thumb="@drawable/md3_seekbar_thumb" />
+    </androidx.preference.UnPressableLinearLayout>
+</LinearLayout>

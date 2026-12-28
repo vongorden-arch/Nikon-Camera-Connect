@@ -1,0 +1,7 @@
+.class public abstract Lit/sephiroth/android/library/tooltip/a;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+
+# static fields
+.field public static final a:I = 0x7f04054f
