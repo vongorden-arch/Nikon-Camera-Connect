@@ -219,6 +219,10 @@ pwsh scripts/build.ps1 `
 - **内置离线中文手册**：清理与核心功能无关的历史条目，内容与当前界面/筛选逻辑一致。
 - 移除派对模式、隐私政策卡片等入口；版本号 1.6.3（versionCode 550）。
 
+## 宣传素材
+
+抖音宣传图与配套文案已整理在 [`promo/`](promo/) 目录：包含 1080×1920 封面、5 张 3:4 功能卡片、3:4 图文封面、下载指引二维码，以及标题/图文正文/口播脚本/置顶评论。界面图片均为项目自行渲染的示意图，不含真机截图或真实照片。详见 [`promo/README.md`](promo/README.md) 与 [`promo/douyin-copy.md`](promo/douyin-copy.md)。
+
 ## 开源协议
 
 本项目以 [MIT License](LICENSE) 开源发布。项目基于 apktool 反汇编后的工程进行界面重构与功能修复；工程中引入的第三方库（AndroidX、Material Components、Firebase、Billing 等）版权归各自作者所有，并遵循其各自的开源/商业许可。发布 APK 中的第三方 SDK 行为由对应 SDK 提供方决定。

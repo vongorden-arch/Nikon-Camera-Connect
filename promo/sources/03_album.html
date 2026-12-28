@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="promo.css">
+<style>
+  .page{background:radial-gradient(900px 700px at 95% 8%,#1A2C5E 0%,rgba(26,44,94,0) 70%),linear-gradient(170deg,#0B1020 0%,#0C1327 100%);}
+  .kicker{color:#B0C6FF;margin-top:26px;}
+  .kicker::before{background:#B0C6FF;}
+  h1.display{color:#fff;font-size:92px;}
+  h1.display .accent{color:#B0C6FF;}
+  p.sub{color:#B8C2DD;max-width:930px;}
+  .stage{position:relative;flex:1;margin-top:24px;min-height:0;}
+  .blob{position:absolute;left:-30px;top:26px;width:470px;height:600px;border-radius:64px 180px 64px 180px;background:linear-gradient(160deg,#17306E 0%,#0B1D48 100%);border:1.5px solid rgba(176,198,255,.22);}
+  .blob3{position:absolute;left:340px;top:-8px;width:140px;height:140px;border-radius:50%;background:#FFD166;}
+  .ph{position:absolute;left:82px;top:8px;width:310px;transform:rotate(-2deg);z-index:3;}
+  .right{position:absolute;right:0;top:14px;width:480px;display:flex;flex-direction:column;gap:16px;z-index:4;}
+  .union{background:#121A2F;border:1.5px solid rgba(176,198,255,.18);border-radius:34px;padding:22px 22px 20px;}
+  .union .cap{font-size:22px;font-weight:800;color:#B8C2DD;letter-spacing:1px;margin-bottom:14px;}
+  .fchips{display:flex;gap:10px;flex-wrap:wrap;}
+  .fchip{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;font-size:24px;font-weight:800;background:#0F1730;color:#D6E0FF;border:2px solid #33406B;}
+  .fchip.on{background:#B0C6FF;color:#002D6E;border-color:#B0C6FF;}
+  .fchip svg{width:22px;height:22px;}
+  .union .hint{margin-top:14px;font-size:22px;color:#B8C2DD;font-weight:600;line-height:1.45;}
+  .feat{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.055);border:1.5px solid rgba(176,198,255,.14);border-radius:30px;padding:18px 20px;}
+  .feat .pill-icon{width:60px;height:60px;border-radius:20px;background:rgba(176,198,255,.16);color:#B0C6FF;}
+  .feat .pill-icon svg{width:32px;height:32px;}
+  .feat h3{font-size:27px;font-weight:900;color:#fff;line-height:1.2;}
+  .feat p{font-size:21px;color:#B8C2DD;margin-top:3px;font-weight:500;line-height:1.4;}
+  .feat.warm .pill-icon{background:#FFDEA6;color:#2A1A00;}
+  .footer{border-top-color:#27314F;}
+  .gh{color:#F4F6FF;}
+  .foot-note{color:#B8C2DD;}
+</style>
+</head>
+<body class="dark">
+<div class="page">
+  <div class="brandbar">
+    <div class="brand" style="color:#fff;"><img src="../assets/logo.png" alt="logo"><span>Camera Connect <small style="color:#D6E0FF;">开源版</small></span></div>
+    <span class="badge" style="background:#1B2D62;color:#D8E2FF;">02 · 相机相册</span>
+  </div>
+
+  <div class="kicker">ALBUM · 相册筛选终于讲道理了</div>
+  <h1 class="display">JPG + RAW<br><span class="accent">想选的，一起显示</span></h1>
+  <p class="sub">并集筛选：JPG、RAW、视频、锁，选中哪几类就同时显示哪几类；全部未选时显示全部文件。</p>
+
+  <div class="stage">
+    <div class="blob"></div><div class="blob3"></div>
+    <div class="ph phone"><img src="../assets/album.png" alt="相机相册"></div>
+    <div class="right">
+      <div class="union">
+        <div class="cap">多选筛选 · 并集显示</div>
+        <div class="fchips">
+          <span class="fchip on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>JPG</span>
+          <span class="fchip on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>RAW</span>
+          <span class="fchip">视频</span>
+          <span class="fchip">锁</span>
+        </div>
+        <div class="hint">不再把多选算成“交集”，选中两类就同时看到两类。</div>
+      </div>
+      <div class="feat">
+        <div class="pill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></svg></div>
+        <div><h3>批量下载 / 删除 / 分享</h3><p>多选后一次处理，下载完成有提示</p></div>
+      </div>
+      <div class="feat warm">
+        <div class="pill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h4"/></svg></div>
+        <div><h3>EXIF 与直方图</h3><p>快门、光圈、ISO、焦距、RGB 直方图</p></div>
+      </div>
+      <div class="feat">
+        <div class="pill-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 7v10M20 7v10M8 12h8"/><path d="M4 12l4-4M4 12l4 4M20 12l-4-4M20 12l-4 4"/></svg></div>
+        <div><h3>自动下载 · 日期分组</h3><p>按日期整理，支持自动下载所选文件</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="gh"><svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" fill="currentColor"/></svg><span>github.com/vongorden-arch/CameraConnectControl</span></div>
+    <div class="foot-note">完全免费 · 开源可查</div>
+  </div>
+</div>
+</body>
+</html>
