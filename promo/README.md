@@ -1,6 +1,6 @@
 # 抖音宣传素材 / Douyin Promo Kit
 
-项目：**Camera Connect 开源版**（v1.6.3 / build v20 / versionCode 550）
+项目：**Nikon Camera Connect**（v1.6.3 / build v20 / versionCode 550）
 
 - GitHub 仓库：https://github.com/vongorden-arch/Nikon-Camera-Connect
 - Releases：https://github.com/vongorden-arch/Nikon-Camera-Connect/releases/latest
@@ -14,6 +14,7 @@
 | `02_connect_3x4.png` | 1080×1440 | 连接能力（Wi‑Fi / 热点 / USB） |
 | `03_album_3x4.png` | 1080×1440 | 相册并集筛选（JPG + RAW） |
 | `04_liveview_3x4.png` | 1080×1440 | 实时取景遥控 |
+| `08_nikon_cameras_3x4.png` | 1080×1440 | 支持的尼康相机：56 款机型 + 连接方式标注 |
 | `05_compare_3x4.png` | 1080×1440 | WMU 之后为什么选这个 |
 | `06_free_3x4.png` | 1080×1440 | 完全免费 · MIT 开源 |
 | `07_download_3x4.png` | 1080×1440 | GitHub 地址 + 二维码下载指引 |
