@@ -2,7 +2,7 @@
 
 > 项目：Camera Connect 开源版（Nikon Camera Connect · 开源重构）
 > 版本：v1.6.3 / build v20 / versionCode 550
-> GitHub：https://github.com/vongorden-arch/CameraConnectControl
+> GitHub：https://github.com/vongorden-arch/Nikon-Camera-Connect
 > 许可：MIT License · 完全免费 · 开源可查
 > 素材均为自行渲染的界面示意图（非真机截图，不含真实照片或设备信息），界面与图标按 Material Design 3 规范设计。
 
@@ -26,7 +26,7 @@
 - **短视频**：封面用 `01_cover_9x16`，正片画面/字幕可依次使用 `02`–`07`（3:4 画面可在剪辑中放入 9:16 画布并加背景模糊）。
 
 **关于 GitHub 地址与二维码**
-- 每张图的页脚都带完整地址 `github.com/vongorden-arch/CameraConnectControl`；封面、`06_free`、`07_download` 另附二维码（指向同一 GitHub 仓库）。
+- 每张图的页脚都带完整地址 `github.com/vongorden-arch/Nikon-Camera-Connect`；封面、`06_free`、`07_download` 另附二维码（指向同一 GitHub 仓库）。
 - 抖音正文/评论中的外部链接一般不可点击，发布时在正文写上仓库地址，并在评论区置顶一次；引导用户复制到浏览器打开，或扫描图中二维码。
 
 ---
@@ -57,7 +57,7 @@ WMU 停止下载了，相机照片怎么传手机？📷
 ✅ 内置离线中文使用手册
 
 📦 下载：GitHub Releases（当前 v1.6.3 / v20，Android 4.4+）
-🔗 github.com/vongorden-arch/CameraConnectControl
+🔗 github.com/vongorden-arch/Nikon-Camera-Connect
 （复制到浏览器打开；也可扫描图中二维码）
 
 #尼康 #佳能 #索尼 #相机传图 #WMU #开源软件 #实时取景 #摄影器材 #安卓软件 #MaterialDesign
@@ -79,14 +79,14 @@ WMU 停止下载了，相机照片怎么传手机？📷
 | 26–30s | `06_free` + `07_download` | 完全免费、源码公开，GitHub 地址和二维码都在图上，Release 里下载 APK。 |
 
 **15 秒短版口播**
-> WMU 停止下载了？试试这个开源相机连接工具。Wi‑Fi、USB、热点都能连，尼康/佳能/索尼多品牌；相册 JPG+RAW 并集显示，还能实时取景遥控。完全免费、源码公开，GitHub 搜 CameraConnectControl 下载。
+> WMU 停止下载了？试试这个开源相机连接工具。Wi‑Fi、USB、热点都能连，尼康/佳能/索尼多品牌；相册 JPG+RAW 并集显示，还能实时取景遥控。完全免费、源码公开，GitHub 搜 Nikon-Camera-Connect 下载。
 
 ---
 
 ## 五、置顶评论（发布后自己发一条并置顶）
 
 ```
-📦 GitHub 仓库：github.com/vongorden-arch/CameraConnectControl
+📦 GitHub 仓库：github.com/vongorden-arch/Nikon-Camera-Connect
 Release 下载：v1.6.3 / v20 APK（Android 4.4+，9.2MB 左右）
 完全免费开源（MIT 协议），支持尼康 / 佳能 / 索尼；具体机型与功能以项目内使用手册为准。
 使用问题或建议欢迎在 GitHub Issues 反馈。

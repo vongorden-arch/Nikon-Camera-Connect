@@ -1,9 +1,11 @@
 # 抖音宣传素材 / Douyin Promo Kit
 
 项目：**Camera Connect 开源版**（v1.6.3 / build v20 / versionCode 550）
-仓库：https://github.com/vongorden-arch/CameraConnectControl
 
-## 图片（1080 宽 PNG，M3 风格；全部为项目自行渲染的界面示意图，不含真机截图或真实照片）
+- GitHub 仓库：https://github.com/vongorden-arch/Nikon-Camera-Connect
+- Releases：https://github.com/vongorden-arch/Nikon-Camera-Connect/releases/latest
+
+## 图片（1080 宽 PNG，Material Design 3 风格；全部为自行渲染的界面示意图，不含真机截图或真实照片）
 
 | 文件 | 尺寸 | 说明 |
 |---|---|---|
@@ -18,17 +20,17 @@
 
 ## 文案
 
-- [`douyin-copy.md`](douyin-copy.md)：标题备选、图文正文、30 秒 / 15 秒口播脚本、置顶评论、发布与合规提示。
+- [`抖音宣传文案.md`](抖音宣传文案.md) / [`douyin-copy.md`](douyin-copy.md)：标题备选、图文正文、30 秒 / 15 秒口播脚本、置顶评论、发布与合规提示。
 
 ## 复现
 
-- `sources/` 为宣传图 HTML/CSS 源文件；`assets/` 为引用的界面示意图、图标与仓库二维码。
+- `sources/` 为宣传图 HTML/CSS 源文件（1080 宽画布）；`assets/` 为引用的界面示意图、图标与仓库二维码。
 - 使用 Chrome 无头模式按 1080 宽渲染，例如：
 
-```bash
-chrome --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 \
-  --window-size=1080,1440 --screenshot=02_connect_3x4.png \
-  "file:///.../promo/sources/02_connect.html"
+```powershell
+chrome --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 `
+  --window-size=1080,1440 --screenshot=02_connect_3x4.png `
+  "file:///C:/path/to/promo/sources/02_connect.html"
 ```
 
 （`01_cover_9x16` 使用 `--window-size=1080,1920`。）
