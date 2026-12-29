@@ -1464,3 +1464,44 @@
     :goto_0
     return v0
 .end method
+
+.method public cccDevices()Ljava/util/List;
+    .locals 2
+
+    iget-object v0, p0, Lw8/g;->k:Ly8/t;
+    instance-of v1, v0, Lw8/g$a;
+    if-nez v1, :empty
+    check-cast v0, Lw8/g$a;
+    invoke-virtual {v0}, Lw8/g$a;->cccDevices()Ljava/util/List;
+    move-result-object v0
+    return-object v0
+    :empty
+    new-instance v0, Ljava/util/ArrayList;
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+    return-object v0
+.end method
+
+.method public cccConnectDevice(I)V
+    .locals 2
+
+    iget-object v0, p0, Lw8/g;->k:Ly8/t;
+    instance-of v1, v0, Lw8/g$a;
+    if-nez v1, :ret
+    check-cast v0, Lw8/g$a;
+    invoke-virtual {v0, p1}, Lw8/g$a;->cccConnect(I)V
+    :ret
+    return-void
+.end method
+
+.method public cccStateOrdinal()I
+    .locals 1
+
+    iget-object v0, p0, Lw8/g;->g:Lw8/g$f;
+    if-nez v0, :z
+    invoke-virtual {v0}, Ljava/lang/Enum;->ordinal()I
+    move-result v0
+    return v0
+    :z
+    const/4 v0, -0x1
+    return v0
+.end method

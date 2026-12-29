@@ -91,7 +91,7 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .locals 2
+    .locals 4
 
     .line 1
     iget-object p1, p0, Lcom/rupiapps/cameraconnectcast/GridActivity$f;->l:Lcom/rupiapps/cameraconnectcast/GridActivity;
@@ -219,6 +219,9 @@
     .line 63
     .line 64
     invoke-static {p1}, Lcom/rupiapps/cameraconnectcast/GridActivity;->o2(Lcom/rupiapps/cameraconnectcast/GridActivity;)V
+    iget-object p1, p0, Lcom/rupiapps/cameraconnectcast/GridActivity$f;->l:Lcom/rupiapps/cameraconnectcast/GridActivity;
+    invoke-static {p1, p0}, Lcom/rupiapps/cameraconnectcast/editor/CccBulkStarter;->start(Landroid/app/Activity;Ljava/lang/Object;)V
+    return-void
 
     .line 65
     .line 66

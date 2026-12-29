@@ -714,4 +714,27 @@
     <string name="bt_state_reconnecting">蓝牙连接中断，正在自动重连…</string>
     <string name="bt_feature_tip">提示：两个功能可以分别使用；传输照片和实时取景需要先完成“连接相机 Wi‑Fi”。</string>
     <string name="ccc_loading_photos">正在加载照片… %1$d/%2$d</string>
+    <string name="radio_wifi">Wi-Fi 连接（默认）</string>
+    <string name="ccc_method_wifi">Wi‑Fi</string>
+    <string name="ccc_method_auto">自动连接</string>
+    <string name="ccc_method_manual">手动连接</string>
+    <string name="ccc_method_usb">USB 连接</string>
+    <string name="ccc_method_bt">蓝牙连接</string>
+    <string name="ccc_method_qr">扫描二维码</string>
+    <string name="ccc_tiles_hint">点击卡片切换连接方式</string>
+    <string name="ccc_panel_hint_wifi">连接相机 Wi‑Fi 后会自动连接并显示“进入相册”按钮；点击右侧按钮可打开无线网络设置。</string>
+    <string name="ccc_panel_hint_bt">连接前无需在系统设置里手动配对；连接后可传图或发送位置。</string>
+    <string name="ccc_panel_hint_auto">自动搜索并连接已保存的尼康相机。</string>
+    <string name="ccc_panel_hint_manual">输入相机显示的 IP 地址，点击右侧按钮连接。</string>
+    <string name="ccc_panel_hint_usb">使用 USB 数据线连接相机并允许系统授权；检测到相机后会自动连接。</string>
+    <string name="ccc_panel_hint_qr">扫描相机屏幕上的二维码；首次使用需授权相机。</string>
+    <string name="ccc_btn_bt_search">搜索 / 选择相机</string>
+    <string name="ccc_btn_auto_retry">重新搜索相机</string>
+    <string name="ccc_btn_usb_retry">重新检测 USB</string>
+    <string name="ccc_btn_qr_retry">重新扫描二维码</string>
+    <string name="ccc_auto_idle_hint">点击下方按钮搜索并连接已保存的相机</string>
+<string name="ccc_btn_gallery">进入相册</string>
+<string name="ccc_connecting_camera">正在确认连接</string>
+<string name="ccc_nav_connect">连接</string>
+    <string name="ccc_nav_editor">修图</string>
 </resources>

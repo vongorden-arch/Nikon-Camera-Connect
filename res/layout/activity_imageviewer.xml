@@ -10,6 +10,10 @@
         <com.google.android.exoplayer2.ui.SimpleExoPlayerView android:id="@id/videoview" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_below="@id/viewer_strip" />
         <ProgressBar android:id="@id/loadingindicator" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerHorizontal="true" android:layout_centerVertical="true" android:indeterminate="true" android:indeterminateTint="@color/md_primary" />
         <ImageButton android:id="@id/close_player" android:visibility="gone" android:layout_width="1.0dp" android:layout_height="1.0dp" android:contentDescription="关闭播放器" />
+        <LinearLayout android:id="@id/ccc_download_progress" android:visibility="gone" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@id/viewer_strip" android:elevation="12.0dp" android:gravity="center_vertical" android:paddingStart="16.0dp" android:paddingEnd="16.0dp" android:paddingTop="6.0dp" android:paddingBottom="6.0dp" android:background="#E6101216">
+            <ProgressBar android:id="@id/ccc_download_progressbar" style="?android:attr/progressBarStyleHorizontal" android:layout_width="0.0dp" android:layout_height="6.0dp" android:layout_weight="1.0" android:max="100" android:progress="0" android:progressTint="@color/md_primary" android:background="#33FFFFFF" />
+            <TextView android:id="@id/ccc_download_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10.0dp" android:text="正在下载照片…" android:textColor="#FFFFFF" android:textSize="12.0sp" />
+        </LinearLayout>
     </RelativeLayout>
 
     <LinearLayout android:id="@id/exifcontainer" android:orientation="vertical" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/md3_exif_panel_bg" android:paddingStart="20.0dp" android:paddingTop="10.0dp" android:paddingEnd="20.0dp" android:paddingBottom="20.0dp">

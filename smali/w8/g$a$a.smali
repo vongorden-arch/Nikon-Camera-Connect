@@ -66,7 +66,7 @@
 
     .line 13
     .line 14
-    const/4 p3, -0x1
+    const/high16 p3, -0x1000000
 
     .line 15
     invoke-virtual {p2, p3}, Landroid/widget/TextView;->setTextColor(I)V

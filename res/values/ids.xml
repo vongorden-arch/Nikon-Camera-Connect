@@ -946,4 +946,35 @@
     <item type="id" name="ccc_loading_progress" />
     <item type="id" name="ccc_loading_progressbar" />
     <item type="id" name="ccc_loading_text" />
+    <item type="id" name="action_ccc_editor" />
+    <item type="id" name="ccc_download_progress" />
+    <item type="id" name="ccc_download_progressbar" />
+    <item type="id" name="ccc_download_text" />
+    <item type="id" name="radio_wifi" />
+    <item type="id" name="cnt_current_bluetooth" />
+    <item type="id" name="txt_bt_card_name" />
+    <item type="id" name="txt_bt_card_sub" />
+    <item type="id" name="sw_bt_card" />
+    <item type="id" name="ccc_tile_wifi" />
+    <item type="id" name="ccc_tile_auto" />
+    <item type="id" name="ccc_tile_manual" />
+    <item type="id" name="ccc_tile_usb" />
+    <item type="id" name="ccc_tile_bt" />
+    <item type="id" name="ccc_tile_qr" />
+    <item type="id" name="ccc_panel_wifi" />
+    <item type="id" name="ccc_panel_auto" />
+    <item type="id" name="ccc_panel_manual" />
+    <item type="id" name="ccc_panel_usb" />
+    <item type="id" name="ccc_panel_bt" />
+    <item type="id" name="ccc_panel_qr" />
+    <item type="id" name="ccc_btn_bt_search" />
+    <item type="id" name="ccc_btn_auto_retry" />
+    <item type="id" name="ccc_btn_usb_retry" />
+    <item type="id" name="ccc_btn_qr_retry" />
+<item type="id" name="ccc_btn_gallery" />
+<item type="id" name="ccc_conn_checking" />
+<item type="id" name="ccc_nav_connect" />
+    <item type="id" name="ccc_nav_editor" />
+    <item type="id" name="ccc_bottom_nav" />
+    <item type="id" name="action_ccc_transfer" />
 </resources>

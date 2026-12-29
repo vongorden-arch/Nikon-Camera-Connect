@@ -1883,7 +1883,7 @@
 
     .line 408
     .line 409
-    invoke-virtual {v0, p1, v1}, Landroidx/activity/ComponentActivity;->startActivityForResult(Landroid/content/Intent;I)V
+    invoke-static {v0}, Lcom/rupiapps/cameraconnectcast/editor/CccConnectUi;->onCameraConnected(Landroid/app/Activity;)V
 
     .line 410
     .line 411

@@ -9893,6 +9893,7 @@
     .line 422
     .line 423
     :cond_b
+    invoke-static {v1}, Lcom/rupiapps/cameraconnectcast/editor/CccTransferManager;->onFileCompleted(Ljava/lang/Object;)V
     iput-wide v6, v1, Lt9/z5;->t:J
 
     .line 424
@@ -35537,4 +35538,52 @@
 
     .line 38
     return p1
+.end method
+
+.method public cccGetDownloadState()[I
+    .locals 14
+
+    const/4 v0, 0x5
+    new-array v1, v0, [I
+    const/4 v2, 0x0
+    iget-object v4, p0, Lt9/z5;->v:Lt9/z5$o;
+    if-eqz v4, :ccc_zero
+    iget v5, p0, Lt9/z5;->s:I
+    if-ltz v5, :ccc_zero
+    iget-object v6, v4, Lt9/z5$o;->b:Ljava/util/ArrayList;
+    if-eqz v6, :ccc_zero
+    invoke-virtual {v6}, Ljava/util/ArrayList;->size()I
+    move-result v6
+    if-ge v5, v6, :ccc_zero
+    const/4 v7, 0x1
+    aput v7, v1, v2
+    const/4 v7, 0x1
+    aput v5, v1, v7
+    const/4 v7, 0x2
+    aput v6, v1, v7
+    iget-wide v8, p0, Lt9/z5;->u:J
+    iget-wide v10, v4, Lt9/z5$o;->e:J
+    const-wide/16 v12, 0x0
+    cmp-long v7, v10, v12
+    if-gtz v7, :ccc_nopct
+    const-wide/16 v12, 0x64
+    mul-long/2addr v8, v12
+    div-long/2addr v8, v10
+    long-to-int v8, v8
+    const/16 v7, 0x64
+    if-le v8, v7, :ccc_pstore
+    move v8, v7
+    :ccc_pstore
+    const/4 v7, 0x3
+    aput v8, v1, v7
+    :ccc_nopct
+    iget-object v7, p0, Lt9/z5;->r:Ljava/util/LinkedList;
+    if-eqz v7, :ccc_ret
+    invoke-virtual {v7}, Ljava/util/LinkedList;->size()I
+    move-result v7
+    const/4 v8, 0x4
+    aput v7, v1, v8
+    :ccc_ret
+    :ccc_zero
+    return-object v1
 .end method

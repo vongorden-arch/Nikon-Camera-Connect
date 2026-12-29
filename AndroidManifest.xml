@@ -11,6 +11,7 @@
     <uses-permission android:name="android.permission.WAKE_LOCK"/>
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"/>
     <uses-permission android:maxSdkVersion="32" android:name="android.permission.READ_EXTERNAL_STORAGE"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
@@ -49,7 +50,9 @@
         <activity android:background="@color/white" android:name="com.rupiapps.cameraconnectcast.PurchaseActivity_Connect" android:parentActivityName="com.rupiapps.cameraconnectcast.ConnectActivity" android:resizeableActivity="false" android:supportsPictureInPicture="false" android:theme="@style/PurchaseTheme"/>
         <activity android:background="@color/black" android:configChanges="keyboardHidden|orientation|screenSize" android:name="com.rupiapps.cameraconnectcast.MyPreferenceActivity" android:parentActivityName="com.rupiapps.cameraconnectcast.GridActivity" android:resizeableActivity="true" android:supportsPictureInPicture="true" android:theme="@style/PrefTheme"/>
         <activity android:background="@color/black" android:configChanges="keyboardHidden|orientation|screenSize" android:name="com.rupiapps.cameraconnectcast.MyPreferenceActivity_Connect" android:parentActivityName="com.rupiapps.cameraconnectcast.ConnectActivity" android:resizeableActivity="true" android:supportsPictureInPicture="true" android:theme="@style/PrefTheme"/>
-        <service android:enabled="true" android:foregroundServiceType="dataSync" android:name="com.rupiapps.ptpandroid.PtpDownloadService"/>
+        <activity android:name="com.rupiapps.cameraconnectcast.editor.CccTransferActivity" android:exported="false" android:configChanges="keyboardHidden|orientation|screenSize" android:screenOrientation="userPortrait" android:theme="@style/AppTheme" />
+        <activity android:name="com.rupiapps.cameraconnectcast.editor.PhotoEditorActivity" android:exported="false" android:configChanges="keyboardHidden|orientation|screenSize" android:theme="@style/MediaTheme" android:windowSoftInputMode="adjustResize" />
+    <service android:enabled="true" android:foregroundServiceType="dataSync" android:name="com.rupiapps.ptpandroid.PtpDownloadService"/>
         <service android:enabled="true" android:exported="true" android:foregroundServiceType="location" android:name="com.rupiapps.cameraconnectcast.helper.LocationService"/>
         <meta-data android:name="firebase_analytics_collection_enabled" android:value="true"/>
         <meta-data android:name="com.google.android.gms.version" android:value="@integer/google_play_services_version"/>

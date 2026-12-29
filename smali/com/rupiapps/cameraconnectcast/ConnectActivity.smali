@@ -10195,6 +10195,7 @@
 
     :goto_0
 
+        invoke-static {p0}, Lcom/rupiapps/cameraconnectcast/editor/CccConnectUi;->refresh(Landroid/app/Activity;)V
     return-void
 
 
@@ -19449,6 +19450,7 @@
 
     .line 5
 
+        invoke-static {p0}, Lcom/rupiapps/cameraconnectcast/editor/CccConnectUi;->refresh(Landroid/app/Activity;)V
     return-void
 
 
@@ -19535,7 +19537,7 @@
 
     .line 27
 
-    const/4 v3, 0x4
+    const/16 v3, 0x8
 
 
 
@@ -20564,6 +20566,7 @@
 
     .line 264
 
+        invoke-static {p0}, Lcom/rupiapps/cameraconnectcast/editor/CccConnectUi;->refresh(Landroid/app/Activity;)V
     return-void
 
 .end method
@@ -24512,7 +24515,7 @@
 
     move-result v7
 
-    if-nez v7, :check_reconnect
+    if-eqz v7, :check_reconnect
 
     :new_conn
     const/4 v6, 0x1
@@ -24550,7 +24553,7 @@
 
     if-nez v5, :end
 
-    invoke-direct {p0}, Lcom/rupiapps/cameraconnectcast/ConnectActivity;->f2()V
+    invoke-static {p0}, Lcom/rupiapps/cameraconnectcast/editor/CccConnectUi;->onWifiStateChanged(Landroid/app/Activity;)V
 
     :end
     return-void
@@ -24747,13 +24750,6 @@
 
     invoke-static {p0}, Lcom/rupiapps/cameraconnectcast/CccWifiHelper;->stop(Landroid/content/Context;)V
 
-    invoke-virtual {p0, v0}, Landroid/content/Context;->unregisterReceiver(Landroid/content/BroadcastReceiver;)V
-
-    const/4 v0, 0x0
-
-    iput-object v0, p0, Lcom/rupiapps/cameraconnectcast/ConnectActivity;->cccWifiReceiver:Landroid/content/BroadcastReceiver;
-
-    :ccc_skip_unreg
     iget-object v0, p0, Lcom/rupiapps/cameraconnectcast/ConnectActivity;->Q:Landroid/app/backup/BackupManager;
 
 
@@ -27528,6 +27524,7 @@
     :pswitch_3
 
     if-eqz v0, :cond_a
+    invoke-static {p0}, Lcom/rupiapps/cameraconnectcast/editor/CccBtChooser;->choose(Landroid/app/Activity;)V
 
 
 
@@ -28835,6 +28832,11 @@
 
     .line 17
 
+    invoke-static {p0}, Lcom/rupiapps/cameraconnectcast/editor/CccConnectUi;->suppressAutoFallback(Landroid/app/Activity;)Z
+    move-result p1
+    if-eqz p1, :ccc_perm_auto_ok
+    goto :cond_0
+    :ccc_perm_auto_ok
     iget-object p1, p0, Lcom/rupiapps/cameraconnectcast/ConnectActivity;->c0:Landroid/widget/RadioButton;
 
 
@@ -28890,6 +28892,7 @@
     .line 31
 
     invoke-virtual {p1}, Lz8/m;->u0()V
+    invoke-static {p0}, Lcom/rupiapps/cameraconnectcast/editor/CccConnectUi;->onPermissionGranted(Landroid/app/Activity;)V
 
 
 
@@ -29016,6 +29019,7 @@
     .line 62
 
     invoke-direct {p0}, Lcom/rupiapps/cameraconnectcast/ConnectActivity;->s2()V
+    invoke-static {p0}, Lcom/rupiapps/cameraconnectcast/editor/CccBtChooser;->choose(Landroid/app/Activity;)V
 
 
 
@@ -30501,6 +30505,7 @@
 
     :cond_b
 
+        invoke-static {p0}, Lcom/rupiapps/cameraconnectcast/editor/CccConnectUi;->onResume(Landroid/app/Activity;)V
     return-void
 
 .end method

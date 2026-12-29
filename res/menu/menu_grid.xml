@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu
   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:iconTint="@color/md_on_surface" android:icon="@drawable/ic_ccc_transfer" android:id="@id/action_ccc_transfer" android:orderInCategory="100" android:title="传输" app:showAsAction="always" />
     <item android:id="@id/action_start_casting" android:orderInCategory="1" android:title="@string/action_start_casting" app:actionProviderClass="androidx.mediarouter.app.MediaRouteActionProvider" app:showAsAction="always" />
     <item android:iconTint="@color/md_on_surface" android:icon="@drawable/ic_sdcard_1" android:id="@id/action_sdcard_1" android:orderInCategory="9" android:title="存储卡 1" app:showAsAction="always" />
     <item android:iconTint="@color/md_on_surface" android:icon="@drawable/ic_sdcard_2" android:id="@id/action_sdcard_2" android:orderInCategory="10" android:title="存储卡 2" app:showAsAction="always" />

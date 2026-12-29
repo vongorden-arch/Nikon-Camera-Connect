@@ -6832,97 +6832,11 @@
 .end method
 
 .method public I1()Z
-    .locals 6
+    .locals 1
 
-    .line 1
-    sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
-
-    .line 2
-    .line 3
-    const/16 v1, 0x17
-
-    .line 4
-    .line 5
-    const/4 v2, 0x1
-
-    .line 6
-    if-lt v0, v1, :cond_2
-
-    .line 7
-    .line 8
-    const/16 v1, 0x1e
-
-    .line 9
-    .line 10
-    if-lt v0, v1, :cond_0
-
-    .line 11
-    .line 12
-    goto :goto_1
-
-    .line 13
-    :cond_0
-    const-string v0, "android.permission.WRITE_EXTERNAL_STORAGE"
-
-    .line 14
-    .line 15
-    invoke-static {p0, v0}, Landroidx/core/content/a;->a(Landroid/content/Context;Ljava/lang/String;)I
-
-    .line 16
-    .line 17
-    .line 18
-    move-result v3
-
-    .line 19
-    if-nez v3, :cond_1
-
-    .line 20
-    .line 21
-    goto :goto_0
-
-    .line 22
-    :cond_1
-    const/4 v2, 0x0
-
-    .line 23
-    :goto_0
-    if-nez v2, :cond_2
-
-    .line 24
-    .line 25
-    iget-object v3, p0, Lcom/rupiapps/cameraconnectcast/ImageViewerActivity;->K:Lcom/rupiapps/cameraconnectcast/CCC;
-
-    .line 26
-    .line 27
-    const-string v4, "Grid"
-
-    .line 28
-    .line 29
-    const-string v5, "requestPermission WRITE_EXTERNAL_STORAGE"
-
-    .line 30
-    .line 31
-    invoke-virtual {v3, v4, v5}, Lcom/rupiapps/cameraconnectcast/CCC;->t(Ljava/lang/String;Ljava/lang/String;)V
-
-    .line 32
-    .line 33
-    .line 34
-    filled-new-array {v0}, [Ljava/lang/String;
-
-    .line 35
-    .line 36
-    .line 37
-    move-result-object v0
-
-    .line 38
-    invoke-static {p0, v0, v1}, Landroidx/core/app/b;->q(Landroid/app/Activity;[Ljava/lang/String;I)V
-
-    .line 39
-    .line 40
-    .line 41
-    :cond_2
-    :goto_1
-    return v2
+    invoke-static {p0}, Lcom/rupiapps/cameraconnectcast/editor/CccSavePermission;->ensure(Landroid/app/Activity;)Z
+    move-result v0
+    return v0
 .end method
 
 .method public K(I)V
@@ -8920,7 +8834,14 @@
 
 .method public onOptionsItemSelected(Landroid/view/MenuItem;)Z
     .locals 17
-
+    move-object/from16 v0, p0
+    move-object/from16 v1, p1
+    invoke-static {v0, v1}, Lcom/rupiapps/cameraconnectcast/editor/CccEditorEntry;->handleMenu(Landroid/app/Activity;Landroid/view/MenuItem;)Z
+    move-result v2
+    if-eqz v2, :ccc_not_editor
+    const/4 v2, 0x1
+    return v2
+:ccc_not_editor
     .line 1
     move-object/from16 v1, p0
 
@@ -11707,6 +11628,9 @@
 
 .method protected onStart()V
     .locals 3
+    iget-object v0, p0, Lcom/rupiapps/cameraconnectcast/ImageViewerActivity;->L:Lt9/z5;
+    invoke-static {p0, v0}, Lcom/rupiapps/cameraconnectcast/editor/CccDownloadUi;->startPolling(Landroid/app/Activity;Ljava/lang/Object;)V
+    invoke-static {p0}, Lcom/rupiapps/cameraconnectcast/editor/CccSavePermission;->onResume(Landroid/app/Activity;)V
 
     .line 1
     invoke-super {p0}, Landroidx/appcompat/app/d;->onStart()V
@@ -11892,6 +11816,7 @@
 
 .method protected onStop()V
     .locals 1
+    invoke-static {p0}, Lcom/rupiapps/cameraconnectcast/editor/CccDownloadUi;->stopPolling(Landroid/app/Activity;)V
 
     .line 1
     iget-object v0, p0, Lcom/rupiapps/cameraconnectcast/ImageViewerActivity;->P:Lcom/rupiapps/commonlib/views/CustomViewPager;

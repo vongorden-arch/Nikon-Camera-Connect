@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>修图</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#101216;color:#e9ecf3;font-family:-apple-system,"HarmonyOS Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;overflow:hidden;user-select:none}
+button{font-family:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.hidden{display:none!important}
+#app{display:flex;flex-direction:column;height:100%;width:100%;position:relative}
+#topbar{display:flex;align-items:center;gap:6px;padding:10px 12px;background:#151821;border-bottom:1px solid #232836;flex:0 0 auto;min-height:52px;z-index:20}
+#btnBack{font-size:22px;width:38px;height:38px;border-radius:10px;background:#232838}
+#title{font-size:16px;font-weight:600;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top-actions{display:flex;gap:6px;align-items:center}
+.top-actions button{padding:7px 10px;border-radius:9px;background:#232838;font-size:13px}
+.top-actions button.primary{background:#2f6fed;color:#fff;font-weight:600}
+.top-actions button:disabled{opacity:.35}
+/* picker */
+#pickerScreen{flex:1;display:flex;flex-direction:column;min-height:0}
+.source-tabs{display:flex;gap:8px;padding:12px 12px 6px;flex-wrap:wrap}
+.source-tabs button{padding:9px 14px;border-radius:20px;background:#1c202b;color:#aeb7c8;font-size:13px;border:1px solid #2a3040}
+.source-tabs button.on{background:#2f6fed;color:#fff;border-color:#2f6fed}
+.hint{padding:8px 16px;color:#8d97a9;font-size:12px}
+#permBox{margin:16px;padding:16px;border-radius:14px;background:#1c202b;text-align:center;font-size:14px}
+#permBox button{margin-top:10px;padding:10px 22px;border-radius:10px;background:#2f6fed;color:#fff}
+.photo-grid{flex:1;overflow-y:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px 12px 24px;align-content:start}
+.photo-card{position:relative;border-radius:10px;overflow:hidden;background:#1b1f29;width:100%;height:auto;padding-top:100%}
+.photo-card img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block;background:#1b1f29}
+.photo-card .meta{position:absolute;left:0;right:0;bottom:0;padding:14px 6px 4px;font-size:10px;color:#dfe4ee;background:linear-gradient(transparent,rgba(0,0,0,.75));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.center-msg{padding:40px;text-align:center;color:#8d97a9;font-size:14px}
+/* editor */
+#editorScreen{flex:1;display:flex;flex-direction:column;min-height:0;position:relative}
+#stage{position:relative;flex:0 0 auto;display:flex;align-items:center;justify-content:center;background:#0a0b0e;height:42vh;min-height:180px;overflow:hidden}
+#previewImg{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.stage-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(10,11,14,.35);pointer-events:none}
+.spinner{width:28px;height:28px;border:3px solid rgba(255,255,255,.2);border-top-color:#4c8dff;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#cropPanel{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;background:#0a0b0e;padding-bottom:6px}
+#cropStage{position:relative;display:flex;align-items:center;justify-content:center;max-width:100%;margin:0 auto}
+#cropCanvas{display:block;max-width:100%;max-height:34vh;background:#000}
+#cropOverlay{position:absolute;inset:0;touch-action:none}
+#cropRect{position:absolute;border:2px solid #fff;box-shadow:0 0 0 9999px rgba(0,0,0,.55);box-sizing:border-box}
+#cropRect .grid-line{position:absolute;background:rgba(255,255,255,.35)}
+#cropRect .grid-line.v1{left:33.33%;top:0;bottom:0;width:1px}
+#cropRect .grid-line.v2{left:66.66%;top:0;bottom:0;width:1px}
+#cropRect .grid-line.h1{top:33.33%;left:0;right:0;height:1px}
+#cropRect .grid-line.h2{top:66.66%;left:0;right:0;height:1px}
+.handle{position:absolute;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.92);border:2px solid #2f6fed}
+.handle.nw{left:-13px;top:-13px}.handle.ne{right:-13px;top:-13px}.handle.sw{left:-13px;bottom:-13px}.handle.se{right:-13px;bottom:-13px}
+.crop-info{font-size:11px;color:#8d97a9;padding:4px 0 0}
+.row{display:flex;gap:8px;align-items:center;justify-content:center;padding:6px 12px;width:100%}
+.row.wrap{flex-wrap:wrap}
+.chip{padding:6px 11px;border-radius:16px;background:#1c202b;color:#aeb7c8;font-size:12px;border:1px solid #2a3040}
+.chip.on{background:#2f6fed;color:#fff;border-color:#2f6fed}
+.op-btn{padding:9px 14px;border-radius:10px;background:#232838;font-size:13px}
+.op-btn.primary{background:#2f6fed;color:#fff;font-weight:600}
+#panelWrap{flex:1;min-height:0;overflow-y:auto;background:#151821;border-top:1px solid #232836}
+#panel{padding:10px 14px 18px}
+.sec-title{font-size:12px;color:#7f8aa0;margin:12px 0 6px;letter-spacing:.5px}
+.slider-row{display:flex;align-items:center;gap:10px;padding:7px 0}
+.slider-row label{width:78px;font-size:13px;color:#cfd6e4;flex:0 0 auto}
+.slider-row input[type=range]{flex:1;min-width:0;accent-color:#4c8dff;height:26px}
+.slider-row .val{width:52px;text-align:right;font-size:12px;color:#9aa5b8;font-variant-numeric:tabular-nums;flex:0 0 auto}
+.subtabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.subtabs button{padding:5px 10px;border-radius:14px;background:#1c202b;color:#9aa5b8;font-size:12px;border:1px solid #2a3040}
+.subtabs button.on{background:#2f6fed;color:#fff;border-color:#2f6fed}
+.preset-list{display:flex;flex-direction:column;gap:8px}
+.preset-item{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;background:#1c202b;border:1px solid #252b3a}
+.preset-item .pname{flex:1;font-size:14px}
+.preset-item .pmeta{font-size:11px;color:#7f8aa0}
+.preset-item .pdel{padding:6px 9px;border-radius:8px;background:#33202a;color:#ff8d9d;font-size:12px}
+.lut-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.lut-item{padding:12px 6px;border-radius:11px;background:#1c202b;border:1px solid #252b3a;text-align:center;font-size:12.5px;color:#cfd6e4}
+.lut-item.on{background:#20335e;border-color:#4c8dff;color:#fff}
+.btn-wide{display:block;width:100%;padding:11px;border-radius:11px;background:#232838;font-size:13px;margin-top:10px;text-align:center}
+.btn-wide.primary{background:#2f6fed;color:#fff;font-weight:600}
+#curveCanvas{display:block;width:100%;max-width:340px;height:230px;margin:8px auto;background:#0e1015;border-radius:10px;border:1px solid #252b3a;touch-action:none}
+.curve-hint{font-size:11px;color:#7f8aa0;text-align:center;line-height:1.5}
+#tabs{display:flex;flex-wrap:nowrap;align-items:stretch;gap:6px;background:#12151d;border-top:1px solid #232836;flex:0 0 auto;padding:8px 10px calc(10px + env(safe-area-inset-bottom,0px));z-index:10;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x}
+#tabs::-webkit-scrollbar{display:none}
+#tabs button{flex:0 0 auto;min-width:80px;height:64px;padding:6px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:13px;line-height:1.15;color:#98a2b3;border-radius:14px;white-space:nowrap;background:transparent;transition:background .15s,color .15s}
+#tabs button svg{width:25px;height:25px;display:block;flex:0 0 auto}
+#tabs button:active{background:#1d2230}
+#tabs button.on{color:#8fb6ff;font-weight:600;background:rgba(47,111,237,.16)}
+/* overlays */
+.overlay{position:fixed;inset:0;background:rgba(6,8,12,.72);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px}
+.card{width:100%;max-width:360px;background:#1b1f2a;border-radius:16px;padding:18px;border:1px solid #2a3040}
+.card h3{margin:0 0 10px;font-size:16px}
+.card p{margin:0 0 14px;font-size:13px;color:#b7c0d1;line-height:1.6;word-break:break-all}
+.card input{width:100%;padding:11px;border-radius:10px;border:1px solid #343b4d;background:#11141b;color:#fff;font-size:14px;outline:none;margin-bottom:12px}
+.card .btns{display:flex;gap:10px;justify-content:flex-end}
+.card .btns button{padding:9px 16px;border-radius:10px;background:#2a3040;font-size:13px}
+.card .btns button.primary{background:#2f6fed;color:#fff}
+#exportCard{text-align:center}
+.progress-track{height:10px;border-radius:6px;background:#2a3040;overflow:hidden;margin:14px 0 8px}
+#exportBar{height:100%;width:0%;background:linear-gradient(90deg,#2f6fed,#6ea8ff);transition:width .15s linear}
+#toast{position:fixed;left:50%;bottom:108px;transform:translateX(-50%);background:rgba(20,24,33,.96);border:1px solid #333b4d;color:#e9ecf3;padding:10px 16px;border-radius:22px;font-size:13px;z-index:200;max-width:86%;text-align:center;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <button id="btnBack">←</button>
+    <div id="title">修图</div>
+    <div class="top-actions">
+      <button id="btnCompare" class="hidden">原图</button>
+      <button id="btnUndo" class="hidden">↶</button>
+      <button id="btnRedo" class="hidden">↷</button>
+      <button id="btnSave" class="primary hidden">保存</button>
+    </div>
+  </header>
+
+  <section id="pickerScreen">
+    <div class="source-tabs">
+      <button data-src="downloads" class="on">已下载照片</button>
+      <button data-src="gallery">本机相册</button>
+      <button id="btnPickFile">选择文件…</button>
+    </div>
+    <div id="pickerHint" class="hint">从本应用下载到本地的照片开始修图，也可以从本机相册或文件中选择。</div>
+    <div id="permBox" class="hidden">
+      <div>需要读取照片权限才能显示本机相册。</div>
+      <button id="btnGrant">去授权</button>
+    </div>
+    <div id="photoGrid" class="photo-grid"></div>
+    <div id="pickerLoading" class="center-msg hidden">正在加载照片列表…</div>
+  </section>
+
+  <section id="editorScreen" class="hidden">
+    <div id="stage">
+      <img id="previewImg" alt="">
+      <div id="stageLoading" class="stage-loading hidden"><div class="spinner"></div></div>
+    </div>
+    <div id="cropPanel" class="hidden">
+      <div id="cropStage">
+        <canvas id="cropCanvas"></canvas>
+        <div id="cropOverlay"><div id="cropRect"><div class="grid-line v1"></div><div class="grid-line v2"></div><div class="grid-line h1"></div><div class="grid-line h2"></div><div class="handle nw" data-handle="nw"></div><div class="handle ne" data-handle="ne"></div><div class="handle sw" data-handle="sw"></div><div class="handle se" data-handle="se"></div></div></div>
+      </div>
+      <div class="crop-info" id="cropInfo"></div>
+      <div class="row wrap" id="aspectRow"></div>
+      <div class="row" id="cropOps">
+        <button class="op-btn" id="cropRotate">旋转 90°</button>
+        <button class="op-btn" id="cropFlipH">水平翻转</button>
+        <button class="op-btn" id="cropFlipV">垂直翻转</button>
+      </div>
+      <div class="row">
+        <button class="op-btn" id="cropReset">重置裁剪</button>
+        <button class="op-btn primary" id="cropApply">应用裁剪</button>
+      </div>
+    </div>
+    <div id="panelWrap"><div id="panel"></div></div>
+    <nav id="tabs" aria-label="修图工具">
+      <button data-tab="presets" class="on">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3,17v2h6v-2H3zM3,5v2h10V5H3zM13,21v-2h8v-2h-8v-2h-2v6h2zM7,9v2H3v2h4v2h2V9H7zM21,13v-2H11v2h10zM15,9h2V7h4V5h-4V3h-2v6z"/></svg>
+        <span>预设</span>
+      </button>
+      <button data-tab="lut">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.99,18.54l-7.37,-5.73L3,14.07l9,7 9,-7 -1.63,-1.27 -7.38,5.74zM12,16l7.36,-5.73L21,9l-9,-7 -9,7 1.63,1.27L12,16z"/></svg>
+        <span>LUT</span>
+      </button>
+      <button data-tab="light">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.76,4.84l-1.8,-1.79 -1.41,1.41 1.79,1.79 1.42,-1.41zM4,10.5H1v2h3v-2zM13,0.55h-2V3.5h2V0.55zM20.45,4.46l-1.41,-1.41 -1.79,1.79 1.41,1.41 1.79,-1.79zM17.24,18.16l1.79,1.8 1.41,-1.41 -1.8,-1.79 -1.4,1.4zM20,10.5v2h3v-2h-3zM12,5.5c-3.31,0 -6,2.69 -6,6s2.69,6 6,6 6,-2.69 6,-6 -2.69,-6 -6,-6zM11,22.45h2V19.5h-2v2.95zM3.55,18.54l1.41,1.41 1.79,-1.8 -1.41,-1.41 -1.79,1.8z"/></svg>
+        <span>光效</span>
+      </button>
+      <button data-tab="color">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12,3c-4.97,0 -9,4.03 -9,9s4.03,9 9,9c0.83,0 1.5,-0.67 1.5,-1.5 0,-0.39 -0.15,-0.74 -0.39,-1.01 -0.23,-0.26 -0.38,-0.61 -0.38,-0.99 0,-0.83 0.67,-1.5 1.5,-1.5H16c2.76,0 5,-2.24 5,-5 0,-4.42 -4.03,-8 -9,-8zM6.5,12c-0.83,0 -1.5,-0.67 -1.5,-1.5S5.67,9 6.5,9 8,9.67 8,10.5 7.33,12 6.5,12zM9.5,8C8.67,8 8,7.33 8,6.5S8.67,5 9.5,5 11,5.67 11,6.5 10.33,8 9.5,8zM14.5,8c-0.83,0 -1.5,-0.67 -1.5,-1.5S13.67,5 14.5,5 16,5.67 16,6.5 15.33,8 14.5,8zM17.5,12c-0.83,0 -1.5,-0.67 -1.5,-1.5S16.67,9 17.5,9 19,9.67 19,10.5 18.33,12 17.5,12z"/></svg>
+        <span>色彩</span>
+      </button>
+      <button data-tab="effects">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19,9l1.25,-2.75L23,5l-2.75,-1.25L19,1l-1.25,2.75L15,5l2.75,1.25L19,9zM11.5,9.5L9,4 6.5,9.5 1,12l5.5,2.5L9,20l2.5,-5.5L17,12l-5.5,-2.5zM19,15l-1.25,2.75L15,19l2.75,1.25L19,23l1.25,-2.75L23,19l-2.75,-1.25L19,15z"/></svg>
+        <span>效果</span>
+      </button>
+      <button data-tab="curves">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M4 18.5C7.5 18.5 8 5.5 12 5.5s4.5 13 8 13"/></svg>
+        <span>曲线</span>
+      </button>
+      <button data-tab="crop">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17,15h2V7c0,-1.1 -0.9,-2 -2,-2H9v2h8v8zM5,15V1H3v4H1v2h2v8c0,1.1 0.9,2 2,2h8v2h2v-2h4v-2H7c-1.1,0 -2,-0.9 -2,-2z"/></svg>
+        <span>裁剪</span>
+      </button>
+    </nav>
+  </section>
+
+  <div id="modal" class="overlay hidden"><div class="card"><h3 id="modalTitle"></h3><p id="modalMsg"></p><input id="modalInput" class="hidden" type="text" maxlength="30"><div class="btns"><button id="modalCancel">取消</button><button id="modalOk" class="primary">确定</button></div></div></div>
+  <div id="exportOverlay" class="overlay hidden"><div class="card" id="exportCard"><h3>正在导出照片</h3><p>正在按原始分辨率处理并保存到“下载/NikonCameraConnect”…</p><div class="progress-track"><div id="exportBar"></div></div><div id="exportPct" style="font-size:12px;color:#9aa5b8">0%</div></div></div>
+  <div id="toast" class="hidden"></div>
+</div>
+
+<script>
+'use strict';
+const C = window.CccNative;
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const clamp = (v, a, b) => v < a ? a : (v > b ? b : v);
+
+const S = {
+  screen: 'picker', source: 'downloads', photos: [], loadedThumbs: new Set(),
+  recipe: null, originalPreview: '', previewUrl: '', photo: null,
+  luts: [], presets: [], lutPresets: [], activeTab: 'presets', lastNonCropTab: 'presets',
+  undo: [], redo: [], showOriginal: false, exporting: false,
+  lutCategory: '全部', lutCats: ['全部', '数码', '胶片', '导入'],
+  lchBand: 'red', gradingBand: 'shadow', primaryBand: 'red', curveChannel: 'master',
+  crop: null, modalCb: null, previewTimer: null, previewBusy: false, previewDirty: false, sliderUndo: false,
+  toastTimer: null
+};
+
+function defaultRecipe() {
+  try { return JSON.parse(C.defaultRecipe()); } catch (e) { return {}; }
+}
+function ensureRecipeShape(r) {
+  if (!r.crop) r.crop = { x: 0, y: 0, w: 1, h: 1, rotation: 0, flipH: false, flipV: false };
+  if (r.crop.rotation === undefined) r.crop.rotation = 0;
+  if (r.lutId === undefined) r.lutId = 'standard';
+  if (r.lutIntensity === undefined) r.lutIntensity = 1;
+  if (r.contrast === undefined) r.contrast = 1;
+  if (r.saturation === undefined) r.saturation = 1;
+  if (r.gradingBlending === undefined) r.gradingBlending = 0.5;
+  return r;
+}
+function toast(msg) {
+  const t = $('toast'); t.textContent = msg; t.classList.remove('hidden');
+  clearTimeout(S.toastTimer); S.toastTimer = setTimeout(() => t.classList.add('hidden'), 2200);
+}
+function showModal(title, msg, inputOpts, cb) {
+  $('modalTitle').textContent = title;
+  $('modalMsg').textContent = msg || '';
+  $('modalMsg').classList.toggle('hidden', !msg);
+  const inp = $('modalInput');
+  if (inputOpts) { inp.classList.remove('hidden'); inp.value = inputOpts.value || ''; inp.placeholder = inputOpts.placeholder || ''; }
+  else inp.classList.add('hidden');
+  S.modalCb = cb;
+  $('modal').classList.remove('hidden');
+  if (inputOpts) setTimeout(() => inp.focus(), 50);
+}
+function closeModal() { $('modal').classList.add('hidden'); S.modalCb = null; }
+$('modalCancel').onclick = closeModal;
+$('modalOk').onclick = () => {
+  const v = $('modalInput').classList.contains('hidden') ? null : $('modalInput').value;
+  const cb = S.modalCb; closeModal(); if (cb) cb(v);
+};
+
+// ==================== 照片选择 ====================
+function showPicker() {
+  S.screen = 'picker';
+  $('pickerScreen').classList.remove('hidden');
+  $('editorScreen').classList.add('hidden');
+  $('cropPanel').classList.add('hidden');
+  $('btnCompare').classList.add('hidden'); $('btnUndo').classList.add('hidden');
+  $('btnRedo').classList.add('hidden'); $('btnSave').classList.add('hidden');
+  $('title').textContent = '修图 · 选择照片';
+  loadPhotos(S.source);
+}
+function showEditor() {
+  S.screen = 'editor';
+  $('pickerScreen').classList.add('hidden');
+  $('editorScreen').classList.remove('hidden');
+  $('btnCompare').classList.remove('hidden'); $('btnUndo').classList.remove('hidden');
+  $('btnRedo').classList.remove('hidden'); $('btnSave').classList.remove('hidden');
+  $('title').textContent = S.photo ? S.photo.name : '修图';
+  updateUndoButtons();
+}
+function loadPhotos(src) {
+  S.source = src;
+  document.querySelectorAll('.source-tabs [data-src]').forEach(b => b.classList.toggle('on', b.dataset.src === src));
+  $('photoGrid').innerHTML = ''; $('permBox').classList.add('hidden');
+  $('pickerLoading').classList.remove('hidden');
+  setTimeout(() => {
+    let data;
+    try { data = JSON.parse(C.listPhotos(src, 400)); } catch (e) { data = { items: [] }; }
+    $('pickerLoading').classList.add('hidden');
+    if (data.needPermission) {
+      $('permBox').classList.remove('hidden');
+      $('pickerHint').textContent = '需要读取照片权限后才能显示照片列表（已下载照片与本机相册都需要）。';
+      return;
+    }
+    S.photos = data.items || [];
+    S.loadedThumbs = new Set();
+    $('pickerHint').textContent = src === 'gallery'
+      ? ('本机相册 · 共 ' + S.photos.length + ' 张照片（最近优先）')
+      : ('已下载照片 · 共 ' + S.photos.length + ' 张（仅显示本应用保存/导出的照片，支持 RAW）');
+    renderPhotos();
+  }, 30);
+}
+function renderPhotos() {
+  const grid = $('photoGrid'); grid.innerHTML = '';
+  if (!S.photos.length) {
+    const m = el('div', 'center-msg', S.source === 'gallery' ? '没有找到可以编辑的照片' : '还没有本应用保存的照片，可先连接相机下载，或切换到“本机相册/选择文件”。');
+    m.style.gridColumn = '1/-1'; grid.appendChild(m); return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        const card = en.target; io.unobserve(card);
+        const id = card.dataset.id;
+        setTimeout(() => { const url = C.getThumb(id); if (url && card._img) card._img.src = url; }, 0);
+      }
+    });
+  }, { root: grid, rootMargin: '200px' });
+  S.photos.forEach(it => {
+    const card = el('div', 'photo-card'); card.dataset.id = it.id;
+    const img = el('img'); img.alt = ''; card._img = img;
+    const meta = el('div', 'meta', it.name); meta.title = it.date;
+    card.appendChild(img); card.appendChild(meta);
+    card.onclick = () => openPhoto(it.id);
+    grid.appendChild(card); io.observe(card);
+  });
+}
+document.querySelectorAll('.source-tabs [data-src]').forEach(b => b.onclick = () => loadPhotos(b.dataset.src));
+$('btnPickFile').onclick = () => C.pickPhoto();
+$('btnGrant').onclick = () => C.requestReadPermission();
+$('btnBack').onclick = () => onAndroidBack();
+window.onAndroidBack = function () {
+  if (!$('modal').classList.contains('hidden')) { closeModal(); return; }
+  if (S.exporting) return;
+  if (S.screen === 'editor') { showPicker(); return; }
+  C.finishEditor();
+};
+window.onPermissionResult = function (ok) { if (ok) loadPhotos(S.source); else toast('未授予读取照片权限'); };
+window.onPhotoPicked = function (id) { openPhoto(id); };
+
+function openPhoto(id) {
+  showEditor();
+  $('stageLoading').classList.remove('hidden');
+  $('title').textContent = '正在打开…';
+  setTimeout(() => {
+    let r;
+    try { r = JSON.parse(C.openPhoto(id)); } catch (e) { r = { ok: false, error: String(e) }; }
+    $('stageLoading').classList.add('hidden');
+    if (!r.ok) { toast('无法打开照片：' + (r.error || '')); showPicker(); return; }
+    S.photo = r;
+    S.originalPreview = r.preview;
+    S.previewUrl = r.preview;
+    S.recipe = ensureRecipeShape(defaultRecipe());
+    S.undo = []; S.redo = []; S.showOriginal = false;
+    $('title').textContent = r.name + ' · ' + r.origW + '×' + r.origH;
+    $('previewImg').src = r.preview;
+    $('previewImg').style.display = '';
+    switchTab('presets');
+    updateUndoButtons();
+  }, 30);
+}
+
+// ==================== 预览渲染与撤销 ====================
+function updateUndoButtons() {
+  $('btnUndo').disabled = S.undo.length === 0;
+  $('btnRedo').disabled = S.redo.length === 0;
+  $('btnUndo').style.opacity = S.undo.length ? 1 : .35;
+  $('btnRedo').style.opacity = S.redo.length ? 1 : .35;
+}
+function pushUndo() {
+  if (!S.recipe) return;
+  const cur = JSON.stringify(S.recipe);
+  if (S.undo.length && S.undo[S.undo.length - 1] === cur) return;
+  S.undo.push(cur);
+  if (S.undo.length > 40) S.undo.shift();
+  S.redo = [];
+  updateUndoButtons();
+}
+$('btnUndo').onclick = () => {
+  if (!S.undo.length) return;
+  S.redo.push(JSON.stringify(S.recipe));
+  S.recipe = ensureRecipeShape(JSON.parse(S.undo.pop()));
+  updateUndoButtons(); renderPanel(); schedulePreview(40);
+};
+$('btnRedo').onclick = () => {
+  if (!S.redo.length) return;
+  S.undo.push(JSON.stringify(S.recipe));
+  S.recipe = ensureRecipeShape(JSON.parse(S.redo.pop()));
+  updateUndoButtons(); renderPanel(); schedulePreview(40);
+};
+function schedulePreview(delay) {
+  if (!S.photo) return;
+  clearTimeout(S.previewTimer);
+  S.previewTimer = setTimeout(runPreview, delay === undefined ? 140 : delay);
+}
+function runPreview() {
+  if (!S.photo || S.screen !== 'editor') return;
+  if (S.previewBusy) { S.previewDirty = true; return; }
+  S.previewBusy = true;
+  if (S.activeTab !== 'crop') $('stageLoading').classList.remove('hidden');
+  requestAnimationFrame(() => setTimeout(() => {
+    let url = '';
+    try { url = C.preview(JSON.stringify(S.recipe)); } catch (e) { url = ''; }
+    S.previewBusy = false;
+    $('stageLoading').classList.add('hidden');
+    if (url && url.indexOf('data:image') === 0) {
+      S.previewUrl = url;
+      if (!S.showOriginal && S.activeTab !== 'crop') $('previewImg').src = url;
+    }
+    if (S.previewDirty) { S.previewDirty = false; schedulePreview(50); }
+  }, 16));
+}
+// 按住“原图”对比
+const cmp = $('btnCompare');
+['pointerdown', 'touchstart'].forEach(ev => cmp.addEventListener(ev, (e) => {
+  e.preventDefault(); if (!S.originalPreview) return;
+  S.showOriginal = true; $('previewImg').src = S.originalPreview; cmp.textContent = '原图…';
+}, { passive: false }));
+['pointerup', 'pointercancel', 'pointerleave', 'touchend', 'touchcancel'].forEach(ev => cmp.addEventListener(ev, () => {
+  if (!S.showOriginal) return;
+  S.showOriginal = false; $('previewImg').src = S.previewUrl; cmp.textContent = '原图';
+}));
+
+// ==================== 标签与面板 ====================
+document.querySelectorAll('#tabs [data-tab]').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+function switchTab(tab) {
+  if (tab !== 'crop' && S.activeTab === 'crop') { /* leaving crop: discard un-applied crop view */ S.crop = null; }
+  S.activeTab = tab;
+  if (tab !== 'crop') S.lastNonCropTab = tab;
+  document.querySelectorAll('#tabs [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  const activeBtn = document.querySelector('#tabs [data-tab="' + tab + '"]');
+  if (activeBtn && activeBtn.scrollIntoView) { try { activeBtn.scrollIntoView({inline:'center', block:'nearest', behavior:'smooth'}); } catch(e) { activeBtn.scrollIntoView(); } }
+  const isCrop = tab === 'crop';
+  $('cropPanel').classList.toggle('hidden', !isCrop);
+  $('stage').classList.toggle('hidden', isCrop);
+  renderPanel();
+  if (isCrop) { enterCropMode(); } else { $('previewImg').src = S.previewUrl; schedulePreview(30); }
+}
+function makeSlider(label, key, min, max, step, fmt) {
+  const row = el('div', 'slider-row');
+  const lb = el('label', '', label);
+  const inp = document.createElement('input');
+  inp.type = 'range'; inp.min = min; inp.max = max; inp.step = step;
+  const val = el('span', 'val');
+  const read = () => { const v = Number(S.recipe[key]); return isNaN(v) ? 0 : v; };
+  const paint = () => { inp.value = read(); val.textContent = fmt ? fmt(read()) : read().toFixed(2); };
+  paint();
+  inp.addEventListener('pointerdown', () => { if (!S.sliderUndo) { pushUndo(); S.sliderUndo = true; } });
+  inp.addEventListener('touchstart', () => { if (!S.sliderUndo) { pushUndo(); S.sliderUndo = true; } }, { passive: true });
+  inp.addEventListener('input', () => {
+    if (!S.sliderUndo) { pushUndo(); S.sliderUndo = true; }
+    S.recipe[key] = parseFloat(inp.value);
+    val.textContent = fmt ? fmt(S.recipe[key]) : S.recipe[key].toFixed(2);
+    schedulePreview(90);
+  });
+  inp.addEventListener('change', () => { S.sliderUndo = false; });
+  row.appendChild(lb); row.appendChild(inp); row.appendChild(val);
+  row._paint = paint;
+  return row;
+}
+const fmtSigned2 = v => (v > 0 ? '+' : '') + v.toFixed(2);
+const fmtPct = v => Math.round(v * 100) + '%';
+
+function renderPanel() {
+  const p = $('panel'); p.innerHTML = '';
+  const tab = S.activeTab;
+  if (tab === 'presets') renderPresets(p);
+  else if (tab === 'lut') renderLut(p);
+  else if (tab === 'light') renderLight(p);
+  else if (tab === 'color') renderColor(p);
+  else if (tab === 'effects') renderEffects(p);
+  else if (tab === 'curves') renderCurves(p);
+  else if (tab === 'crop') renderCropControls(p);
+}
+function addSlider(p, label, key, min, max, step, fmt) { p.appendChild(makeSlider(label, key, min, max, step, fmt)); }
+function addSection(p, title) { p.appendChild(el('div', 'sec-title', title)); }
+
+function renderPresets(p) {
+  addSection(p, '内置与我的预设');
+  const list = el('div', 'preset-list');
+  S.presets.forEach(pr => {
+    const item = el('div', 'preset-item');
+    const name = el('div', 'pname', pr.name);
+    const isLut = pr.id && pr.id.indexOf('lut_preset_') === 0;
+    const meta = el('div', 'pmeta', isLut ? ('LUT · ' + (pr.lutId || '')) : (pr.lutId ? 'LUT: ' + pr.lutId : '色彩配方'));
+    item.appendChild(name); item.appendChild(meta);
+    if (!pr.builtIn) {
+      const del = el('button', 'pdel', '删除');
+      del.onclick = (e) => { e.stopPropagation(); C.deletePreset(pr.id); reloadPresets(); toast('已删除预设'); };
+      item.appendChild(del);
+    }
+    item.onclick = () => applyPreset(pr);
+    list.appendChild(item);
+  });
+  p.appendChild(list);
+  const saveBtn = el('button', 'btn-wide primary', '＋ 把当前配方保存为预设');
+  saveBtn.onclick = () => {
+    showModal('保存预设', '给当前的 LUT 与调色参数起个名字：', { value: '', placeholder: '例如：我的胶片夜景' }, (name) => {
+      if (name === null) return;
+      if (!name || !name.trim()) { toast('请输入预设名称'); return; }
+      let r; try { r = JSON.parse(C.savePreset(name.trim(), JSON.stringify(S.recipe))); } catch (e) { r = { ok: false }; }
+      if (r.ok) { toast('已保存预设：' + name.trim()); reloadPresets(); }
+      else toast('保存失败');
+    });
+  };
+  p.appendChild(saveBtn);
+
+  addSection(p, 'LUT 风格快捷预设（PhotonCamera 内置 LUT）');
+  const llist = el('div', 'preset-list');
+  S.lutPresets.forEach(pr => {
+    const item = el('div', 'preset-item');
+    item.appendChild(el('div', 'pname', pr.name));
+    item.appendChild(el('div', 'pmeta', 'LUT 风格'));
+    item.onclick = () => applyPreset(pr);
+    llist.appendChild(item);
+  });
+  p.appendChild(llist);
+}
+function applyPreset(pr) {
+  pushUndo();
+  const rec = clone(pr.recipe || {});
+  rec.lutId = pr.lutId || rec.lutId || 'standard';
+  const keepCrop = clone(S.recipe.crop);
+  S.recipe = ensureRecipeShape(rec);
+  S.recipe.crop = keepCrop;
+  renderPanel(); schedulePreview(40);
+  toast('已应用预设：' + pr.name);
+}
+function reloadPresets() {
+  try { S.presets = JSON.parse(C.listPresets()); } catch (e) { S.presets = []; }
+  try { S.lutPresets = JSON.parse(C.listLutPresets()); } catch (e) { S.lutPresets = []; }
+}
+
+function renderLut(p) {
+  addSection(p, 'LUT 滤镜');
+  const cats = el('div', 'subtabs');
+  S.lutCats.forEach(cat => {
+    const b = el('button', cat === S.lutCategory ? 'on' : '', cat);
+    b.onclick = () => { S.lutCategory = cat; renderPanel(); };
+    cats.appendChild(b);
+  });
+  p.appendChild(cats);
+  const grid = el('div', 'lut-grid');
+  S.luts.forEach(l => {
+    let cat = l.category === 'Film' ? '胶片' : (l.category === 'Digital' ? '数码' : (l.imported || l.category === '导入' ? '导入' : l.category));
+    if (S.lutCategory !== '全部' && S.lutCategory !== cat) return;
+    const b = el('button', 'lut-item' + (S.recipe.lutId === l.id ? ' on' : ''), l.name);
+    b.onclick = () => { pushUndo(); S.recipe.lutId = l.id; if (l.id !== 'none' && !(S.recipe.lutIntensity > 0)) S.recipe.lutIntensity = 1; renderPanel(); schedulePreview(40); };
+    grid.appendChild(b);
+  });
+  p.appendChild(grid);
+  addSection(p, 'LUT 强度');
+  addSlider(p, 'LUT 强度', 'lutIntensity', 0, 2, 0.01, fmtPct);
+  const imp = el('button', 'btn-wide', '导入 LUT 文件（.cube / .plut）');
+  imp.onclick = () => C.pickLut();
+  p.appendChild(imp);
+  p.appendChild(el('div', 'curve-hint', '内置 26 个来自 PhotonCamera 的数码/胶片 LUT；Log 还原 LUT 需 Log 素材，未在 JPG 编辑器中列出。'));
+}
+
+function renderLight(p) {
+  addSection(p, '基础光效');
+  addSlider(p, '曝光', 'exposure', -2, 2, 0.05, v => (v > 0 ? '+' : '') + v.toFixed(2) + ' EV');
+  addSlider(p, '对比度', 'contrast', 0.5, 1.5, 0.01, v => v.toFixed(2));
+  addSlider(p, '高光', 'highlights', -1, 1, 0.01, fmtSigned2);
+  addSlider(p, '阴影', 'shadows', -1, 1, 0.01, fmtSigned2);
+  addSlider(p, '影调（低→高调）', 'tonality', -1, 1, 0.01, fmtSigned2);
+  addSlider(p, '褪色', 'fade', 0, 1, 0.01, fmtPct);
+  addSlider(p, '暗角', 'vignette', -1, 1, 0.01, fmtSigned2);
+  addSlider(p, '镜头直闪', 'flash', 0, 1, 0.01, fmtPct);
+  addSection(p, '提示');
+  p.appendChild(el('div', 'curve-hint', '曝光以线性空间 EV 调整；高光/阴影使用对数亮度膝点，保护黑位与高光层次。'));
+}
+
+function renderColor(p) {
+  addSection(p, '白平衡与色彩');
+  addSlider(p, '饱和度', 'saturation', 0, 2, 0.01, v => Math.round(v * 100) + '%');
+  addSlider(p, '色彩密度', 'color', -1, 1, 0.01, fmtSigned2);
+  addSlider(p, '色温', 'temperature', -1, 1, 0.01, fmtSigned2);
+  addSlider(p, '色调（绿↔品）', 'tint', -1, 1, 0.01, fmtSigned2);
+  addSlider(p, '漂白旁路', 'bleachBypass', 0, 1, 0.01, fmtPct);
+
+  addSection(p, 'HSL 混色器（9 段：色相/色度/明度）');
+  const bands = [['skin', '肤色'], ['red', '红'], ['orange', '橙'], ['yellow', '黄'], ['green', '绿'], ['cyan', '青'], ['blue', '蓝'], ['purple', '紫'], ['magenta', '品红']];
+  const st = el('div', 'subtabs');
+  bands.forEach(b => {
+    const btn = el('button', S.lchBand === b[0] ? 'on' : '', b[1]);
+    btn.onclick = () => { S.lchBand = b[0]; renderPanel(); };
+    st.appendChild(btn);
+  });
+  p.appendChild(st);
+  addSlider(p, '色相', 'lch_' + S.lchBand + '_hue', -1, 1, 0.01, fmtSigned2);
+  addSlider(p, '色度', 'lch_' + S.lchBand + '_chroma', -1, 1, 0.01, fmtSigned2);
+  addSlider(p, '明度', 'lch_' + S.lchBand + '_lightness', -1, 1, 0.01, fmtSigned2);
+
+  addSection(p, '三向色彩分级（阴影/中间调/高光）');
+  const gbands = [['shadow', '阴影'], ['midtone', '中间调'], ['highlight', '高光']];
+  const gs = el('div', 'subtabs');
+  gbands.forEach(b => {
+    const btn = el('button', S.gradingBand === b[0] ? 'on' : '', b[1]);
+    btn.onclick = () => { S.gradingBand = b[0]; renderPanel(); };
+    gs.appendChild(btn);
+  });
+  p.appendChild(gs);
+  const gp = 'grading' + S.gradingBand.charAt(0).toUpperCase() + S.gradingBand.slice(1);
+  addSlider(p, '色相', gp + 'Hue', 0, 1, 0.01, v => Math.round(v * 360) + '°');
+  addSlider(p, '强度', gp + 'Amount', 0, 1, 0.01, fmtPct);
+  addSlider(p, '明度', gp + 'Luminance', -1, 1, 0.01, fmtSigned2);
+  addSlider(p, '平衡', 'gradingBalance', -1, 1, 0.01, fmtSigned2);
+  addSlider(p, '混合', 'gradingBlending', 0, 1, 0.01, fmtPct);
+
+  addSection(p, '原色校准（红/绿/蓝）');
+  const pbands = [['red', '红'], ['green', '绿'], ['blue', '蓝']];
+  const ps = el('div', 'subtabs');
+  pbands.forEach(b => {
+    const btn = el('button', S.primaryBand === b[0] ? 'on' : '', b[1]);
+    btn.onclick = () => { S.primaryBand = b[0]; renderPanel(); };
+    ps.appendChild(btn);
+  });
+  p.appendChild(ps);
+  addSlider(p, '色相', 'primary_' + S.primaryBand + '_hue', -1, 1, 0.01, fmtSigned2);
+  addSlider(p, '饱和度', 'primary_' + S.primaryBand + '_saturation', -1, 1, 0.01, fmtSigned2);
+  addSlider(p, '明度', 'primary_' + S.primaryBand + '_lightness', -1, 1, 0.01, fmtSigned2);
+}
+
+function renderEffects(p) {
+  addSection(p, '质感与光学效果');
+  addSlider(p, '胶片颗粒', 'filmGrain', 0, 1, 0.01, fmtPct);
+  addSlider(p, '噪点', 'noise', 0, 1, 0.01, fmtPct);
+  addSlider(p, '锐化', 'sharpness', -1, 1, 0.01, fmtSigned2);
+  addSlider(p, '清晰度', 'clarity', -1, 1, 0.01, fmtSigned2);
+  addSlider(p, '柔光', 'softLight', 0, 1, 0.01, fmtPct);
+  addSlider(p, '辉光', 'bloom', 0, 1, 0.01, fmtPct);
+  addSlider(p, '红色光晕', 'redHalation', 0, 1, 0.01, fmtPct);
+  addSlider(p, '色散', 'chromaticAberration', 0, 1, 0.01, fmtPct);
+  addSlider(p, '低像素', 'lowRes', 0, 1, 0.01, fmtPct);
+  addSection(p, '提示');
+  p.appendChild(el('div', 'curve-hint', '颗粒、噪点、锐化为像素级处理；清晰度/柔光/辉光/光晕在低分辨率模糊图上采样，兼顾速度与观感。'));
+}
+
+// ==================== 曲线 ====================
+let curveCanvas = null, curveDrag = null;
+function curvePoints(ch) {
+  const key = ch === 'master' ? 'masterCurve' : ch + 'Curve';
+  const arr = S.recipe[key];
+  if (!arr || arr.length < 4) return [[0, 0], [1, 1]];
+  const pts = [];
+  for (let i = 0; i + 1 < arr.length; i += 2) pts.push([clamp(arr[i], 0, 1), clamp(arr[i + 1], 0, 1)]);
+  pts.sort((a, b) => a[0] - b[0]);
+  return pts;
+}
+function setCurvePoints(ch, pts) {
+  const key = ch === 'master' ? 'masterCurve' : ch + 'Curve';
+  if (!pts || pts.length < 2) { S.recipe[key] = null; return; }
+  const arr = [];
+  pts.slice().sort((a, b) => a[0] - b[0]).forEach(p => { arr.push(p[0], p[1]); });
+  S.recipe[key] = arr;
+}
+function evalCurve(points, t) {
+  // 单调三次 Hermite（与原生 PhotoPipeline/CurveUtils 一致）
+  const pts = points.slice().sort((a, b) => a[0] - b[0]);
+  const n = pts.length;
+  if (t <= pts[0][0]) return pts[0][1];
+  if (t >= pts[n - 1][0]) return pts[n - 1][1];
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  const delta = [];
+  for (let i = 0; i < n - 1; i++) { const dx = xs[i + 1] - xs[i]; delta.push(dx < 1e-7 ? 0 : (ys[i + 1] - ys[i]) / dx); }
+  const m = [];
+  m[0] = delta[0]; m[n - 1] = delta[n - 2];
+  for (let i = 1; i < n - 1; i++) m[i] = (delta[i - 1] + delta[i]) * 0.5;
+  for (let i = 0; i < n - 1; i++) {
+    if (Math.abs(delta[i]) < 1e-7) { m[i] = 0; m[i + 1] = 0; }
+    else { const a = m[i] / delta[i], b = m[i + 1] / delta[i], t2 = a * a + b * b; if (t2 > 9) { const s = 3 / Math.sqrt(t2); m[i] = s * a * delta[i]; m[i + 1] = s * b * delta[i]; } }
+  }
+  let lo = 0, hi = n - 1;
+  while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (xs[mid] <= t) lo = mid; else hi = mid; }
+  const h = xs[hi] - xs[lo]; if (h < 1e-7) return ys[lo];
+  const u = (t - xs[lo]) / h, u2 = u * u, u3 = u2 * u;
+  return clamp((2 * u3 - 3 * u2 + 1) * ys[lo] + (u3 - 2 * u2 + u) * h * m[lo] + (-2 * u3 + 3 * u2) * ys[hi] + (u3 - u2) * h * m[hi], 0, 1);
+}
+function drawCurve() {
+  if (!curveCanvas) return;
+  const cv = curveCanvas, ctx = cv.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  const rect = cv.getBoundingClientRect();
+  const W = Math.max(200, Math.round(rect.width * dpr)), H = Math.max(180, Math.round(rect.height * dpr));
+  if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+  const pad = 22 * dpr;
+  const plotW = W - pad * 2, plotH = H - pad * 2;
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = '#0e1015'; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = '#232a39'; ctx.lineWidth = 1 * dpr;
+  for (let i = 0; i <= 4; i++) {
+    const x = pad + plotW * i / 4, y = pad + plotH * i / 4;
+    ctx.beginPath(); ctx.moveTo(x, pad); ctx.lineTo(x, pad + plotH); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(pad, y); ctx.lineTo(pad + plotW, y); ctx.stroke();
+  }
+  ctx.strokeStyle = '#39445a'; ctx.setLineDash([4 * dpr, 4 * dpr]);
+  ctx.beginPath(); ctx.moveTo(pad, pad + plotH); ctx.lineTo(pad + plotW, pad); ctx.stroke();
+  ctx.setLineDash([]);
+  const pts = curvePoints(S.curveChannel);
+  const colors = { master: '#e9ecf3', red: '#ff6b6b', green: '#5fd68a', blue: '#6aa8ff' };
+  const col = colors[S.curveChannel] || '#e9ecf3';
+  const X = v => pad + v * plotW, Y = v => pad + plotH - v * plotH;
+  // 用 JS 曲线采样绘制（最多 256 点）
+  ctx.strokeStyle = col; ctx.lineWidth = 2 * dpr; ctx.beginPath();
+  for (let i = 0; i <= 200; i++) {
+    const t = i / 200, y = evalCurve(pts, t);
+    const px = X(t), py = Y(y);
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+  // 控制点
+  pts.forEach((p, idx) => {
+    ctx.beginPath(); ctx.arc(X(p[0]), Y(p[1]), (curveDrag && curveDrag.idx === idx ? 9 : 7) * dpr, 0, Math.PI * 2);
+    ctx.fillStyle = '#2f6fed'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2 * dpr; ctx.stroke();
+  });
+}
+function renderCurves(p) {
+  addSection(p, 'RGB 曲线（主通道 / R / G / B 各自独立控制点）');
+  const chans = [['master', '主通道'], ['red', '红'], ['green', '绿'], ['blue', '蓝']];
+  const st = el('div', 'subtabs');
+  chans.forEach(c => {
+    const b = el('button', S.curveChannel === c[0] ? 'on' : '', c[1]);
+    b.onclick = () => { S.curveChannel = c[0]; renderPanel(); };
+    st.appendChild(b);
+  });
+  p.appendChild(st);
+  curveCanvas = document.createElement('canvas'); curveCanvas.id = 'curveCanvas';
+  p.appendChild(curveCanvas);
+  p.appendChild(el('div', 'curve-hint', '点击空白处添加控制点；拖动控制点调整曲线；双击控制点可删除（端点除外）。曲线使用单调三次样条，不会出现过冲。'));
+  const row = el('div', 'row');
+  const resetOne = el('button', 'op-btn', '重置当前通道');
+  resetOne.onclick = () => { pushUndo(); setCurvePoints(S.curveChannel, null); renderPanel(); schedulePreview(40); };
+  const resetAll = el('button', 'op-btn', '重置全部曲线');
+  resetAll.onclick = () => { pushUndo(); S.recipe.masterCurve = null; S.recipe.redCurve = null; S.recipe.greenCurve = null; S.recipe.blueCurve = null; renderPanel(); schedulePreview(40); };
+  row.appendChild(resetOne); row.appendChild(resetAll); p.appendChild(row);
+  // 事件
+  const cv = curveCanvas;
+  const getPos = (e) => {
+    const r = cv.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    const pad = 22 * dpr;
+    const W = cv.width, H = cv.height;
+    const cx = (e.clientX - r.left) * (W / r.width), cy = (e.clientY - r.top) * (H / r.height);
+    return [(cx - pad) / (W - pad * 2), 1 - (cy - pad) / (H - pad * 2), cx, cy, pad, W, H];
+  };
+  const hitPoint = (px, py, pad, W, H) => {
+    const pts = curvePoints(S.curveChannel);
+    let best = -1, bd = 1e9;
+    const plotW = W - pad * 2, plotH = H - pad * 2;
+    pts.forEach((p, idx) => {
+      const x = pad + p[0] * plotW, y = pad + (1 - p[1]) * plotH;
+      const d = (x - px) * (x - px) + (y - py) * (y - py);
+      const lim = (26 * (window.devicePixelRatio || 1)) ** 2;
+      if (d < lim && d < bd) { bd = d; best = idx; }
+    });
+    return best;
+  };
+  cv.addEventListener('pointerdown', (e) => {
+    e.preventDefault(); cv.setPointerCapture(e.pointerId);
+    const [nx, ny, cx, cy, pad, W, H] = getPos(e);
+    const pts = curvePoints(S.curveChannel);
+    let idx = hitPoint(cx, cy, pad, W, H);
+    if (idx < 0) {
+      // 添加新点（在绘图区内）
+      if (nx < 0 || nx > 1) return;
+      pushUndo();
+      pts.push([clamp(nx, 0, 1), clamp(ny, 0, 1)]);
+      pts.sort((a, b) => a[0] - b[0]);
+      idx = pts.findIndex(p => Math.abs(p[0] - clamp(nx, 0, 1)) < 1e-6 && Math.abs(p[1] - clamp(ny, 0, 1)) < 1e-6);
+      setCurvePoints(S.curveChannel, pts);
+    } else {
+      pushUndo();
+    }
+    curveDrag = { idx: idx, moved: false };
+    drawCurve();
+  });
+  cv.addEventListener('pointermove', (e) => {
+    if (!curveDrag) return;
+    e.preventDefault();
+    const [nx, ny] = getPos(e);
+    const pts = curvePoints(S.curveChannel);
+    const idx = clamp(curveDrag.idx, 0, pts.length - 1);
+    let x = clamp(nx, 0, 1);
+    const y = clamp(ny, 0, 1);
+    if (idx === 0) x = 0; else if (idx === pts.length - 1) x = 1;
+    else { x = clamp(x, pts[idx - 1][0] + 0.008, pts[idx + 1][0] - 0.008); }
+    pts[idx] = [x, y];
+    curveDrag.moved = true;
+    setCurvePoints(S.curveChannel, pts);
+    drawCurve();
+    schedulePreview(90);
+  });
+  const endDrag = (e) => {
+    if (!curveDrag) return;
+    const move = curveDrag.moved;
+    curveDrag = null; drawCurve();
+    if (move) renderPanel(); // 更新数值/排序
+    schedulePreview(40);
+  };
+  cv.addEventListener('pointerup', endDrag);
+  cv.addEventListener('pointercancel', endDrag);
+  cv.addEventListener('dblclick', (e) => {
+    const [nx, ny, cx, cy, pad, W, H] = getPos(e);
+    const pts = curvePoints(S.curveChannel);
+    const idx = hitPoint(cx, cy, pad, W, H);
+    if (idx > 0 && idx < pts.length - 1) { pushUndo(); pts.splice(idx, 1); setCurvePoints(S.curveChannel, pts); renderPanel(); schedulePreview(40); }
+  });
+  requestAnimationFrame(drawCurve);
+  window.addEventListener('resize', () => { if (curveCanvas && curveCanvas === cv) drawCurve(); });
+}
+
+// ==================== 裁剪 ====================
+const ASPECTS = [
+  ['free', '自由'], ['orig', '原始'], ['1:1', '1:1'], ['3:2', '3:2'], ['4:3', '4:3'], ['16:9', '16:9'], ['9:16', '9:16'], ['2:3', '2:3'], ['3:4', '3:4']
+];
+let cropAspect = 'free';
+function enterCropMode() {
+  const cp = S.recipe.crop;
+  const rot = cp.rotation || 0, fh = !!cp.flipH, fv = !!cp.flipV;
+  // 请求未裁剪、未旋转的纯源图预览
+  const neutral = clone(S.recipe);
+  neutral.crop = { x: 0, y: 0, w: 1, h: 1, rotation: 0, flipH: false, flipV: false };
+  $('stageLoading').classList.remove('hidden');
+  setTimeout(() => {
+    let url = '';
+    try { url = C.preview(JSON.stringify(neutral)); } catch (e) { url = ''; }
+    $('stageLoading').classList.add('hidden');
+    if (!url) { toast('无法进入裁剪'); switchTab(S.lastNonCropTab); return; }
+    const img = new Image();
+    img.onload = () => {
+      const sw = img.naturalWidth, sh = img.naturalHeight;
+      S.crop = { img: img, sw: sw, sh: sh, rot: rot, flipH: fh, flipV: fv, baseW: sw, baseH: sh, rect: null, aspect: 'free' };
+      computeCropBase();
+      // 初始选区来自当前 recipe.crop
+      const bw = S.crop.baseW, bh = S.crop.baseH;
+      S.crop.rect = { x: cp.x * bw, y: cp.y * bh, w: cp.w * bw, h: cp.h * bh };
+      clampRect();
+      cropAspect = 'free';
+      renderCropControls($('panel'));
+      redrawCropCanvas();
+      layoutCropOverlay();
+    };
+    img.onerror = () => { toast('裁剪预览加载失败'); switchTab(S.lastNonCropTab); };
+    img.src = url;
+  }, 20);
+}
+function computeCropBase() {
+  const c = S.crop; if (!c) return;
+  const sideways = c.rot === 90 || c.rot === 270;
+  c.baseW = sideways ? c.sh : c.sw;
+  c.baseH = sideways ? c.sw : c.sh;
+}
+function renderCropControls(p) {
+  const ar = $('aspectRow'); ar.innerHTML = '';
+  ASPECTS.forEach(a => {
+    const b = el('button', 'chip' + (cropAspect === a[0] ? ' on' : ''), a[1]);
+    b.onclick = () => { cropAspect = a[0]; applyAspect(); renderCropControls(p); };
+    ar.appendChild(b);
+  });
+  const info = $('cropInfo');
+  if (S.crop && S.crop.rect) {
+    const r = S.crop.rect, c = S.crop;
+    const outW = Math.max(1, Math.round(r.w / c.baseW * (c.rot === 90 || c.rot === 270 ? S.photo ? S.photo.origH : c.sh : S.photo ? S.photo.origW : c.sw)));
+    const outH = Math.max(1, Math.round(r.h / c.baseH * (c.rot === 90 || c.rot === 270 ? (S.photo ? S.photo.origW : c.sw) : (S.photo ? S.photo.origH : c.sh))));
+    info.textContent = '裁剪输出约 ' + outW + ' × ' + outH + ' 像素 · 旋转 ' + c.rot + '°' + (c.flipH ? ' · 水平翻转' : '') + (c.flipV ? ' · 垂直翻转' : '');
+  } else info.textContent = '';
+  $('cropRotate').textContent = '旋转 90°（当前 ' + (S.crop ? S.crop.rot : 0) + '°）';
+  $('cropFlipH').style.outline = S.crop && S.crop.flipH ? '1px solid #4c8dff' : 'none';
+  $('cropFlipV').style.outline = S.crop && S.crop.flipV ? '1px solid #4c8dff' : 'none';
+}
+function applyAspect() {
+  const c = S.crop; if (!c) return;
+  if (cropAspect === 'free') return;
+  let ratio;
+  if (cropAspect === 'orig') ratio = c.baseW / c.baseH;
+  else { const parts = cropAspect.split(':'); ratio = parseFloat(parts[0]) / parseFloat(parts[1]); }
+  const r = c.rect;
+  const cx = r.x + r.w / 2, cy = r.y + r.h / 2;
+  // 以当前面积/最大容纳为准找最大矩形
+  let w = r.w, h = w / ratio;
+  if (h > r.h && cropAspect === 'orig') { h = r.h; w = h * ratio; }
+  // 尽量扩展至边界内
+  const maxWByH = c.baseH * ratio;
+  if (w > c.baseW) { w = c.baseW; h = w / ratio; }
+  if (h > c.baseH) { h = c.baseH; w = h * ratio; }
+  // 保持中心
+  let x = clamp(cx - w / 2, 0, c.baseW - w), y = clamp(cy - h / 2, 0, c.baseH - h);
+  r.x = x; r.y = y; r.w = w; r.h = h;
+  layoutCropOverlay();
+  if (S.activeTab === 'crop') renderCropControls($('panel'));
+}
+function clampRect() {
+  const c = S.crop; if (!c || !c.rect) return;
+  const r = c.rect, min = 24;
+  r.w = clamp(r.w, min, c.baseW); r.h = clamp(r.h, min, c.baseH);
+  r.x = clamp(r.x, 0, c.baseW - r.w); r.y = clamp(r.y, 0, c.baseH - r.h);
+}
+function redrawCropCanvas() {
+  const c = S.crop; if (!c) return;
+  const cv = $('cropCanvas');
+  cv.width = c.baseW; cv.height = c.baseH;
+  const ctx = cv.getContext('2d');
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  ctx.save();
+  ctx.translate(cv.width / 2, cv.height / 2);
+  ctx.scale(c.flipH ? -1 : 1, c.flipV ? -1 : 1);
+  ctx.rotate(c.rot * Math.PI / 180);
+  ctx.drawImage(c.img, -c.sw / 2, -c.sh / 2, c.sw, c.sh);
+  ctx.restore();
+  // 画布 CSS 尺寸由 max-width/max-height 自适应
+  requestAnimationFrame(layoutCropOverlay);
+}
+function layoutCropOverlay() {
+  const c = S.crop; if (!c || !c.rect) return;
+  const cv = $('cropCanvas'), ov = $('cropOverlay'), rectEl = $('cropRect'), stage = $('cropStage');
+  const cr = cv.getBoundingClientRect();
+  // 让 overlay 与 canvas 实际显示区域一致
+  const sr = stage.getBoundingClientRect();
+  ov.style.left = (cr.left - sr.left) + 'px';
+  ov.style.top = (cr.top - sr.top) + 'px';
+  ov.style.width = cr.width + 'px';
+  ov.style.height = cr.height + 'px';
+  const sx = cr.width / c.baseW, sy = cr.height / c.baseH;
+  rectEl.style.left = (c.rect.x * sx) + 'px';
+  rectEl.style.top = (c.rect.y * sy) + 'px';
+  rectEl.style.width = (c.rect.w * sx) + 'px';
+  rectEl.style.height = (c.rect.h * sy) + 'px';
+  rectEl.style.boxShadow = '0 0 0 9999px rgba(0,0,0,.55)';
+}
+(function initCropEvents() {
+  const ov = $('cropOverlay');
+  let drag = null;
+  const getPt = (e) => {
+    const c = S.crop; const cr = $('cropCanvas').getBoundingClientRect();
+    return [(e.clientX - cr.left) / cr.width * c.baseW, (e.clientY - cr.top) / cr.height * c.baseH];
+  };
+  ov.addEventListener('pointerdown', (e) => {
+    const c = S.crop; if (!c) return;
+    e.preventDefault(); ov.setPointerCapture(e.pointerId);
+    const t = e.target;
+    const h = t && t.dataset ? t.dataset.handle : null;
+    const [px, py] = getPt(e);
+    const r = c.rect;
+    if (h) drag = { mode: h, startX: px, startY: py, rect: { x: r.x, y: r.y, w: r.w, h: r.h } };
+    else if (px >= r.x && px <= r.x + r.w && py >= r.y && py <= r.y + r.h) drag = { mode: 'move', startX: px, startY: py, rect: { x: r.x, y: r.y, w: r.w, h: r.h } };
+    else return;
+    pushUndo();
+  });
+  ov.addEventListener('pointermove', (e) => {
+    if (!drag || !S.crop) return;
+    e.preventDefault();
+    const c = S.crop, [px, py] = getPt(e);
+    const dx = px - drag.startX, dy = py - drag.startY, r0 = drag.rect, min = 24;
+    let r = c.rect;
+    if (drag.mode === 'move') {
+      r.x = clamp(r0.x + dx, 0, c.baseW - r0.w); r.y = clamp(r0.y + dy, 0, c.baseH - r0.h);
+    } else {
+      let left = r0.x, top = r0.y, right = r0.x + r0.w, bottom = r0.y + r0.h;
+      if (drag.mode.indexOf('w') >= 0) left = clamp(r0.x + dx, 0, right - min);
+      if (drag.mode.indexOf('e') >= 0) right = clamp(r0.x + r0.w + dx, left + min, c.baseW);
+      if (drag.mode.indexOf('n') >= 0) top = clamp(r0.y + dy, 0, bottom - min);
+      if (drag.mode.indexOf('s') >= 0) bottom = clamp(r0.y + r0.h + dy, top + min, c.baseH);
+      if (cropAspect !== 'free') {
+        // 保持比例（以对角拖动为主）
+        let ratio;
+        if (cropAspect === 'orig') ratio = c.baseW / c.baseH;
+        else { const parts = cropAspect.split(':'); ratio = parseFloat(parts[0]) / parseFloat(parts[1]); }
+        let w = right - left, h = bottom - top;
+        if (w / h > ratio) h = w / ratio; else w = h * ratio;
+        if (drag.mode.indexOf('w') >= 0) left = right - w; else right = left + w;
+        if (drag.mode.indexOf('n') >= 0) top = bottom - h; else bottom = top + h;
+        if (left < 0) { right -= left; left = 0; }
+        if (top < 0) { bottom -= top; top = 0; }
+        if (right > c.baseW) { left -= (right - c.baseW); right = c.baseW; }
+        if (bottom > c.baseH) { top -= (bottom - c.baseH); bottom = c.baseH; }
+        if (left < 0) left = 0; if (top < 0) top = 0;
+      }
+      r.x = left; r.y = top; r.w = Math.max(min, right - left); r.h = Math.max(min, bottom - top);
+    }
+    layoutCropOverlay();
+    if (S.activeTab === 'crop') renderCropControls($('panel'));
+  });
+  const end = () => { drag = null; };
+  ov.addEventListener('pointerup', end);
+  ov.addEventListener('pointercancel', end);
+})();
+$('cropRotate').onclick = () => {
+  const c = S.crop; if (!c) return; pushUndo();
+  c.rot = (c.rot + 90) % 360;
+  computeCropBase();
+  c.rect = { x: 0, y: 0, w: c.baseW, h: c.baseH };
+  cropAspect = 'free';
+  redrawCropCanvas(); renderCropControls($('panel'));
+};
+$('cropFlipH').onclick = () => { const c = S.crop; if (!c) return; pushUndo(); c.flipH = !c.flipH; redrawCropCanvas(); renderCropControls($('panel')); };
+$('cropFlipV').onclick = () => { const c = S.crop; if (!c) return; pushUndo(); c.flipV = !c.flipV; redrawCropCanvas(); renderCropControls($('panel')); };
+$('cropReset').onclick = () => {
+  const c = S.crop; if (!c) return; pushUndo();
+  c.rot = 0; c.flipH = false; c.flipV = false; computeCropBase();
+  c.rect = { x: 0, y: 0, w: c.baseW, h: c.baseH }; cropAspect = 'free';
+  redrawCropCanvas(); renderCropControls($('panel'));
+};
+$('cropApply').onclick = () => {
+  const c = S.crop; if (!c) return;
+  const r = c.rect, bw = c.baseW, bh = c.baseH;
+  pushUndo();
+  S.recipe.crop = {
+    x: clamp(r.x / bw, 0, 1), y: clamp(r.y / bh, 0, 1),
+    w: clamp(r.w / bw, 0.01, 1), h: clamp(r.h / bh, 0.01, 1),
+    rotation: c.rot, flipH: !!c.flipH, flipV: !!c.flipV
+  };
+  S.crop = null;
+  S.activeTab = 'presets';
+  document.querySelectorAll('#tabs [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === 'presets'));
+  $('cropPanel').classList.add('hidden'); $('stage').classList.remove('hidden');
+  renderPanel(); schedulePreview(40);
+  toast('已应用裁剪');
+};
+window.addEventListener('resize', () => { if (S.activeTab === 'crop' && S.crop) requestAnimationFrame(layoutCropOverlay); });
+
+// ==================== 导出 ====================
+$('btnSave').onclick = () => {
+  if (!S.photo || S.exporting) return;
+  S.exporting = true;
+  $('exportBar').style.width = '0%'; $('exportPct').textContent = '0%';
+  $('exportOverlay').classList.remove('hidden');
+  try { C.export(JSON.stringify(S.recipe), 92); } catch (e) { S.exporting = false; $('exportOverlay').classList.add('hidden'); toast('导出失败'); }
+};
+window.onExportProgress = function (p) {
+  p = clamp(Math.round(p), 0, 100);
+  $('exportBar').style.width = p + '%'; $('exportPct').textContent = p + '%';
+};
+window.onExportDone = function (jsonStr) {
+  S.exporting = false;
+  $('exportOverlay').classList.add('hidden');
+  let r; try { r = JSON.parse(jsonStr); } catch (e) { r = { ok: false, error: '解析失败' }; }
+  if (r.ok) {
+    showModal('保存成功', '修图结果已保存到：\n' + r.path + '\n\n（可在“本机相册”或文件管理器“下载/NikonCameraConnect”中查看）', null, null);
+  } else {
+    showModal('保存失败', '无法保存照片：' + (r.error || '未知错误'), null, null);
+  }
+};
+window.onLutImportResult = function (jsonStr) {
+  let r; try { r = JSON.parse(jsonStr); } catch (e) { r = { ok: false }; }
+  if (!r.ok) { if (r.error !== '已取消') toast(r.error || '导入失败'); return; }
+  try { S.luts = JSON.parse(C.listLuts()); } catch (e) {}
+  if (r.lut && S.recipe) {
+    pushUndo(); S.recipe.lutId = r.lut.id; S.recipe.lutIntensity = 1;
+    if (S.activeTab === 'lut') renderPanel();
+    schedulePreview(40);
+  }
+  toast('已导入 LUT：' + (r.lut ? r.lut.name : ''));
+};
+
+// ==================== 启动 ====================
+function boot() {
+  reloadPresets();
+  try { S.luts = JSON.parse(C.listLuts()); } catch (e) { S.luts = []; }
+  S.recipe = ensureRecipeShape(defaultRecipe());
+  showPicker();
+}
+if (document.readyState === 'complete' || document.readyState === 'interactive') setTimeout(boot, 0);
+else document.addEventListener('DOMContentLoaded', boot);
+</script>
+</body>
+</html>

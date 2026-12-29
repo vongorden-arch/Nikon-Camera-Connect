@@ -346,7 +346,7 @@
 
     .line 14
     :cond_0
-    const/4 p1, 0x4
+    const/16 p1, 0x8
 
     .line 15
     goto :goto_1

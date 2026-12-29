@@ -245,6 +245,7 @@
 
 .method private o()V
     .locals 4
+    return-void
 
     .line 1
     iget-object v0, p0, Lw8/g$a;->a:Landroid/app/AlertDialog;
@@ -1202,5 +1203,33 @@
     .line 9
     .line 10
     .line 11
+    return-void
+.end method
+
+.method public cccDevices()Ljava/util/List;
+    .locals 1
+
+    iget-object v0, p0, Lw8/g$a;->b:Ljava/util/List;
+    return-object v0
+.end method
+
+.method public cccConnect(I)V
+    .locals 2
+
+    iget-object v0, p0, Lw8/g$a;->b:Ljava/util/List;
+    if-nez v0, :ret
+    if-ltz p1, :ret
+    invoke-interface {v0}, Ljava/util/List;->size()I
+    move-result v1
+    if-ge p1, v1, :ret
+    invoke-interface {v0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+    move-result-object v0
+    instance-of v1, v0, Lw8/g$a$b;
+    if-nez v1, :ret
+    check-cast v0, Lw8/g$a$b;
+    iget-object v0, v0, Lw8/g$a$b;->a:Ly8/b0;
+    if-nez v0, :ret
+    invoke-direct {p0, v0}, Lw8/g$a;->p(Ly8/b0;)V
+    :ret
     return-void
 .end method
