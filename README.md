@@ -18,7 +18,7 @@
 
 - **最新发行版**：[Releases](../../releases/latest) → `Nikon_Camera_Connect_1.6.4_MD3_v21.apk`
 - **APK 大小**：9,181,190 字节
-- **APK SHA-256**：`5d688fd2eb302405c15d17a8798b750f7a80e866e2fce59b602c04f061bb922b`
+- **APK SHA-256**：`86058ed281ded2ec44f44f6b3569659564fbb1dd6695e0b9cf90384189a36543`
 - **版本**：`1.6.4`（versionCode `551`）
 - **包名**：`com.rupiapps.cameraconnectcast`
 - **系统要求**：Android 4.4+，建议 3.5 GB 以上运行内存

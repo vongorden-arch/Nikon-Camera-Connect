@@ -32174,6 +32174,21 @@
     return-void
 .end method
 
+
+.method public cccResetObjInfoQueue()V
+    .locals 1
+
+    const/4 v0, 0x0
+    iput-boolean v0, p0, Lt9/z5;->P:Z
+    const/4 v0, 0x0
+    iput-object v0, p0, Lt9/z5;->V:Ljava/lang/Runnable;
+    iget-object v0, p0, Lt9/z5;->S:Ljava/util/LinkedList;
+    invoke-virtual {v0}, Ljava/util/LinkedList;->clear()V
+    iget-object v0, p0, Lt9/z5;->D:Landroid/util/SparseArray;
+    invoke-virtual {v0}, Landroid/util/SparseArray;->clear()V
+    return-void
+.end method
+
 .method public Z2()V
     .locals 1
 

@@ -92,6 +92,12 @@
 
 .field private H0:Landroid/app/ProgressDialog;
 
+.field private cccCacheWatchdog:Ljava/lang/Runnable;
+
+.field private cccCacheRetry:I
+
+.field private cccCacheRestart:Z
+
 
 
 .field private I0:Landroid/app/ProgressDialog;
@@ -17379,6 +17385,54 @@
 
 
 
+.method public cccKickCacheWatchdog()V
+    .locals 4
+
+    iget-object v0, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->cccCacheWatchdog:Ljava/lang/Runnable;
+    if-eqz v0, :ccc_kick_ret
+    iget-object v1, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->q0:Landroid/os/Handler;
+    invoke-virtual {v1, v0}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
+    const-wide/32 v2, 0x4e20
+    invoke-virtual {v1, v0, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+    :ccc_kick_ret
+    return-void
+.end method
+
+.method public cccCacheWatchdogFire()V
+    .locals 3
+
+    iget-boolean v0, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->r0:Z
+    if-eqz v0, :ccc_wd_check
+    return-void
+
+    :ccc_wd_check
+    iget-object v0, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->M:Lt9/z5;
+    if-eqz v0, :ccc_wd_ret
+    invoke-virtual {v0}, Lt9/z5;->X4()Z
+    move-result v0
+    if-eqz v0, :ccc_wd_ret
+    invoke-virtual {p0}, Landroid/app/Activity;->isFinishing()Z
+    move-result v0
+    if-nez v0, :ccc_wd_ret
+    iget v0, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->cccCacheRetry:I
+    const/4 v1, 0x5
+    if-lt v0, v1, :ccc_wd_recover
+    invoke-direct {p0}, Lcom/rupiapps/cameraconnectcast/GridActivity;->f3()V
+    return-void
+
+    :ccc_wd_recover
+    add-int/lit8 v0, v0, 0x1
+    iput v0, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->cccCacheRetry:I
+    iget-object v0, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->M:Lt9/z5;
+    invoke-virtual {v0}, Lt9/z5;->cccResetObjInfoQueue()V
+    const/4 v0, 0x1
+    iput-boolean v0, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->cccCacheRestart:Z
+    invoke-direct {p0}, Lcom/rupiapps/cameraconnectcast/GridActivity;->t3()V
+
+    :ccc_wd_ret
+    return-void
+.end method
+
 .method private synthetic f3()V
 
     .locals 14
@@ -17388,6 +17442,13 @@
     return-void
 
     :ccc_cache_not_done
+    iget-object v0, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->cccCacheWatchdog:Ljava/lang/Runnable;
+    if-eqz v0, :ccc_no_watchdog
+    iget-object v1, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->q0:Landroid/os/Handler;
+    invoke-virtual {v1, v0}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
+    const/4 v1, 0x0
+    iput-object v1, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->cccCacheWatchdog:Ljava/lang/Runnable;
+    :ccc_no_watchdog
 
 
 
@@ -22598,6 +22659,17 @@
 
     :cond_0
     const/4 v9, 0x0
+    iget-object v0, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->cccCacheWatchdog:Ljava/lang/Runnable;
+    if-eqz v0, :ccc_t3_no_oldwd
+    iget-object v1, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->q0:Landroid/os/Handler;
+    invoke-virtual {v1, v0}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
+    :ccc_t3_no_oldwd
+    iput-object v9, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->cccCacheWatchdog:Ljava/lang/Runnable;
+    iget-boolean v0, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->cccCacheRestart:Z
+    iput-boolean v9, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->cccCacheRestart:Z
+    if-nez v0, :ccc_t3_keep_retry
+    iput v9, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->cccCacheRetry:I
+    :ccc_t3_keep_retry
     iput-object v9, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->H0:Landroid/app/ProgressDialog;
     iput-boolean v9, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->r0:Z
     iput-boolean v9, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->u0:Z
@@ -22723,9 +22795,12 @@
     invoke-virtual {v1}, Landroidx/recyclerview/widget/RecyclerView$h;->m()V
     iget-object v1, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->M:Lt9/z5;
     invoke-virtual {v1, v0}, Lt9/z5;->V9(Ljava/lang/Runnable;)V
+    new-instance v8, Lcom/rupiapps/cameraconnectcast/CccCacheWatchdog;
+    invoke-direct {v8, p0}, Lcom/rupiapps/cameraconnectcast/CccCacheWatchdog;-><init>(Lcom/rupiapps/cameraconnectcast/GridActivity;)V
+    iput-object v8, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->cccCacheWatchdog:Ljava/lang/Runnable;
     iget-object v1, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->q0:Landroid/os/Handler;
-    const-wide/32 v2, 0x3a98
-    invoke-virtual {v1, v0, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+    const-wide/32 v2, 0x4e20
+    invoke-virtual {v1, v8, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
     goto :goto_4
 
     :cond_c
