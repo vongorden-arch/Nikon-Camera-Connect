@@ -159,10 +159,10 @@
     <string name="bt_state_bonding">配对</string>
     <string name="bt_state_connected">已连接</string>
     <string name="bt_state_connecting">正在连接</string>
-    <string name="bt_state_disconnected">已断开连接</string>
+    <string name="bt_state_disconnected">蓝牙连接中断，正在自动重连…</string>
     <string name="bt_state_error_location">“请开启‘定位服务’”</string>
     <string name="bt_state_notconnected">连接失败。检查配对并重试</string>
-    <string name="bt_state_ready">选择功能：</string>
+    <string name="bt_state_ready">蓝牙已连接，请选择需要的功能：</string>
     <string name="bt_state_scanning">扫描</string>
     <string name="bt_turn_on">请打开蓝牙</string>
     <string name="bulk_complete">已下载 %1$s 个文件</string>
@@ -707,4 +707,10 @@
     <string name="whitebalance">Whitebalance:</string>
     <string name="wifi_off">Wi‑Fi 已关闭</string>
     <string name="wifiscan">正在扫描 Wi‑Fi…</string>
+    <string name="bt_feature_ble_wifi_title">连接相机 Wi‑Fi</string>
+    <string name="bt_feature_ble_wifi_desc">通过蓝牙读取相机 Wi‑Fi 名称与密码，让手机连接相机无线网络，用于传图与遥控</string>
+    <string name="bt_feature_ble_location_title">发送位置到相机</string>
+    <string name="bt_feature_ble_location_desc">把手机 GPS 位置通过蓝牙持续发送给相机，用于给照片写入拍摄地点；需开启定位权限</string>
+    <string name="bt_state_reconnecting">蓝牙连接中断，正在自动重连…</string>
+    <string name="bt_feature_tip">提示：两个功能可以分别使用；传输照片和实时取景需要先完成“连接相机 Wi‑Fi”。</string>
 </resources>

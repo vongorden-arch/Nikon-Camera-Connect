@@ -17383,6 +17383,12 @@
 
     .locals 14
 
+    iget-boolean v0, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->r0:Z
+    if-eqz v0, :ccc_cache_not_done
+    return-void
+
+    :ccc_cache_not_done
+
 
 
     .line 1
@@ -22584,1275 +22590,149 @@
 
 
 .method private t3()V
-
-    .locals 9
-
-
-
-    .line 1
+    .locals 10
 
     iget-object v0, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->M:Lt9/z5;
-
-
-
-    .line 2
-
-    .line 3
-
     if-nez v0, :cond_0
-
-
-
-    .line 4
-
-    .line 5
-
     return-void
-
-
-
-    .line 6
 
     :cond_0
+    const/4 v9, 0x0
+    iput-object v9, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->H0:Landroid/app/ProgressDialog;
+    iput-boolean v9, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->r0:Z
+    iput-boolean v9, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->u0:Z
 
     new-instance v0, Ljava/util/ArrayList;
-
-
-
-    .line 7
-
-    .line 8
-
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
-
-
-
-    .line 9
-
-    .line 10
-
-    .line 11
-
     const/4 v1, 0x0
-
-
-
-    .line 12
-
     const/4 v2, 0x0
 
-
-
-    .line 13
-
     :goto_0
-
     iget-object v3, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->M:Lt9/z5;
-
-
-
-    .line 14
-
-    .line 15
-
     invoke-virtual {v3}, Lt9/z5;->E3()I
-
-
-
-    .line 16
-
-    .line 17
-
-    .line 18
-
     move-result v3
-
-
-
-    .line 19
-
     const/4 v4, 0x1
-
-
-
-    .line 20
-
     if-ge v2, v3, :cond_2
-
-
-
-    .line 21
-
-    .line 22
-
     iget-object v3, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->M:Lt9/z5;
-
-
-
-    .line 23
-
-    .line 24
-
     invoke-virtual {v3, v2, v4}, Lt9/z5;->y3(IZ)I
-
-
-
-    .line 25
-
-    .line 26
-
-    .line 27
-
     move-result v3
-
-
-
-    .line 28
-
     iget-object v4, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->M:Lt9/z5;
-
-
-
-    .line 29
-
-    .line 30
-
     invoke-virtual {v4, v3}, Lt9/z5;->J3(I)Lt9/k6;
-
-
-
-    .line 31
-
-    .line 32
-
-    .line 33
-
     move-result-object v4
-
-
-
-    .line 34
-
     if-nez v4, :cond_1
-
-
-
-    .line 35
-
-    .line 36
-
     invoke-static {v3}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-
-
-    .line 37
-
-    .line 38
-
-    .line 39
-
     move-result-object v3
-
-
-
-    .line 40
-
     invoke-virtual {v0, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-
-
-    .line 41
-
-    .line 42
-
-    .line 43
-
     :cond_1
-
     add-int/lit8 v2, v2, 0x1
-
-
-
-    .line 44
-
-    .line 45
-
     goto :goto_0
 
-
-
-    .line 46
-
     :cond_2
-
     filled-new-array {v1}, [I
-
-
-
-    .line 47
-
-    .line 48
-
-    .line 49
-
     move-result-object v2
 
-
-
-    .line 50
-
-    new-instance v3, Landroid/app/ProgressDialog;
-
-
-
-    .line 51
-
-    .line 52
-
-    const v5, 0x7f130004
-
-
-
-    .line 53
-
-    .line 54
-
-    .line 55
-
-    invoke-direct {v3, p0, v5}, Landroid/app/ProgressDialog;-><init>(Landroid/content/Context;I)V
-
-
-
-    .line 56
-
-    .line 57
-
-    .line 58
-
-    iput-object v3, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->H0:Landroid/app/ProgressDialog;
-
-
-
-    .line 59
-
-    .line 60
-
-    const v5, 0x7f120102
-
-
-
-    .line 61
-
-    .line 62
-
-    .line 63
-
-    invoke-virtual {p0, v5}, Landroid/content/Context;->getString(I)Ljava/lang/String;
-
-
-
-    .line 64
-
-    .line 65
-
-    .line 66
-
-    move-result-object v5
-
-
-
-    .line 67
-
-    invoke-virtual {v3, v5}, Landroid/app/Dialog;->setTitle(Ljava/lang/CharSequence;)V
-
-
-
-    .line 68
-
-    .line 69
-
-    .line 70
-
-    iget-object v3, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->H0:Landroid/app/ProgressDialog;
-
-
-
-    .line 71
-
-    .line 72
-
-    invoke-virtual {v3, v4}, Landroid/app/ProgressDialog;->setProgressStyle(I)V
-
-
-
-    .line 73
-
-    .line 74
-
-    .line 75
-
-    iget-object v3, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->H0:Landroid/app/ProgressDialog;
-
-
-
-    .line 76
-
-    .line 77
-
-    aget v5, v2, v1
-
-
-
-    .line 78
-
-    .line 79
-
-    invoke-virtual {v3, v5}, Landroid/app/ProgressDialog;->setProgress(I)V
-
-
-
-    .line 80
-
-    .line 81
-
-    .line 82
-
-    iget-object v3, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->H0:Landroid/app/ProgressDialog;
-
-
-
-    .line 83
-
-    .line 84
-
-    invoke-virtual {v3, v1}, Landroid/app/ProgressDialog;->setMax(I)V
-
-
-
-    .line 85
-
-    .line 86
-
-    .line 87
-
-    iget-object v3, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->H0:Landroid/app/ProgressDialog;
-
-
-
-    .line 88
-
-    .line 89
-
-    invoke-virtual {v3, v1}, Landroid/app/Dialog;->setCanceledOnTouchOutside(Z)V
-
-
-
-    .line 90
-
-    .line 91
-
-    .line 92
-
-    iget-object v3, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->H0:Landroid/app/ProgressDialog;
-
-
-
-    .line 93
-
-    .line 94
-
-    invoke-virtual {v3, v1}, Landroid/app/Dialog;->setCancelable(Z)V
-
-
-
-    .line 95
-
-    .line 96
-
-    .line 97
-
-    iget-boolean v3, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->u0:Z
-
-
-
-    .line 98
-
-    .line 99
-
-    if-eqz v3, :cond_3
-
-
-
-    .line 100
-
-    .line 101
-
-    iget-object v3, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->H0:Landroid/app/ProgressDialog;
-
-
-
-    .line 102
-
-    .line 103
-
-    const/high16 v5, 0x1040000
-
-
-
-    .line 104
-
-    .line 105
-
-    invoke-virtual {p0, v5}, Landroid/content/Context;->getString(I)Ljava/lang/String;
-
-
-
-    .line 106
-
-    .line 107
-
-    .line 108
-
-    move-result-object v5
-
-
-
-    .line 109
-
-    new-instance v6, Lr8/m1;
-
-
-
-    .line 110
-
-    .line 111
-
-    invoke-direct {v6, p0}, Lr8/m1;-><init>(Lcom/rupiapps/cameraconnectcast/GridActivity;)V
-
-
-
-    .line 112
-
-    .line 113
-
-    .line 114
-
-    const/4 v7, -0x1
-
-
-
-    .line 115
-
-    invoke-virtual {v3, v7, v5, v6}, Landroid/app/AlertDialog;->setButton(ILjava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)V
-
-
-
-    .line 116
-
-    .line 117
-
-    .line 118
-
-    :cond_3
-
-    iget-object v3, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->L:Lcom/rupiapps/cameraconnectcast/CCC;
-
-
-
-    .line 119
-
-    .line 120
-
-    invoke-virtual {v3}, Lcom/rupiapps/cameraconnectcast/CCC;->l()Z
-
-
-
-    .line 121
-
-    .line 122
-
-    .line 123
-
-    move-result v3
-
-
-
-    .line 124
-
-    if-eqz v3, :cond_4
-
-
-
-    .line 125
-
-    .line 126
-
-    iget-object v3, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->H0:Landroid/app/ProgressDialog;
-
-
-
-    .line 127
-
-    .line 128
-
-    const v5, 0x7f12027d
-
-
-
-    .line 129
-
-    .line 130
-
-    .line 131
-
-    invoke-virtual {p0, v5}, Landroid/content/Context;->getString(I)Ljava/lang/String;
-
-
-
-    .line 132
-
-    .line 133
-
-    .line 134
-
-    move-result-object v5
-
-
-
-    .line 135
-
-    new-instance v6, Lr8/n1;
-
-
-
-    .line 136
-
-    .line 137
-
-    invoke-direct {v6, p0}, Lr8/n1;-><init>(Lcom/rupiapps/cameraconnectcast/GridActivity;)V
-
-
-
-    .line 138
-
-    .line 139
-
-    .line 140
-
-    const/4 v7, -0x2
-
-
-
-    .line 141
-
-    invoke-virtual {v3, v7, v5, v6}, Landroid/app/AlertDialog;->setButton(ILjava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)V
-
-
-
-    .line 142
-
-    .line 143
-
-    .line 144
-
-    :cond_4
-
     invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
-
-
-
-    .line 145
-
-    .line 146
-
-    .line 147
-
     move-result v3
-
-
-
-    .line 148
-
     if-lez v3, :cond_7
-
-
-
-    .line 149
-
-    .line 150
-
     invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
-
-
-
-    .line 151
-
-    .line 152
-
-    .line 153
-
     move-result v3
-
-
-
-    .line 154
-
     const/16 v5, 0x1f4
-
-
-
-    .line 155
-
-    .line 156
-
     if-ge v3, v5, :cond_5
-
-
-
-    .line 157
-
-    .line 158
-
     iget-object v3, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->M:Lt9/z5;
-
-
-
-    .line 159
-
-    .line 160
-
     invoke-virtual {v3, v0}, Lt9/z5;->I3(Ljava/util/List;)I
-
-
-
-    .line 161
-
-    .line 162
-
-    .line 163
-
     goto :goto_2
 
-
-
-    .line 164
-
     :cond_5
-
     const/4 v3, 0x0
-
-
-
-    .line 165
 
     :goto_1
-
     invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
-
-
-
-    .line 166
-
-    .line 167
-
-    .line 168
-
     move-result v5
-
-
-
-    .line 169
-
     if-ge v3, v5, :cond_6
-
-
-
-    .line 170
-
-    .line 171
-
     add-int/lit16 v5, v3, 0x1f4
-
-
-
-    .line 172
-
-    .line 173
-
     invoke-virtual {v0}, Ljava/util/ArrayList;->size()I
-
-
-
-    .line 174
-
-    .line 175
-
-    .line 176
-
     move-result v6
-
-
-
-    .line 177
-
     invoke-static {v5, v6}, Ljava/lang/Math;->min(II)I
-
-
-
-    .line 178
-
-    .line 179
-
-    .line 180
-
     move-result v6
-
-
-
-    .line 181
-
     invoke-virtual {v0, v3, v6}, Ljava/util/ArrayList;->subList(II)Ljava/util/List;
-
-
-
-    .line 182
-
-    .line 183
-
-    .line 184
-
     move-result-object v3
-
-
-
-    .line 185
-
     iget-object v6, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->M:Lt9/z5;
-
-
-
-    .line 186
-
-    .line 187
-
     invoke-virtual {v6, v3}, Lt9/z5;->I3(Ljava/util/List;)I
-
-
-
-    .line 188
-
-    .line 189
-
-    .line 190
-
     move v3, v5
-
-
-
-    .line 191
-
     goto :goto_1
 
-
-
-    .line 192
-
     :cond_6
-
     :goto_2
-
     iget-object v0, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->M:Lt9/z5;
-
-
-
-    .line 193
-
-    .line 194
-
     invoke-virtual {v0}, Lt9/z5;->Y8()I
-
-
-
-    .line 195
-
-    .line 196
-
-    .line 197
-
     iget-object v0, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->M:Lt9/z5;
-
-
-
-    .line 198
-
-    .line 199
-
     invoke-static {v0}, Lcom/rupiapps/cameraconnectcast/GridActivity;->r2(Lt9/z5;)V
 
-
-
-    .line 200
-
-    .line 201
-
-    .line 202
-
     :cond_7
-
     new-instance v0, Lr8/o1;
-
-
-
-    .line 203
-
-    .line 204
-
     invoke-direct {v0, p0}, Lr8/o1;-><init>(Lcom/rupiapps/cameraconnectcast/GridActivity;)V
-
-
-
-    .line 205
-
-    .line 206
-
-    .line 207
-
+    const/4 v4, 0x1
     const/4 v3, 0x0
-
-
-
-    .line 208
-
     const/4 v5, 0x0
 
-
-
-    .line 209
-
     :goto_3
-
     iget-object v6, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->M:Lt9/z5;
-
-
-
-    .line 210
-
-    .line 211
-
     invoke-virtual {v6}, Lt9/z5;->E3()I
-
-
-
-    .line 212
-
-    .line 213
-
-    .line 214
-
     move-result v6
-
-
-
-    .line 215
-
     if-ge v3, v6, :cond_9
-
-
-
-    .line 216
-
-    .line 217
-
     iget-object v6, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->M:Lt9/z5;
-
-
-
-    .line 218
-
-    .line 219
-
     invoke-virtual {v6, v3, v4}, Lt9/z5;->y3(IZ)I
-
-
-
-    .line 220
-
-    .line 221
-
-    .line 222
-
     move-result v6
-
-
-
-    .line 223
-
     iget-object v7, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->M:Lt9/z5;
-
-
-
-    .line 224
-
-    .line 225
-
     invoke-virtual {v7, v6}, Lt9/z5;->J3(I)Lt9/k6;
-
-
-
-    .line 226
-
-    .line 227
-
-    .line 228
-
     move-result-object v7
-
-
-
-    .line 229
-
     if-nez v7, :cond_8
-
-
-
-    .line 230
-
-    .line 231
-
     add-int/lit8 v5, v5, 0x1
-
-
-
-    .line 232
-
-    .line 233
-
     iget-object v7, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->M:Lt9/z5;
-
-
-
-    .line 234
-
-    .line 235
-
     new-instance v8, Lcom/rupiapps/cameraconnectcast/GridActivity$b;
-
-
-
-    .line 236
-
-    .line 237
-
     invoke-direct {v8, p0, v2}, Lcom/rupiapps/cameraconnectcast/GridActivity$b;-><init>(Lcom/rupiapps/cameraconnectcast/GridActivity;[I)V
-
-
-
-    .line 238
-
-    .line 239
-
-    .line 240
-
     invoke-virtual {v7, v6, v8, v1}, Lt9/z5;->Q8(ILt9/m6;Z)V
 
-
-
-    .line 241
-
-    .line 242
-
-    .line 243
-
     :cond_8
-
     add-int/lit8 v3, v3, 0x1
-
-
-
-    .line 244
-
-    .line 245
-
     goto :goto_3
 
-
-
-    .line 246
-
     :cond_9
-
     iput-boolean v1, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->u0:Z
-
-
-
-    .line 247
-
-    .line 248
-
     invoke-virtual {p0}, Landroid/app/Activity;->isFinishing()Z
-
-
-
-    .line 249
-
-    .line 250
-
-    .line 251
-
     move-result v2
-
-
-
-    .line 252
-
     if-eqz v2, :cond_a
-
-
-
-    .line 253
-
-    .line 254
-
     return-void
-
-
-
-    .line 255
 
     :cond_a
-
     if-lez v5, :cond_c
-
-
-
-    .line 256
-
-    .line 257
-
     iget-object v2, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->L:Lcom/rupiapps/cameraconnectcast/CCC;
-
-
-
-    .line 258
-
-    .line 259
-
     new-instance v3, Ljava/lang/StringBuilder;
-
-
-
-    .line 260
-
-    .line 261
-
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
-
-
-
-    .line 262
-
-    .line 263
-
-    .line 264
-
-    const-string v4, ""
-
-
-
-    .line 265
-
-    .line 266
-
-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-
-
-    .line 267
-
-    .line 268
-
-    .line 269
-
+    const-string v6, ""
+    invoke-virtual {v3, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
     invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-
-
-    .line 270
-
-    .line 271
-
-    .line 272
-
     invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-
-
-    .line 273
-
-    .line 274
-
-    .line 275
-
     move-result-object v3
-
-
-
-    .line 276
-
-    const-string v4, "Grid"
-
-
-
-    .line 277
-
-    .line 278
-
-    const-string v6, "Load handles"
-
-
-
-    .line 279
-
-    .line 280
-
-    invoke-virtual {v2, v4, v6, v3}, Lcom/rupiapps/cameraconnectcast/CCC;->u(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-
-
-
-    .line 281
-
-    .line 282
-
-    .line 283
-
-    iget-object v2, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->H0:Landroid/app/ProgressDialog;
-
-
-
-    .line 284
-
-    .line 285
-
-    invoke-virtual {v2, v5}, Landroid/app/ProgressDialog;->setMax(I)V
-
-
-
-    .line 286
-
-    .line 287
-
-    .line 288
-
-    const/4 v2, 0x5
-
-
-
-    .line 289
-
-    if-le v5, v2, :cond_b
-
-
-
-    .line 290
-
-    .line 291
-
-    iget-object v2, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->H0:Landroid/app/ProgressDialog;
-
-
-
-    .line 292
-
-    .line 293
-
-    invoke-virtual {v2}, Landroid/app/Dialog;->show()V
-
-
-
-    .line 294
-
-    .line 295
-
-    .line 296
-
-    :cond_b
-
+    const-string v6, "Grid"
+    const-string v7, "Load handles"
+    invoke-virtual {v2, v6, v7, v3}, Lcom/rupiapps/cameraconnectcast/CCC;->u(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
     iput-boolean v1, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->r0:Z
-
-
-
-    .line 297
-
-    .line 298
-
-    invoke-direct {p0, v1}, Lcom/rupiapps/cameraconnectcast/GridActivity;->G3(Z)V
-
-
-
-    .line 299
-
-    .line 300
-
-    .line 301
-
     iget-object v1, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->T:Lcom/rupiapps/cameraconnectcast/GridActivity$p;
-
-
-
-    .line 302
-
-    .line 303
-
     invoke-virtual {v1}, Landroidx/recyclerview/widget/RecyclerView$h;->m()V
-
-
-
-    .line 304
-
-    .line 305
-
-    .line 306
-
     iget-object v1, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->M:Lt9/z5;
-
-
-
-    .line 307
-
-    .line 308
-
     invoke-virtual {v1, v0}, Lt9/z5;->V9(Ljava/lang/Runnable;)V
-
-
-
-    .line 309
-
-    .line 310
-
-    .line 311
-
+    iget-object v1, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->q0:Landroid/os/Handler;
+    const-wide/32 v2, 0x3a98
+    invoke-virtual {v1, v0, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
     goto :goto_4
 
-
-
-    .line 312
-
     :cond_c
-
     invoke-interface {v0}, Ljava/lang/Runnable;->run()V
 
-
-
-    .line 313
-
-    .line 314
-
-    .line 315
-
     :goto_4
-
     return-void
-
 .end method
 
 

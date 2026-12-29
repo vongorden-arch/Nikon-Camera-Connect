@@ -2,9 +2,9 @@
   <img src="docs/logo.png" width="96" alt="Camera Connect 图标">
   <h1>Nikon Camera Connect · 开源版</h1>
   <p><b>把相机连到手机：Wi‑Fi / USB 连接、相册浏览、实时取景遥控</b></p>
-  <p>Material Design 3 界面重构 · 版本 <b>1.6.3</b>（versionCode 550 / build v20）</p>
+  <p>Material Design 3 界面重构 · 版本 <b>1.6.4</b>（versionCode 551 / build v21）</p>
   <p>
-    <a href="../../releases/latest"><img src="https://img.shields.io/badge/Release-v1.6.3%20·%20v20-002FA7" alt="Release"></a>
+    <a href="../../releases/latest"><img src="https://img.shields.io/badge/Release-v1.6.4%20·%20v21-002FA7" alt="Release"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-002FA7" alt="License: MIT"></a>
     <img src="https://img.shields.io/badge/Android-4.4%2B-002FA7" alt="Android 4.4+">
   </p>
@@ -16,15 +16,15 @@
 
 ## 下载安装
 
-- **最新发行版**：[Releases](../../releases/latest) → `Nikon_Camera_Connect_1.6.3_MD3_v20.apk`
-- **APK 大小**：9,176,848 字节
-- **APK SHA-256**：`dbb2c66f611832bc7afe386c4b596f7bc0a99c4a493f94fe53592771ed43eddb`
-- **版本**：`1.6.3`（versionCode `550`）
+- **最新发行版**：[Releases](../../releases/latest) → `Nikon_Camera_Connect_1.6.4_MD3_v21.apk`
+- **APK 大小**：9,181,190 字节
+- **APK SHA-256**：`5d688fd2eb302405c15d17a8798b750f7a80e866e2fce59b602c04f061bb922b`
+- **版本**：`1.6.4`（versionCode `551`）
 - **包名**：`com.rupiapps.cameraconnectcast`
 - **系统要求**：Android 4.4+，建议 3.5 GB 以上运行内存
 
 ```bat
-adb install -r Nikon_Camera_Connect_1.6.3_MD3_v20.apk
+adb install -r Nikon_Camera_Connect_1.6.4_MD3_v21.apk
 ```
 
 也可将 APK 传到手机后直接点击安装（需允许安装未知来源应用）。
@@ -164,7 +164,7 @@ Z 5、Z 5 II、Z 6、Z 6 II、Z 6 III、Z 7、Z 7 II、Z 8、Z 9、Z 30、Z 50�
 ```text
 .
 ├── AndroidManifest.xml     # 清单
-├── apktool.yml             # apktool 工程配置（versionCode 550 / versionName 1.6.3）
+├── apktool.yml             # apktool 工程配置（versionCode 551 / versionName 1.6.4）
 ├── assets/                 # 内置中文手册 manual_zh.html、字体等
 ├── lib/                    # 原生库（arm64-v8a 等）
 ├── res/                    # 全部资源（含 MD3 主题、图标、布局、字符串）
@@ -209,7 +209,14 @@ pwsh scripts/build.ps1 `
 
 ## 更新日志
 
-完整记录见 [CHANGELOG.md](CHANGELOG.md)。当前版本 **v1.6.3 / build v20 / versionCode 550** 主要变更：
+完整记录见 [CHANGELOG.md](CHANGELOG.md)。当前版本 **v1.6.4 / build v21 / versionCode 551** 主要变更：
+
+- **蓝牙界面重做**：两个低对比度圆形图标改为高对比度分区卡片按钮，带“连接相机 Wi‑Fi / 发送位置到相机”标题与用途说明；状态文案更明确。
+- **蓝牙连接更稳**：连接会话自动保活；断线 1 秒后自动重连，连接失败每 3 秒重试（最多 8 次）；重选蓝牙模式不再销毁现有连接；停止位置服务不再关闭保活。
+- **后台静默缓存**：移除“创建缓存”阻塞进度框与跳过/取消弹窗，相册立即可用；新增 15 秒看门狗与完成守卫，后台自动补齐对象信息。
+- 内置手册新增“蓝牙连接（尼康相机）”与静默缓存说明。
+
+以下为 v20 起的主要变更：
 
 - **相册筛选改为并集逻辑**：`JPG`、`RAW`、`视频`、`锁` 选中即显示，多选同时显示，全不选显示全部文件。
 - **修复启动白屏与连接 Wi‑Fi 后无响应**：修正 SSID 比较分支写反导致的无限递归。
@@ -217,7 +224,7 @@ pwsh scripts/build.ps1 `
 - **实时取景快门反馈**：按下快门出现「正在拍摄…」Toast、震动与缩放动画。
 - **Material Design 3 界面重构**：抽屉图标、筛选按钮对比度、赞赏二维码弹窗。
 - **内置离线中文手册**：清理与核心功能无关的历史条目，内容与当前界面/筛选逻辑一致。
-- 移除派对模式、隐私政策卡片等入口；版本号 1.6.3（versionCode 550）。
+- 移除派对模式、隐私政策卡片等入口；历史版本号（v20）：1.6.3（versionCode 550）。
 
 ## 宣传素材
 

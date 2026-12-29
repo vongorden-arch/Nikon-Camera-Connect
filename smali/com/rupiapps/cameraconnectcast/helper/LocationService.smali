@@ -1449,7 +1449,6 @@
 
     .line 7
     .line 8
-    invoke-virtual {v1, v0}, Lw8/g;->G(Z)V
 
     .line 9
     .line 10

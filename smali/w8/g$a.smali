@@ -29,6 +29,8 @@
 
 .field final synthetic d:Lw8/g;
 
+.field private cccRetry:I
+
 
 # direct methods
 .method constructor <init>(Lw8/g;)V
@@ -723,60 +725,28 @@
 .method public b(Ly8/b0;)V
     .locals 3
 
-    .line 1
     const/4 v0, 0x1
-
-    .line 2
     new-array v0, v0, [Ljava/lang/Object;
 
-    .line 3
-    .line 4
     invoke-virtual {p1}, Ly8/b0;->j0()Ljava/lang/String;
-
-    .line 5
-    .line 6
-    .line 7
     move-result-object v1
-
-    .line 8
     const/4 v2, 0x0
-
-    .line 9
     aput-object v1, v0, v2
 
-    .line 10
-    .line 11
-    const-string v1, "connected to \'%s\'"
-
-    .line 12
-    .line 13
+    const-string v1, "connected to '%s'"
     invoke-static {v1, v0}, Lbc/a;->d(Ljava/lang/String;[Ljava/lang/Object;)V
 
-    .line 14
-    .line 15
-    .line 16
-    iget-object v0, p0, Lw8/g$a;->d:Lw8/g;
+    iget-object v1, p0, Lw8/g$a;->d:Lw8/g;
+    invoke-static {v1, p1}, Lw8/g;->e(Lw8/g;Ly8/b0;)Ly8/b0;
 
-    .line 17
-    .line 18
-    invoke-static {v0, p1}, Lw8/g;->e(Lw8/g;Ly8/b0;)Ly8/b0;
-
-    .line 19
-    .line 20
-    .line 21
-    iget-object p1, p0, Lw8/g$a;->d:Lw8/g;
-
-    .line 22
-    .line 23
     sget-object v0, Lw8/g$f;->q:Lw8/g$f;
+    invoke-static {v1, v0}, Lw8/g;->f(Lw8/g;Lw8/g$f;)V
 
-    .line 24
-    .line 25
-    invoke-static {p1, v0}, Lw8/g;->f(Lw8/g;Lw8/g$f;)V
+    const/4 v0, 0x1
+    invoke-virtual {v1, v0}, Lw8/g;->G(Z)V
 
-    .line 26
-    .line 27
-    .line 28
+    const/4 v0, 0x0
+    iput v0, p0, Lw8/g$a;->cccRetry:I
     return-void
 .end method
 
@@ -806,60 +776,53 @@
 .end method
 
 .method public d(Ly8/b0;Ly8/g0;)V
-    .locals 2
+    .locals 5
 
-    .line 1
     const/4 v0, 0x2
-
-    .line 2
     new-array v0, v0, [Ljava/lang/Object;
 
-    .line 3
-    .line 4
-    const/4 v1, 0x0
+    move-object v1, p1
 
-    .line 5
+    const/4 v2, 0x0
     invoke-virtual {p1}, Ly8/b0;->j0()Ljava/lang/String;
-
-    .line 6
-    .line 7
-    .line 8
     move-result-object p1
+    aput-object p1, v0, v2
 
-    .line 9
-    aput-object p1, v0, v1
-
-    .line 10
-    .line 11
     const/4 p1, 0x1
-
-    .line 12
     aput-object p2, v0, p1
-
-    .line 13
-    .line 14
-    const-string p1, "connection \'%s\' failed with status %s"
-
-    .line 15
-    .line 16
+    const-string p1, "connection '%s' failed with status %s"
     invoke-static {p1, v0}, Lbc/a;->b(Ljava/lang/String;[Ljava/lang/Object;)V
 
-    .line 17
-    .line 18
-    .line 19
     iget-object p1, p0, Lw8/g$a;->d:Lw8/g;
-
-    .line 20
-    .line 21
     sget-object p2, Lw8/g$f;->r:Lw8/g$f;
-
-    .line 22
-    .line 23
     invoke-static {p1, p2}, Lw8/g;->f(Lw8/g;Lw8/g$f;)V
 
-    .line 24
-    .line 25
-    .line 26
+    invoke-static {p1}, Lw8/g;->i(Lw8/g;)Z
+    move-result p1
+    if-eqz p1, :end
+
+    invoke-static {}, Landroid/bluetooth/BluetoothAdapter;->getDefaultAdapter()Landroid/bluetooth/BluetoothAdapter;
+    move-result-object p1
+    if-eqz p1, :end
+    invoke-virtual {p1}, Landroid/bluetooth/BluetoothAdapter;->isEnabled()Z
+    move-result p1
+    if-eqz p1, :end
+
+    iget v2, p0, Lw8/g$a;->cccRetry:I
+    add-int/lit8 v2, v2, 0x1
+    iput v2, p0, Lw8/g$a;->cccRetry:I
+    const/16 v3, 0x8
+    if-ge v2, v3, :end
+
+    iget-object p1, p0, Lw8/g$a;->d:Lw8/g;
+    invoke-static {p1}, Lw8/g;->j(Lw8/g;)Landroid/os/Handler;
+    move-result-object p1
+    new-instance p2, Lw8/d;
+    invoke-direct {p2, p0, v1}, Lw8/d;-><init>(Lw8/g$a;Ly8/b0;)V
+    const-wide/16 v2, 0xbb8
+    invoke-virtual {p1, p2, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    :end
     return-void
 .end method
 
@@ -956,6 +919,9 @@
 
     .line 44
     .line 45
+    const/4 v0, 0x0
+    iput v0, p0, Lw8/g$a;->cccRetry:I
+
     invoke-static {p2}, Lw8/g;->i(Lw8/g;)Z
 
     .line 46

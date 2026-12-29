@@ -14016,229 +14016,45 @@
 
 
 .method private s2()V
-
     .locals 2
 
-
-
-    .line 1
-
     invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
-
-
-
-    .line 2
-
-    .line 3
-
-    .line 4
-
     move-result-object v0
-
-
-
-    .line 5
 
     invoke-static {v0}, Lw8/g;->t(Landroid/content/Context;)Lw8/g;
-
-
-
-    .line 6
-
-    .line 7
-
-    .line 8
-
     move-result-object v0
 
+    const/4 v1, 0x1
+    invoke-virtual {v0, v1}, Lw8/g;->G(Z)V
 
+    invoke-virtual {v0}, Lw8/g;->y()Z
+    move-result v1
+    if-eqz v1, :ccc_bt_chk_scan
+    invoke-virtual {v0}, Lw8/g;->L()V
+    goto :ccc_bt_register
 
-    .line 9
-
+    :ccc_bt_chk_scan
     invoke-virtual {v0}, Lw8/g;->z()Z
-
-
-
-    .line 10
-
-    .line 11
-
-    .line 12
-
     move-result v1
+    if-eqz v1, :ccc_bt_chk_conn
+    invoke-virtual {v0}, Lw8/g;->L()V
+    goto :ccc_bt_register
 
-
-
-    .line 13
-
-    if-nez v1, :cond_2
-
-
-
-    .line 14
-
-    .line 15
-
+    :ccc_bt_chk_conn
     invoke-virtual {v0}, Lw8/g;->u()Z
-
-
-
-    .line 16
-
-    .line 17
-
-    .line 18
-
     move-result v1
+    if-eqz v1, :ccc_bt_start
+    invoke-virtual {v0}, Lw8/g;->L()V
+    goto :ccc_bt_register
 
-
-
-    .line 19
-
-    if-eqz v1, :cond_0
-
-
-
-    .line 20
-
-    .line 21
-
-    goto :goto_0
-
-
-
-    .line 22
-
-    :cond_0
-
-    invoke-virtual {v0}, Lw8/g;->x()Z
-
-
-
-    .line 23
-
-    .line 24
-
-    .line 25
-
-    move-result v1
-
-
-
-    .line 26
-
-    if-nez v1, :cond_1
-
-
-
-    .line 27
-
-    .line 28
-
-    invoke-static {}, Lw8/g;->s()V
-
-
-
-    .line 29
-
-    .line 30
-
-    .line 31
-
-    invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
-
-
-
-    .line 32
-
-    .line 33
-
-    .line 34
-
-    move-result-object v0
-
-
-
-    .line 35
-
-    invoke-static {v0}, Lw8/g;->t(Landroid/content/Context;)Lw8/g;
-
-
-
-    .line 36
-
-    .line 37
-
-    .line 38
-
-    move-result-object v0
-
-
-
-    .line 39
-
-    :cond_1
-
+    :ccc_bt_start
     invoke-virtual {v0, p0}, Lw8/g;->I(Landroid/content/Context;)V
 
-
-
-    .line 40
-
-    .line 41
-
-    .line 42
-
+    :ccc_bt_register
     new-instance v1, Lr8/a0;
-
-
-
-    .line 43
-
-    .line 44
-
     invoke-direct {v1, p0}, Lr8/a0;-><init>(Lcom/rupiapps/cameraconnectcast/ConnectActivity;)V
-
-
-
-    .line 45
-
-    .line 46
-
-    .line 47
-
     invoke-virtual {v0, v1}, Lw8/g;->q(Lw8/g$d;)V
-
-
-
-    .line 48
-
-    .line 49
-
-    .line 50
-
     return-void
-
-
-
-    .line 51
-
-    :cond_2
-
-    :goto_0
-
-    invoke-virtual {v0}, Lw8/g;->L()V
-
-
-
-    .line 52
-
-    .line 53
-
-    .line 54
-
-    return-void
-
 .end method
 
 
