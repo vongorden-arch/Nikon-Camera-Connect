@@ -17449,6 +17449,7 @@
     const/4 v1, 0x0
     iput-object v1, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->cccCacheWatchdog:Ljava/lang/Runnable;
     :ccc_no_watchdog
+    invoke-static {p0}, Lcom/rupiapps/cameraconnectcast/CccLoadProgress;->hide(Landroid/app/Activity;)V
 
 
 
@@ -22779,6 +22780,11 @@
 
     :cond_a
     if-lez v5, :cond_c
+    iget-object v6, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->M:Lt9/z5;
+    invoke-virtual {v6}, Lt9/z5;->E3()I
+    move-result v7
+    sub-int v8, v7, v5
+    invoke-static {p0, v8, v7}, Lcom/rupiapps/cameraconnectcast/CccLoadProgress;->show(Landroid/app/Activity;II)V
     iget-object v2, p0, Lcom/rupiapps/cameraconnectcast/GridActivity;->L:Lcom/rupiapps/cameraconnectcast/CCC;
     new-instance v3, Ljava/lang/StringBuilder;
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V

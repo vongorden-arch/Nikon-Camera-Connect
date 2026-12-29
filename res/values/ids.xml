@@ -943,4 +943,7 @@
     <id name="party_controls" />
     <id name="pb_topbar" />
     <id name="pb_controls" />
+    <item type="id" name="ccc_loading_progress" />
+    <item type="id" name="ccc_loading_progressbar" />
+    <item type="id" name="ccc_loading_text" />
 </resources>

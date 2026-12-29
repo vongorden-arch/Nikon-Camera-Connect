@@ -2,9 +2,9 @@
   <img src="docs/logo.png" width="96" alt="Camera Connect 图标">
   <h1>Nikon Camera Connect · 开源版</h1>
   <p><b>把相机连到手机：Wi‑Fi / USB 连接、相册浏览、实时取景遥控</b></p>
-  <p>Material Design 3 界面重构 · 版本 <b>1.6.4</b>（versionCode 551 / build v21）</p>
+  <p>Material Design 3 界面重构 · 版本 <b>1.6.4</b>（versionCode 552 / build v22）</p>
   <p>
-    <a href="../../releases/latest"><img src="https://img.shields.io/badge/Release-v1.6.4%20·%20v21-002FA7" alt="Release"></a>
+    <a href="../../releases/latest"><img src="https://img.shields.io/badge/Release-v1.6.4%20·%20v22-002FA7" alt="Release"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-002FA7" alt="License: MIT"></a>
     <img src="https://img.shields.io/badge/Android-4.4%2B-002FA7" alt="Android 4.4+">
   </p>
@@ -16,15 +16,15 @@
 
 ## 下载安装
 
-- **最新发行版**：[Releases](../../releases/latest) → `Nikon_Camera_Connect_1.6.4_MD3_v21.apk`
+- **最新发行版**：[Releases](../../releases/latest) → `Nikon_Camera_Connect_1.6.4_MD3_v22.apk`
 - **APK 大小**：9,181,190 字节
-- **APK SHA-256**：`86058ed281ded2ec44f44f6b3569659564fbb1dd6695e0b9cf90384189a36543`
-- **版本**：`1.6.4`（versionCode `551`）
+- **APK SHA-256**：`ccf0cd4fb65d37afdb4c254a7e773a84cb81f1710647f928ed8d7e37d51c12cd`
+- **版本**：`1.6.4`（versionCode `552`）
 - **包名**：`com.rupiapps.cameraconnectcast`
 - **系统要求**：Android 4.4+，建议 3.5 GB 以上运行内存
 
 ```bat
-adb install -r Nikon_Camera_Connect_1.6.4_MD3_v21.apk
+adb install -r Nikon_Camera_Connect_1.6.4_MD3_v22.apk
 ```
 
 也可将 APK 传到手机后直接点击安装（需允许安装未知来源应用）。
@@ -164,7 +164,7 @@ Z 5、Z 5 II、Z 6、Z 6 II、Z 6 III、Z 7、Z 7 II、Z 8、Z 9、Z 30、Z 50�
 ```text
 .
 ├── AndroidManifest.xml     # 清单
-├── apktool.yml             # apktool 工程配置（versionCode 551 / versionName 1.6.4）
+├── apktool.yml             # apktool 工程配置（versionCode 552 / versionName 1.6.4）
 ├── assets/                 # 内置中文手册 manual_zh.html、字体等
 ├── lib/                    # 原生库（arm64-v8a 等）
 ├── res/                    # 全部资源（含 MD3 主题、图标、布局、字符串）
@@ -209,12 +209,12 @@ pwsh scripts/build.ps1 `
 
 ## 更新日志
 
-完整记录见 [CHANGELOG.md](CHANGELOG.md)。当前版本 **v1.6.4 / build v21 / versionCode 551** 主要变更：
+完整记录见 [CHANGELOG.md](CHANGELOG.md)。当前版本 **v1.6.4 / build v22 / versionCode 552** 主要变更：
 
-- **蓝牙界面重做**：两个低对比度圆形图标改为高对比度分区卡片按钮，带“连接相机 Wi‑Fi / 发送位置到相机”标题与用途说明；状态文案更明确。
-- **蓝牙连接更稳**：连接会话自动保活；断线 1 秒后自动重连，连接失败每 3 秒重试（最多 8 次）；重选蓝牙模式不再销毁现有连接；停止位置服务不再关闭保活。
-- **后台静默缓存**：移除“创建缓存”阻塞进度框与跳过/取消弹窗，相册立即可用；新增 15 秒看门狗与完成守卫，后台自动补齐对象信息。
-- 内置手册新增“蓝牙连接（尼康相机）”与静默缓存说明。
+- **恢复加载照片进度条（非阻塞）**：保留相册中央的圆形加载指示器，并新增相册顶部横向进度条与文字“正在加载照片… x/y”，随对象信息加载递增，完成后自动隐藏；不弹窗、不拦截操作。
+- **只静默“创建缓存”阻塞框**：继续移除“创建缓存”ProgressDialog 与跳过/取消弹窗，进入相册立即可用。
+- **后台缓存稳定性**：进度感知看门狗（20 秒无进度才触发）与停滞自动恢复（重置对象信息队列并续拉，最多 5 轮），全部加载完才收尾。
+- v21 的蓝牙界面卡片按钮、自动重连修复保持不变。
 
 以下为 v20 起的主要变更：
 

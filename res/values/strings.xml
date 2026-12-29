@@ -713,4 +713,5 @@
     <string name="bt_feature_ble_location_desc">把手机 GPS 位置通过蓝牙持续发送给相机，用于给照片写入拍摄地点；需开启定位权限</string>
     <string name="bt_state_reconnecting">蓝牙连接中断，正在自动重连…</string>
     <string name="bt_feature_tip">提示：两个功能可以分别使用；传输照片和实时取景需要先完成“连接相机 Wi‑Fi”。</string>
+    <string name="ccc_loading_photos">正在加载照片… %1$d/%2$d</string>
 </resources>

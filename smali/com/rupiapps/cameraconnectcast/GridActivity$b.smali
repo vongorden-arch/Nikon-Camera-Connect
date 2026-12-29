@@ -56,6 +56,7 @@
     aput v0, p1, p2
     iget-object p1, p0, Lcom/rupiapps/cameraconnectcast/GridActivity$b;->b:Lcom/rupiapps/cameraconnectcast/GridActivity;
     invoke-virtual {p1}, Lcom/rupiapps/cameraconnectcast/GridActivity;->cccKickCacheWatchdog()V
+    invoke-static {p1}, Lcom/rupiapps/cameraconnectcast/CccLoadProgress;->step(Landroid/app/Activity;)V
     return-void
 .end method
 
@@ -69,5 +70,6 @@
     aput v0, p1, p2
     iget-object p1, p0, Lcom/rupiapps/cameraconnectcast/GridActivity$b;->b:Lcom/rupiapps/cameraconnectcast/GridActivity;
     invoke-virtual {p1}, Lcom/rupiapps/cameraconnectcast/GridActivity;->cccKickCacheWatchdog()V
+    invoke-static {p1}, Lcom/rupiapps/cameraconnectcast/CccLoadProgress;->step(Landroid/app/Activity;)V
     return-void
 .end method

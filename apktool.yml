@@ -7,7 +7,7 @@ sdkInfo:
   minSdkVersion: 19
   targetSdkVersion: 33
 versionInfo:
-  versionCode: 551
+  versionCode: 552
   versionName: 1.6.4
 resourcesInfo:
   packageId: 127
